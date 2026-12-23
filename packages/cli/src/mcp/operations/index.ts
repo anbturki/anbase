@@ -1,4 +1,5 @@
 import { addComponents } from "./components";
+import { generateResource } from "./generate";
 import { eject, reattach, upstream } from "./packages";
 import { add, init, remove, upgrade } from "./project";
 import { answerSchema, doctor, listModules } from "./read";
@@ -14,6 +15,7 @@ export const OPERATIONS: readonly AnyOperation[] = [
   remove,
   upgrade,
   addComponents,
+  generateResource,
   eject,
   upstream,
   reattach,

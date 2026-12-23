@@ -68,7 +68,7 @@ const AREAS = [
   {
     folder: "data",
     title: "Data",
-    packages: ["db", "audit", "cache", "storage"],
+    packages: ["db", "audit", "resource", "cache", "storage"],
     kind: "package",
   },
   {

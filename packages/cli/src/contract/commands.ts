@@ -27,7 +27,12 @@ export const OWNERSHIP_TARGETS = [OWNERSHIP_MODE.createOnce] as const;
 export type OwnershipTarget = (typeof OWNERSHIP_TARGETS)[number];
 
 /** What `anbase generate` can generate. */
-export const GENERATE_TARGET = { package: "package" } as const;
+export const GENERATE_TARGET = {
+  package: "package",
+  resource: "resource",
+} as const;
+export type GenerateTarget =
+  (typeof GENERATE_TARGET)[keyof typeof GENERATE_TARGET];
 
 /** What `--help` and `--version` report as the envelope's command. */
 export const META_COMMAND = { help: "help", version: "version" } as const;

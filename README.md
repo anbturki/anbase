@@ -71,6 +71,7 @@ CLI changes.
 |---|---|
 | `@anbase/db` | drizzle column conventions, keyset pagination, SQLSTATE helpers, migration guard |
 | `@anbase/audit` | append-only audit port: transactional append, keyset listing per scope, metadata redaction and size cap, drizzle table factory |
+| `@anbase/resource` | CRUD for one drizzle table: a repository port with a drizzle Postgres adapter (scope filter, soft delete, keyset pages), a service with hooks and overrides, Elysia routes behind the session guard, body schemas from drizzle-zod; `anbase generate resource` writes the files |
 | `@anbase/cache` | a cache port with stampede-safe `getOrSet`; in-memory adapter |
 | `@anbase/storage` | an object-storage port; S3-compatible, R2-binding and local-directory adapters; presigned and multipart direct uploads that run on Workers |
 

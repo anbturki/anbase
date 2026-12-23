@@ -13,6 +13,7 @@ import { CLI_COMMAND } from "../contract/commands";
 import { cliLine, flagSpelling } from "../contract/spelling";
 import type { EjectedReport } from "../eject/doctor-report";
 import { EJECT_FLAG } from "../eject/flags";
+import type { RecordedResource } from "../generators/resource/recorded";
 
 const APPLY_FLAG = flagSpelling(BOOLEAN_FLAG.apply);
 
@@ -26,6 +27,7 @@ export const DOCTOR_SECTIONS = [
   "bumps",
   "unloaded",
   "refreshes",
+  "resources",
   "findings",
 ] as const;
 export type DoctorSection = (typeof DOCTOR_SECTIONS)[number];
@@ -52,6 +54,7 @@ export const DOCTOR_FINDING_CODES = [
   "EJECTED_BEHIND",
   "EJECTED_LATEST_UNKNOWN",
   "MANAGED_CONTENT_STALE",
+  "RESOURCE_FILES_MISSING",
 ] as const;
 export type DoctorFindingCode = (typeof DOCTOR_FINDING_CODES)[number];
 export const DOCTOR_FINDING_CODE = {
@@ -68,6 +71,7 @@ export const DOCTOR_FINDING_CODE = {
   EJECTED_BEHIND: "EJECTED_BEHIND",
   EJECTED_LATEST_UNKNOWN: "EJECTED_LATEST_UNKNOWN",
   MANAGED_CONTENT_STALE: "MANAGED_CONTENT_STALE",
+  RESOURCE_FILES_MISSING: "RESOURCE_FILES_MISSING",
 } as const satisfies { readonly [K in DoctorFindingCode]: K };
 
 /** Where a finding came from, when not from one of doctor's own checks. */
@@ -162,6 +166,8 @@ export type DoctorData = {
   unloaded?: readonly string[];
   /** Files whose anbase-managed content (an AGENTS.md block) is behind the project. */
   refreshes?: readonly { path: string; module: string }[];
+  /** Resources `anbase generate resource` recorded, with any of their files that are gone. */
+  resources?: readonly RecordedResource[];
   findings: readonly DoctorFinding[];
 };
 
@@ -222,6 +228,7 @@ export function findingsOf(
     ...floorFindings(floorWarnings),
     ...unloadedFindings(data.unloaded ?? []),
     ...refreshFindings(data.refreshes ?? []),
+    ...resourceFindings(data.resources ?? []),
     ...warningFindings(moduleWarnings),
   ];
   if (rangesUnchecked !== undefined) {
@@ -235,6 +242,22 @@ export function findingsOf(
     ...findings.filter((f) => f.severity === FINDING_SEVERITY.error),
     ...findings.filter((f) => f.severity === FINDING_SEVERITY.warn),
   ];
+}
+
+function resourceFindings(
+  resources: readonly RecordedResource[],
+): DoctorFinding[] {
+  return resources.flatMap((resource) => {
+    if (resource.missing === undefined) return [];
+    return [
+      {
+        severity: FINDING_SEVERITY.warn,
+        code: DOCTOR_FINDING_CODE.RESOURCE_FILES_MISSING,
+        message: `The resource ${resource.name} is recorded, but ${resource.missing.join(" and ")} no longer exist.`,
+        fix: `Restore the files, or remove the resource by hand: its files, its two barrel lines and resources.${resource.name} in the manifest.`,
+      },
+    ];
+  });
 }
 
 function warningFindings(

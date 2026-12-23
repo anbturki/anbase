@@ -4,7 +4,7 @@ import { colors } from "../colors";
 import { CliError } from "../contract/cli-error";
 import { CLI_ERROR_CODE } from "../contract/codes";
 import type { CommandIo, CommandOutcome } from "../contract/command-outcome";
-import { CLI_COMMAND } from "../contract/commands";
+import { CLI_COMMAND, GENERATE_TARGET } from "../contract/commands";
 import { nextStepIn } from "../contract/next-step";
 import {
   assertJsonOnly,
@@ -20,6 +20,12 @@ import {
   type ModuleCandidate,
 } from "../discovery";
 import { closestMatch } from "../flags/suggest";
+import {
+  RESOURCE_ANSWER_SPECS,
+  RESOURCE_GENERATOR_ID,
+  RESOURCE_GENERATOR_VERSION,
+} from "../generators/resource/answers";
+import { RESOURCE_PREREQUISITES } from "../generators/resource/plan";
 import { listPresets, type Preset } from "../presets";
 import { printable } from "../printable";
 import { HUMAN_IO } from "../results/command-io";
@@ -27,6 +33,8 @@ import {
   LIST_ALWAYS_FIELDS,
   LIST_MODULE_FIELDS,
   type ListData,
+  type ListGenerator,
+  listAnswersOf,
   listCandidate,
   listCursorScope,
   listModule,
@@ -85,6 +93,7 @@ export async function listCommand(
   return {
     data: {
       presets: wantsPresets(opts) ? presets.map(listPreset) : [],
+      generators: wantsPresets(opts) ? [resourceGenerator()] : [],
       modules: fields
         ? entries.map((entry) => project(entry, fields))
         : entries,
@@ -97,6 +106,16 @@ export async function listCommand(
 }
 
 /** Presets come with the whole first page only: a filter, a projection or a later page asks about modules. */
+function resourceGenerator(): ListGenerator {
+  return {
+    id: RESOURCE_GENERATOR_ID,
+    version: RESOURCE_GENERATOR_VERSION,
+    command: cliLine(CLI_COMMAND.generate, GENERATE_TARGET.resource, "<name>"),
+    requires: RESOURCE_PREREQUISITES,
+    answers: listAnswersOf(RESOURCE_ANSWER_SPECS),
+  };
+}
+
 function wantsPresets(opts: ListOptions): boolean {
   const narrowed =
     Boolean(opts.ids?.length) ||
@@ -151,6 +170,17 @@ function printList(
       : colors.gray("planned");
     console.log(
       `  ${colors.cyan(preset.id.padEnd(10))}  ${status}  ${preset.description}`,
+    );
+  }
+
+  console.log(colors.bold("\nGenerators\n"));
+  const generator = resourceGenerator();
+  console.log(
+    `  ${colors.cyan(generator.command)}  ${colors.gray(`v${generator.version}`)}`,
+  );
+  for (const [key, spec] of Object.entries(RESOURCE_ANSWER_SPECS)) {
+    console.log(
+      `    ${colors.dim("--answer")} ${RESOURCE_GENERATOR_ID}.${key}=${answerValues(spec)}  ${colors.dim(spec.description)}`,
     );
   }
 

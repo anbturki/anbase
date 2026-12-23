@@ -136,7 +136,7 @@ export function registerProjectResources(
     PROJECT_RESOURCE_URI.manifest,
     {
       title: "anbase project manifest",
-      description: `The default project's ${MANIFEST_PATH}: applied modules with versions and answers, pins, ejected packages and ownership mode. The doctor tool reads it with checks; this is the raw file.`,
+      description: `The default project's ${MANIFEST_PATH}: applied modules with versions and answers, pins, ejected packages, generated resources and ownership mode. The doctor tool reads it with checks; this is the raw file.`,
       mimeType: JSON_MIME,
     },
     (uri) =>

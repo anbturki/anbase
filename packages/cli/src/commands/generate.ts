@@ -19,18 +19,21 @@ import { cliLine, flagSpelling } from "../contract/spelling";
 import { COMMAND_USAGE } from "../flags/usage";
 import { HUMAN_IO, outcomeExit, printedFailure } from "../results/command-io";
 import { detailLevelOf } from "../results/detail";
-import type { GenerateData } from "../results/generate";
+import type { GenerateData, PackageGenerateData } from "../results/generate";
 import { execFor, failureFrom, labelledFailure } from "../results/json-io";
 import {
   missingArgumentFailure,
   USAGE_PREFIX,
 } from "../results/missing-argument";
 import { DETAIL_LEVEL, type DetailLevel, VALUE_FLAG } from "./flags";
+import { generateResourceOutcome } from "./generate-resource";
 
 export interface GenerateOptions {
   target: string | undefined;
   name: string | undefined;
   description: string | undefined;
+  /** `--answer resource.<key>=<value>`, for `generate resource`. */
+  answers?: readonly string[];
   dryRun: boolean;
   yes: boolean;
   cwd: string;
@@ -68,7 +71,7 @@ function generatedData(
   result: GeneratePackageResult,
   repoRoot: string,
   detail: DetailLevel,
-): GenerateData {
+): PackageGenerateData {
   const path = (file: string) => normalizePath(relative(repoRoot, file));
   const contents =
     detail === DETAIL_LEVEL.full
@@ -97,7 +100,9 @@ function unknownTarget(io: CommandIo, target: string | undefined): CliError {
       code: CLI_ERROR_CODE.INVALID_FLAG_VALUE,
       message,
       param: TARGET_ARGUMENT,
-      missing: [{ flag: TARGET_ARGUMENT, choices: [PACKAGE_TARGET] }],
+      missing: [
+        { flag: TARGET_ARGUMENT, choices: Object.values(GENERATE_TARGET) },
+      ],
     },
     [`${USAGE_PREFIX}${COMMAND_USAGE[CLI_COMMAND.generate]}`],
   );
@@ -193,11 +198,39 @@ function printGenerated(
   }
 }
 
+async function generateResource(
+  opts: GenerateOptions,
+  io: CommandIo,
+): Promise<CommandOutcome<GenerateData>> {
+  if (!opts.name) {
+    const failure = missingArgumentFailure(io, {
+      argument: NAME_ARGUMENT,
+      message: "missing resource name",
+      usage: COMMAND_USAGE[CLI_COMMAND.generate],
+      cwd: opts.cwd,
+    });
+    return { data: {}, failure };
+  }
+  return await generateResourceOutcome(
+    {
+      name: opts.name,
+      answers: opts.answers ?? [],
+      dryRun: opts.dryRun,
+      yes: opts.yes,
+      cwd: opts.cwd,
+      detail: opts.detail,
+    },
+    io,
+  );
+}
+
 export async function generateOutcome(
   opts: GenerateOptions,
   io: CommandIo,
 ): Promise<CommandOutcome<GenerateData>> {
   const detail = detailLevelOf(opts.detail);
+  if (opts.target === GENERATE_TARGET.resource)
+    return await generateResource(opts, io);
   if (opts.target !== PACKAGE_TARGET) {
     return { data: {}, failure: unknownTarget(io, opts.target) };
   }

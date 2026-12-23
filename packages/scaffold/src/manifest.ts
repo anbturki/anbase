@@ -9,6 +9,11 @@ import {
   ownershipOf,
 } from "./ownership/modes";
 import { isPackageName } from "./pkg";
+import {
+  parseResourceEntry,
+  RESOURCE_RECORD_NAME,
+  type ResourceEntry,
+} from "./resources";
 
 /**
  * A manifest recording ejected packages is written at least at this version,
@@ -17,9 +22,13 @@ import { isPackageName } from "./pkg";
  */
 export const EJECTED_MANIFEST_VERSION = 3;
 
+/** Like `ejected`: a manifest recording generated resources is written at least at this version. */
+export const RESOURCES_MANIFEST_VERSION = 4;
+
 /** The highest manifest version this CLI reads: the newest it can write, for any shape or with packages ejected. */
 export const MANIFEST_VERSION = Math.max(
   EJECTED_MANIFEST_VERSION,
+  RESOURCES_MANIFEST_VERSION,
   ...Object.values(MANIFEST_SHAPES).map((shape) => shape.version),
 );
 export const MANIFEST_PATH = ".anbase/manifest.json";
@@ -88,6 +97,11 @@ export interface Manifest {
    * Optional, so manifests without it (and CLIs that predate it) read as before.
    */
   ejected?: Record<string, EjectedEntry>;
+  /**
+   * What `anbase generate resource` wrote, by resource name. Optional, so
+   * manifests without it (and CLIs that predate it) read as before.
+   */
+  resources?: Record<string, ResourceEntry>;
 }
 
 export class ManifestVersionError extends Error {
@@ -185,6 +199,25 @@ function parseEjected(
   return ejected;
 }
 
+function parseResources(
+  path: string,
+  raw: unknown,
+): Record<string, ResourceEntry> | undefined {
+  if (raw === undefined) return undefined;
+  if (!isRecord(raw)) {
+    throw new ManifestShapeError(path, "`resources` must be an object");
+  }
+  const resources: Record<string, ResourceEntry> = {};
+  for (const [name, value] of Object.entries(raw)) {
+    const entry = parseResourceEntry(value);
+    if (entry === null || !RESOURCE_RECORD_NAME.test(name)) {
+      throw new ManifestShapeError(path, `resource "${name}" is malformed`);
+    }
+    resources[name] = entry;
+  }
+  return resources;
+}
+
 function parseFiles(path: string, raw: unknown): Record<string, FileEntry> {
   if (raw === undefined) return {};
   if (!isRecord(raw)) {
@@ -263,6 +296,7 @@ function parseManifest(path: string, raw: string): Manifest {
     files: parseFiles(path, parsed.files),
     pinned: parsePinned(path, parsed.pinned),
     ejected: parseEjected(path, parsed.ejected),
+    resources: parseResources(path, parsed.resources),
   };
 }
 
@@ -296,9 +330,14 @@ function serialized(manifest: Manifest): Record<string, unknown> {
 
 function writtenVersion(manifest: Manifest): number {
   const shapeVersion = MANIFEST_SHAPES[ownershipOf(manifest)].version;
-  const hasEjected = Object.keys(manifest.ejected ?? {}).length > 0;
-  if (!hasEjected) return shapeVersion;
-  return Math.max(shapeVersion, EJECTED_MANIFEST_VERSION);
+  let version = shapeVersion;
+  if (Object.keys(manifest.ejected ?? {}).length) {
+    version = Math.max(version, EJECTED_MANIFEST_VERSION);
+  }
+  if (Object.keys(manifest.resources ?? {}).length) {
+    version = Math.max(version, RESOURCES_MANIFEST_VERSION);
+  }
+  return version;
 }
 
 export function newManifest(opts: {

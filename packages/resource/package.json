@@ -1,0 +1,90 @@
+{
+  "name": "@anbase/resource",
+  "version": "0.1.0",
+  "description": "CRUD resources from one drizzle table: a repository port with a drizzle adapter, a service with hooks, Elysia routes behind sessionGuard, and Standard Schema validation through drizzle-zod.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./constants": {
+      "types": "./dist/constants.d.ts",
+      "default": "./dist/constants.js"
+    },
+    "./drizzle": {
+      "types": "./dist/drizzle.d.ts",
+      "default": "./dist/drizzle.js"
+    },
+    "./elysia": {
+      "types": "./dist/elysia.d.ts",
+      "default": "./dist/elysia.js"
+    },
+    "./zod": {
+      "types": "./dist/zod.d.ts",
+      "default": "./dist/zod.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/elysia": "workspace:*",
+    "@anbase/errors": "workspace:*",
+    "@anbase/extend": "workspace:*",
+    "@anbase/logger": "workspace:*",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "^0.45.3",
+    "drizzle-zod": "0.8.3",
+    "elysia": "^1.4.30",
+    "postgres": "3.4.9",
+    "zod": "^4.6.5"
+  },
+  "dependencies": {
+    "@anbase/db": "workspace:*",
+    "@standard-schema/spec": "^1.1.0"
+  },
+  "peerDependencies": {
+    "@anbase/errors": "^0.3.2",
+    "@anbase/extend": "^0.1.0",
+    "@anbase/elysia": "^0.20.0",
+    "drizzle-orm": "^0.45.2",
+    "elysia": "^1",
+    "drizzle-zod": "^0.8.3",
+    "zod": "^4"
+  },
+  "peerDependenciesMeta": {
+    "@anbase/elysia": {
+      "optional": true
+    },
+    "drizzle-orm": {
+      "optional": true
+    },
+    "elysia": {
+      "optional": true
+    },
+    "drizzle-zod": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/resource"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

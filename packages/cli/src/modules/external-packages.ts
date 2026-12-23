@@ -23,6 +23,7 @@ export const EXTERNAL_PACKAGE_RANGES = {
   "@types/node": "^26.6.2",
   "drizzle-kit": "0.31.11",
   "drizzle-orm": "^0.45.3",
+  "drizzle-zod": "0.8.3",
   elysia: "^1.4.30",
   "lucide-react": "^1.48.0",
   "next-intl": "^4.14.9",

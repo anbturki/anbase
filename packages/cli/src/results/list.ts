@@ -88,8 +88,19 @@ export type ListPreset = {
 /** An installed module package the project has not registered, so not loaded. */
 export type ListCandidate = { name: string; version: string };
 
+/** A generator `anbase generate` runs, with the answers it takes. */
+export type ListGenerator = {
+  id: string;
+  version: string;
+  command: string;
+  requires: readonly string[];
+  answers: Record<string, ListAnswer>;
+};
+
 export type ListData = {
   presets: readonly ListPreset[];
+  /** With the presets: what `anbase generate` writes into a project. */
+  generators?: readonly ListGenerator[];
   modules: readonly Partial<ListModule>[];
   /** Modules matching the filter, before paging. */
   total: number;
@@ -134,6 +145,14 @@ export function listAnswer(spec: AnswerSpec): ListAnswer {
         format: spec.format,
       };
   }
+}
+
+export function listAnswersOf(
+  specs: Readonly<Record<string, AnswerSpec>>,
+): Record<string, ListAnswer> {
+  return Object.fromEntries(
+    Object.entries(specs).map(([key, spec]) => [key, listAnswer(spec)]),
+  );
 }
 
 function listAnswers(

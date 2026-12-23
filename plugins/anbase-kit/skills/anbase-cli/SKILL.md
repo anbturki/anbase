@@ -366,6 +366,14 @@ Inside a clone of the anbase repository, run it as `bun run cli -- <command>` (o
   an already-present file (without `--force`)
   exits 1 with `Nothing was added.` See "Component registry" below - this
   is a different, deliberately unmanifested mechanism from `add`/`remove`.
+- `anbase generate resource <name> --answer resource.fields=<fields>
+  [--answer resource.<key>=<value>]... [--dry-run] [--yes] [--detail
+  summary|full] [--cwd <path>]` - writes one CRUD resource on
+  `@anbase/resource`: its drizzle table, body schemas, repository,
+  service, routes and tests, mounts the routes, installs what they import
+  and records the resource in the manifest. It never overwrites a file:
+  any target that exists stops it with `RESOURCE_EXISTS` and nothing
+  written. See "Generating a resource" below.
 
 ## Machine contract (`--json`)
 
@@ -407,7 +415,7 @@ opt-in:
 | `--fields <a,b>` | `list`, `doctor` | every field | keep only these module fields (`list`, `id` always kept) or sections (`doctor`) |
 | `<module-id>...` | `list` | every module | only these modules |
 | `--limit <n>` / `--cursor <c>` | `list` | 50 per page | page through modules with the returned `nextCursor` |
-| `--detail summary\|full` | `add`, `upgrade`, `generate package`, `upstream`, `reattach` | `summary` | `full` adds unchanged entries, diffs and file bodies |
+| `--detail summary\|full` | `add`, `upgrade`, `generate package`, `generate resource`, `upstream`, `reattach` | `summary` | `full` adds unchanged entries, diffs and file bodies |
 | plans | `add`, `upgrade`, `init`, `remove`, `component add` | changed entries only | each entry is a path and a change word, plus `counts`; file bodies only with `--detail full` |
 
 `--fields`, `--limit` and `--cursor` need `--json`; without it they exit 2.
@@ -431,6 +439,7 @@ Coding agents' shells have no terminal, so they never reach a prompt.
 | `remove` | Remove `<module>`? | `--yes` | `INPUT_REQUIRED` |
 | `remove` | Also delete the seeded files? | `--seeded keep\|delete` | No, the files are kept |
 | `generate package` | Generate? | `--yes` | `INPUT_REQUIRED` |
+| `generate resource` | Generate? | `--yes` | `INPUT_REQUIRED` |
 
 A confirm before writes never defaults to Yes: with no one to ask, the run
 needs `--yes`, so consent is always stated.
@@ -523,7 +532,7 @@ Exit codes:
 Exit 4 is reserved for authentication failures through `gh`.
 
 Other codes, all exit 1: `DECLINED`, `NOT_A_PROJECT`, `UNKNOWN_MODULE`, `CHECK_FAILED`,
-`INVALID_ANSWER`, `RENDER_REFUSED`, `INVALID_CONFIG`, `PACKAGE_EXISTS`,
+`INVALID_ANSWER`, `RENDER_REFUSED`, `INVALID_CONFIG`, `PACKAGE_EXISTS`, `RESOURCE_EXISTS`,
 `EJECT_FAILED`, `RELEASE_TAG_MISSING`, `RELEASE_MISSING_CHANGES`, `EJECT_ROLLBACK_FAILED`,
 `COMMAND_FAILED`, `MIGRATION_REFUSED`, `AUTH_GENERATE_FAILED` (better-auth's `auth generate` failed at the installed version and again at the module's range; the message names both), `SEED_CONFLICT`, `UPGRADE_BLOCKED`,
 `UPGRADE_REFUSED`, `UPGRADE_HOOK_FAILED`, `DROPPED_DELETE_FAILED`, `FLOOR_UNMET` (a range is still below a module's floor after `--apply` ran its bumps; see "Security floors"),
@@ -602,7 +611,7 @@ anbase list --json                                   # presets + every module (o
 anbase list auth db --json --fields id,requires,answers
 anbase list --json --fields id --limit 10            # then: --cursor <nextCursor>
 ```
-`data`: `presets` (only on the plain first page: no module ids, `--fields` or `--cursor`), `modules`, `total` (modules matching before paging), `truncated` and `nextCursor` (present while more pages remain), `candidates` (with `--cwd`: installed `anbase-module` packages not registered, `{name, version}`). Each module: `id`, `name`, `version`, `category`, `description`, `requires`, `conflicts`, `observes`, `answers` (`{<key>: {kind, description, default, values | min,max | pattern,format}}`; `pattern` is a regular-expression source).
+`data`: `presets` and `generators` (only on the plain first page: no module ids, `--fields` or `--cursor`; a generator is `{id, version, command, requires, answers}`, its `answers` in the same shape as a module's, so `resource`'s answers are discoverable here), `modules`, `total` (modules matching before paging), `truncated` and `nextCursor` (present while more pages remain), `candidates` (with `--cwd`: installed `anbase-module` packages not registered, `{name, version}`). Each module: `id`, `name`, `version`, `category`, `description`, `requires`, `conflicts`, `observes`, `answers` (`{<key>: {kind, description, default, values | min,max | pattern,format}}`; `pattern` is a regular-expression source).
 
 | Flag | Default | Effect |
 |---|---|---|
@@ -618,7 +627,7 @@ A cursor belongs to the module ids it was returned for (in any order): one from 
 anbase doctor --json
 anbase doctor --json --fields findings,bumps
 ```
-`data`: `project` (`name`, `preset`, `scope`, `ownership`), `modules` (`{id, version}`), `files` (managed projects: `owned`, `patched`, `seeded` counts, `seededPaths`), `ejected` (per package: `base`, `latest`, `behind`, `copy`, `dependents`, `status`), `belowMinimum` (`workspace`, `package`, `range`, `minimum`, `raiseTo`, `modules`, `pinned`, and `reason` for a module's floor), `bumps` (`{workspace, command}` to run for each unpinned range), `unloaded`, `refreshes` (`{path, module}`: files whose anbase-managed content, such as the AGENTS.md block, is behind the project), `findings` (`{severity: error|warn, code, message, fix, source}`, errors first). A finding with `source: "module"` is a warning a module recorded while doctor read the project, and its `code` is that module's own (`GUIDELINE_SKIPPED`, `REFRESH_FAILED`, a third-party module's code); a finding without `source` is one of doctor's own checks, whose `code` is one of `RANGE_BELOW_MINIMUM`, `RANGE_BELOW_FLOOR` (a range below a module's floor, see "Security floors"), `RANGE_PINNED`, `FLOOR_UNCHECKED` and `FLOOR_WORKSPACES_UNLISTED` (warn: see "Security floors"), `RANGES_UNCHECKED`, `MODULE_NOT_LOADED`, `EJECTED_COPY_MISSING`, `EJECTED_SECOND_COPY`, `EJECTED_UNRESOLVED`, `EJECTED_BEHIND`, `EJECTED_LATEST_UNKNOWN`, `MANAGED_CONTENT_STALE`.
+`data`: `project` (`name`, `preset`, `scope`, `ownership`), `modules` (`{id, version}`), `files` (managed projects: `owned`, `patched`, `seeded` counts, `seededPaths`), `ejected` (per package: `base`, `latest`, `behind`, `copy`, `dependents`, `status`), `belowMinimum` (`workspace`, `package`, `range`, `minimum`, `raiseTo`, `modules`, `pinned`, and `reason` for a module's floor), `bumps` (`{workspace, command}` to run for each unpinned range), `unloaded`, `refreshes` (`{path, module}`: files whose anbase-managed content, such as the AGENTS.md block, is behind the project), `resources` (`{name, generator, version, missing?}`: every resource `anbase generate resource` recorded, `missing` naming its table or routes file when gone), `findings` (`{severity: error|warn, code, message, fix, source}`, errors first). A finding with `source: "module"` is a warning a module recorded while doctor read the project, and its `code` is that module's own (`GUIDELINE_SKIPPED`, `REFRESH_FAILED`, a third-party module's code); a finding without `source` is one of doctor's own checks, whose `code` is one of `RANGE_BELOW_MINIMUM`, `RANGE_BELOW_FLOOR` (a range below a module's floor, see "Security floors"), `RANGE_PINNED`, `FLOOR_UNCHECKED` and `FLOOR_WORKSPACES_UNLISTED` (warn: see "Security floors"), `RANGES_UNCHECKED`, `MODULE_NOT_LOADED`, `EJECTED_COPY_MISSING`, `EJECTED_SECOND_COPY`, `EJECTED_UNRESOLVED`, `EJECTED_BEHIND`, `EJECTED_LATEST_UNKNOWN`, `MANAGED_CONTENT_STALE`, `RESOURCE_FILES_MISSING` (warn: a recorded resource's table or routes file no longer exists).
 
 When a finding has severity `error` (an unpinned range below the minimum, a missing or doubled ejected copy, a copy past `--fail-behind`), the result is `ok: false` with `error.code: "CHECK_FAILED"` (exit 1) and `data` still present. Pinned ranges and a range check that could not run are `warn` findings, exit 0. `--fields <section,...>` keeps top-level sections (`project, modules, files, ejected, belowMinimum, bumps, unloaded, refreshes, findings`). A stale file is a `warn` finding, `MANAGED_CONTENT_STALE`, whose `fix` is `anbase upgrade --apply`. Outside a project: `NOT_A_PROJECT`, exit 1.
 
@@ -794,7 +803,7 @@ underscores (`EXTRA_STEP`); any other code fails the module with
 `extra`), so it never collides with an anbase code or another module's. Messages a module still prints with `ctx.log.warn`
 reach stderr only and are not listed.
 
-#### `init`, `remove`, `component add`, `generate package`
+#### `init`, `remove`, `component add`, `generate package`, `generate resource`
 
 | Command | `data` on success |
 |---|---|
@@ -804,6 +813,7 @@ reach stderr only and are not listed.
 | `component add [--dry-run]` | `components[{id, files, prerequisite?}], skipped?, existing?, dependencies?` (the `bun add` specs), `declared?` (packages already declared, left alone), `overrides?` (`--dependency` specs), `noInstall?`, `dryRun? \| applied?` |
 | `component registry [--dry-run]` | `out, files` (file names in `out`), `options{namespace, name, homepage, url?}`, `componentsJson?`, `existing?`, `dryRun? \| applied?` |
 | `generate package [--dry-run]` | `name, dir, files, contents? (--detail full), dryRun? \| applied?` |
+| `generate resource [--dry-run]` | `resource, files[{path, change: create\|update}], installs[{workspace, specs}], commands[{workspace, cmd, args}], answers` (every answer resolved, defaults included), `contents? (--detail full), existing?` (on `RESOURCE_EXISTS`), `next[{command, cwd, when}]?` (after a write: `bun run db:generate`, `bun run db:migrate`, `bun run test`), `dryRun? \| applied?` |
 
 Gotchas:
 - A "no" at a confirm is `DECLINED`, exit 1.
@@ -912,6 +922,7 @@ Listed cheapest first. Each `plan_*` tool writes nothing and is
 | `plan_eject` / `eject_package` | `anbase eject --dry-run` / without it | read, open world / destructive, open world | always |
 | `plan_upstream` / `upstream_package` | `anbase upstream --dry-run` / without it | read, open world / write, open world | always |
 | `plan_reattach` / `reattach_package` | `anbase reattach --dry-run` / without it | read, open world / destructive, open world | always |
+| `plan_generate_resource` / `generate_resource` | `anbase generate resource --dry-run` / `--yes` | read / write, open world | - (it never overwrites a file) |
 
 Arguments are the command's flags in camelCase (`projectDir` for `--cwd`,
 `answers` as an object keyed `<module>.<key>`, `bump: false` for
@@ -4791,6 +4802,116 @@ Gotchas:
   to Email Service, fails with `EmailBindingSendError` and a `code` such as
   `E_SENDER_NOT_VERIFIED`; see the `anbase-email` skill for destination
   limits on the account's plan.
+
+## Generating a resource
+
+`anbase generate resource <name>` writes one CRUD resource for a table:
+list, get, create, update and delete routes, guarded by the session guard,
+on the `@anbase/resource` package (see the `anbase-resource` skill). The
+files are thin calls into the package and belong to the project from the
+moment they are written; fixes arrive with `@anbase/resource` updates. Use
+it for a table a session reads and writes through the API; write a route by
+hand for anything that is not one row in one table. It needs the `db` and
+`backend` modules (`MISSING_DEPENDENCY` names the `anbase add` to run).
+
+```sh
+anbase generate resource note \
+  --answer 'resource.fields=title:text,body:text?,dueAt:timestamp?:index' \
+  --answer resource.scope=account_id --dry-run --json   # the plan, writes nothing
+anbase generate resource note \
+  --answer 'resource.fields=title:text,body:text?,dueAt:timestamp?:index' \
+  --answer resource.scope=account_id --yes
+cd packages/db && bun run db:generate && bun run db:migrate
+cd ../../apps/backend && bun run test
+```
+
+What lands on disk (`note`, default answers):
+
+| Path | Content |
+|---|---|
+| `packages/db/src/schemas/note.ts` | the `notes` table (`primaryId()`, the scope column, the fields, `...timestamps`, `...softDelete` with `softDelete=true`), a keyset index on `(scope, created_at, id)`, one per `index`/`unique` field, and `export type Note` |
+| `packages/db/src/schemas/index.ts` | gains `export * from "./note";` |
+| `apps/backend/src/features/note/schemas.ts` | `noteSchemas = createResourceSchemas(notes, { managed })` |
+| `apps/backend/src/features/note/repository.ts` | `noteRepository = createDrizzleRepository(() => database.db, notes, {...})` |
+| `apps/backend/src/features/note/service.ts` | `noteService = createResourceService(noteRepository, { name: "note" })`; hooks go in a third argument |
+| `apps/backend/src/features/note/routes.ts` | `createNoteRoutes(session = resourceSession)` and `noteRoutes`, served at `path` |
+| `apps/backend/src/features/note/service.test.ts`, `routes.test.ts` | tests against the project's database (`tests`) |
+| `apps/backend/src/features/session.ts` | the session guard every resource shares, written with the first resource only (below) |
+| `apps/backend/src/routes/index.ts` | gains `import { noteRoutes } from "../features/note/routes";` and `.use(noteRoutes)` |
+| `apps/backend/package.json` | `bun add` of `@anbase/resource`, the db package, `drizzle-orm`, `drizzle-zod` and `zod` where not declared (a declared `@anbase/*` range below what the files import is raised, unless pinned); a `test` script, `bun --env-file=../../.env test`, when there is none |
+| `.anbase/manifest.json` | `resources.note`: `{ generator: "resource", version, generatedAt, answers }`; a manifest recording resources is written as version 4, above the version 3 every earlier CLI reads, so an older CLI refuses it (`MANIFEST_UNSUPPORTED`) rather than drop the record: every machine and CI job needs a CLI that knows resources |
+
+Then the project's own biome formats the written files. `anbase list`
+lists the generator with every answer below (`data.generators`), and
+`anbase doctor` reports each recorded resource whose files are gone
+(`RESOURCE_FILES_MISSING`).
+
+The plan carries `data.warnings`: `RESOURCE_SHARED_ROWS` when the resource
+has no scope and serves update or delete, since every caller those routes
+admit can then change every row; the message names who (any signed-in
+caller for a `session` route, anyone for a `public` one). The default
+`scope=none` with every operation does this; `operations=list,get,create`
+does not. Human output prints it as a `warn` line.
+
+| Answer | Type | Default | Effect |
+|---|---|---|---|
+| `resource.fields` | comma-separated `<name>:<type>[?][:unique][:index][:default=<value>]` | required | the columns besides id, scope and timestamps. `<name>` camelCase (the column is its snake_case), `<type>` one of `text`, `integer`, `boolean`, `timestamp`, `uuid`, `jsonb`; `?` makes it nullable; `unique` and `index` add an index (on the scope too when scoped); `default=` takes letters, digits, spaces and `. _ -` for text, a whole number, `true`/`false`, `now` for a timestamp, `random` for a uuid, nothing for jsonb. `id`, `createdAt`, `updatedAt`, `deletedAt` and the scope are taken |
+| `resource.plural` | camelCase | `<name>s` | the table export (`notes`) and, in snake_case, the table (`notes`, `blog_posts`) |
+| `resource.path` | snake_case segments, no trailing slash | `/api/<plural in snake_case>` | where the collection is served; not under `/api/auth`, `/api/webhooks` or the auth published prefix |
+| `resource.scope` | `none` or a snake_case column | `none` | a `text not null` column every query filters on, set from the session guard's scope, never from the body. Always `text`, since better-auth ids are text; for a `uuid` scope, change the column in the table file (yours) before `db:generate` |
+| `resource.id` | `uuid` | `uuid` | the primary key, a UUID Postgres generates |
+| `resource.timestamps` | boolean | `true` | `createdAt`/`updatedAt`; lists order newest first by `(created_at, id)`, else by id |
+| `resource.softDelete` | boolean | `false` | a `deletedAt` column: delete sets it and the row is never read again |
+| `resource.operations` | comma-separated `list,get,create,update,delete` | all five | the routes served |
+| `resource.guards` | `session`, `public`, or `<operation>:<guard>` entries | `session` | who may call each operation; an operation not named is `session`. `public` is refused on a scoped resource |
+| `resource.pagination` | `keyset` | `keyset` | lists page by an opaque `cursor` |
+| `resource.pageSize` | integer 1-1000 | `20` | rows when the request names no `limit` |
+| `resource.maxPageSize` | integer 1-1000, at least `pageSize` | `100` | the most rows a list returns |
+| `resource.layout` | `feature` | `feature` | one directory per resource under `dir` |
+| `resource.tests` | `route,service`, either one, or `off` | `route,service` | the generated tests |
+| `resource.dir` | lowercase directory under `apps/backend/src` | `features` | where the feature directories and `session.ts` go |
+
+The session guard. Every generated route but a `public` one goes through
+`resourceSession` in `apps/backend/src/<dir>/session.ts`, a `sessionGuard`
+from `@anbase/elysia`, written once and then the project's:
+
+- With the `auth` module applied, it reads better-auth's session
+  (`auth.api.getSession`) and, with `auth.organizations`, takes
+  `activeOrganizationId` as the scope, after checking on every request that the
+  caller is still a member of it. Without organizations every session
+  has no scope, so scoped routes answer 403 until `scopeOf` returns one.
+- Without `auth`, `resolveResourcePrincipal` returns `null`, so every
+  guarded route answers 401 `unauthenticated` until you make it read your
+  sessions or tokens. That is deliberate: a generated API is closed until
+  you say who may call it.
+
+The tests run against `DATABASE_URL` (migrate first): they create rows in
+a random scope, exercise every served route through the test guard they
+build from test headers (with a `unique` field, a duplicate answers 409),
+and delete their rows afterwards. In CI they need
+the same Postgres the `github-actions` module's ci job starts.
+
+Refusals, each with nothing written:
+
+| Code | When |
+|---|---|
+| `RESOURCE_EXISTS` | the manifest records the name, another resource has the plural or path, or a target file exists (`data.existing` lists them; the shared `session.ts` and the barrels are not targets) |
+| `MISSING_DEPENDENCY` | `db` or `backend` is not applied; `next` holds the `anbase add` |
+| `INVALID_ANSWER` | an answer refused, naming it (`--answer resource.guards: create cannot be public on a scoped resource ...`), or an index name over Postgres' 63 characters |
+| `RENDER_REFUSED` | `routes/index.ts` no longer exports its `new Elysia()` chain, the schemas barrel is gone, or `<dir>/session.ts` exists without exporting `resourceSession` (another file of yours at that path): `hint` says which to fix |
+| `INVALID_FLAG_VALUE` (exit 2) | the name is not camelCase |
+| `COMMAND_FAILED` | the install failed: the files this run wrote are deleted and the barrels and `apps/backend/package.json` put back; `bun.lock` is left to bun, so run `bun install` if the failed `bun add` touched it |
+
+Gotchas:
+
+- The routes are mounted as plain Elysia instances, so an Eden Treaty
+  client does not see their types.
+- The generator writes the table, never SQL: `bun run db:generate` writes
+  the migration. Generate after rebasing, one `db:generate` per branch, or
+  two branches' migrations collide.
+- Removing a resource is by hand for now: delete its files, the two barrel
+  lines and its `resources` entry; the next `db:generate` writes the
+  `DROP TABLE`.
 
 ## Component registry
 

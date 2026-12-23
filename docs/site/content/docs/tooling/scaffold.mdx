@@ -208,9 +208,19 @@ From `src/index.ts`:
   `FILE_KINDS` (`owned`: written whole and merged on upgrade; `patched`:
   module edits over foreign content, compared key by key; `seeded`: written
   once, then the project's), via `recordFile` / `forgetFile`. A v1
-  manifest reads as v2 with `files: {}`. `MANIFEST_VERSION` (3) is the
+  manifest reads as v2 with `files: {}`. `MANIFEST_VERSION` (4) is the
   highest version this package reads; the version written follows the
   manifest's ownership mode (`MANIFEST_SHAPES`, below).
+- `manifest.resources` (`Record<name, ResourceEntry>`, optional) - what a
+  generator wrote, by name: `{ generator, version, generatedAt, answers }`
+  (`ResourceEntry`, `parseResourceEntry`, `RESOURCE_RECORD_NAME`: a letter,
+  then letters and digits). `anbase generate resource` records one per
+  resource. A non-empty section writes the manifest at
+  `RESOURCES_MANIFEST_VERSION` (4), one above the version 3 that `ejected`
+  and create-once manifests use and every earlier CLI reads, so an older
+  CLI refuses it (`ManifestVersionError`) instead of parsing it and
+  dropping the records on its next write. `MANIFEST_VERSION` is now 4. A
+  malformed entry or name is a `ManifestShapeError`.
 - Ownership modes: `OWNERSHIP_MODES` (`create-once`, `managed`; keyed
   `OWNERSHIP_MODE`), recorded as `manifest.ownership`.
   `OWNERSHIP_DEFAULTS.recorded` (`managed`) is what an absent field means,

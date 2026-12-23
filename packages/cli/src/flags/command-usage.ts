@@ -111,7 +111,7 @@ function positionals(command: CliCommand): readonly string[] {
     case CLI_COMMAND.component:
       return [choices(Object.values(COMPONENT_ACTION)), "[name...]"];
     case CLI_COMMAND.generate:
-      return [GENERATE_TARGET.package, "<name>"];
+      return [choices(Object.values(GENERATE_TARGET)), "<name>"];
     case CLI_COMMAND.eject:
     case CLI_COMMAND.upstream:
     case CLI_COMMAND.reattach:

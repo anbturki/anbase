@@ -40,6 +40,10 @@ import {
   EjectRollbackError,
   ReleaseTagMissingError,
 } from "../eject/errors";
+import { ResourceApplyError } from "../generators/resource/apply";
+import { FieldSpecError } from "../generators/resource/fields";
+import { ResourcePlanError } from "../generators/resource/plan";
+import { IdentifierTooLongError } from "../generators/resource/templates/table";
 import { AgentFilesUnreachableError } from "../modules/anbase/unreachable-error";
 import { AuditDeltaError } from "../modules/audit/sql";
 import { AuthGenerateError } from "../modules/auth/auth-cli";
@@ -84,6 +88,10 @@ export const ERROR_CLASS_CODES: readonly (readonly [
   [ExecError, CLI_ERROR_CODE.COMMAND_FAILED],
   [InvalidPackageNameError, CLI_ERROR_CODE.INVALID_PACKAGE_NAME],
   [PackageAlreadyExistsError, CLI_ERROR_CODE.PACKAGE_EXISTS],
+  [FieldSpecError, CLI_ERROR_CODE.INVALID_ANSWER],
+  [IdentifierTooLongError, CLI_ERROR_CODE.INVALID_ANSWER],
+  [ResourcePlanError, CLI_ERROR_CODE.RENDER_REFUSED],
+  [ResourceApplyError, CLI_ERROR_CODE.WRITE_FAILED],
   [UpgradeFilesError, CLI_ERROR_CODE.INVALID_CONFIG],
   [AuditDeltaError, CLI_ERROR_CODE.MIGRATION_REFUSED],
   [AppRoleDeltaError, CLI_ERROR_CODE.MIGRATION_REFUSED],

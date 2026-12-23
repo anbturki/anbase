@@ -29,6 +29,7 @@ export const ANBASE_DEP_VERSIONS = {
   "@anbase/primitives": "^0.2.3",
   "@anbase/query": "^0.4.0",
   "@anbase/rate-limit": "^0.5.0",
+  "@anbase/resource": "^0.1.0",
   "@anbase/reverse-proxy": "^0.4.0",
   "@anbase/scaffold": "^0.19.0",
   "@anbase/sent-links": "^0.4.1",

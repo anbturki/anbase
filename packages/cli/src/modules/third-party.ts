@@ -1,3 +1,4 @@
+import { RESOURCE_EXTERNAL_PACKAGES } from "../generators/resource/packages";
 import type { BuiltInModuleId } from "../module-ids";
 import { AUDIT_EXTERNAL_PACKAGES } from "./audit";
 import { AUTH_SCHEMA_EXTERNAL_PACKAGES } from "./auth/apply-steps";
@@ -66,6 +67,11 @@ export const MODULE_THIRD_PARTY: readonly ModuleThirdParty[] = [
   { module: "shared", packages: SHARED_EXTERNAL_PACKAGES },
   { module: "db", packages: DB_EXTERNAL_PACKAGES },
   { module: "backend", packages: BACKEND_EXTERNAL_PACKAGES },
+  {
+    module: "backend",
+    part: "generate resource",
+    packages: RESOURCE_EXTERNAL_PACKAGES,
+  },
   { module: "ui", packages: UI_EXTERNAL_PACKAGES },
   { module: "query", packages: QUERY_EXTERNAL_PACKAGES },
   { module: "forms", packages: FORMS_EXTERNAL_PACKAGES },
