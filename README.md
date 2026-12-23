@@ -10,10 +10,12 @@ do all of it unattended.
   adapters.
 - **Agent-first.** Every command has a dry run, a JSON output and coded errors
   that name the next action. Every package ships its own docs in the tarball.
-- **Projects stay upgradable.** The CLI records what it generated and merges
-  new template versions into files you have edited.
+- **Your code stays yours.** Every generated file is the project's to edit,
+  and fixes arrive as `@anbase/*` package updates.
 
 anbase is pre-1.0: a minor version can change an API.
+
+Docs: https://anbturki.github.io/anbase
 
 ## Start a project
 
