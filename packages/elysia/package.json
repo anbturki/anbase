@@ -1,7 +1,7 @@
 {
   "name": "@anbase/elysia",
   "type": "module",
-  "version": "0.20.1",
+  "version": "0.20.2",
   "description": "Elysia plugins, plus hexagonal runtime selection (Bun/Docker or Cloudflare Workers) and a Next.js Route Handler mount.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -301,6 +301,7 @@ describe("generate package", () => {
       JSON.stringify({ name: "anbase" }),
     );
     mkdirSync(join(dir, "packages"));
+    writeFileSync(join(dir, "LICENSE"), "licence text\n");
   });
 
   test("--dry-run --json lists paths from the repo root, no bodies", async () => {

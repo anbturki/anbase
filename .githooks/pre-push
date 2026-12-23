@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#
+# Refuses a push whose commits carry a word from .leak-terms, in a message, a
+# path or an added line. A word removed by a later commit still counts, since
+# the push publishes every commit.
+set -euo pipefail
+
+terms="$(git rev-parse --path-format=absolute --git-common-dir)/../.leak-terms"
+[ -s "${terms}" ] || exit 0
+patterns="$(grep -v '^[[:space:]]*$' "${terms}")"
+
+while read -r _ local_sha _ _; do
+  [[ "${local_sha}" =~ ^0+$ ]] && continue
+  hits="$(git log -p --no-color --format='commit %h%n+%an %ae%n+%B' "${local_sha}" --not --remotes=origin |
+    grep -E '^(commit |\+|diff )' | grep -iF -- "${patterns}" | cut -c1-160 || true)"
+  if [ -n "${hits}" ]; then
+    echo "push refused: private words in the commits" >&2
+    echo "${hits}" >&2
+    exit 1
+  fi
+done
+bun run check:leaks

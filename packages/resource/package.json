@@ -1,6 +1,6 @@
 {
   "name": "@anbase/resource",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CRUD resources from one drizzle table: a repository port with a drizzle adapter, a service with hooks, Elysia routes behind sessionGuard, and Standard Schema validation through drizzle-zod.",
   "type": "module",
   "license": "Apache-2.0",
