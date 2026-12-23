@@ -46,7 +46,7 @@
     "@changesets/cli": "^3.0.3",
     "@dagrejs/graphlib": "4.0.5",
     "@happy-dom/global-registrator": "^20.14.5",
-    "@hookform/resolvers": "^5.9.1",
+    "@hookform/resolvers": "^7.0.24",
     "@tanstack/react-query": "^5.103.2",
     "@tanstack/react-table": "^9.2.4",
     "@testing-library/jest-dom": "^7.0.1",
