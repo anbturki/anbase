@@ -76,7 +76,7 @@ export function createScriptPublisher(
   return async (entry) => {
     const child = Bun.spawn(
       ["bash", options.script, entry.dir, `--registry=${options.registryUrl}`],
-      { cwd: options.cwd, stdio: ["ignore", "inherit", "inherit"] },
+      { cwd: options.cwd, stdio: ["inherit", "inherit", "inherit"] },
     );
     const exitCode = await child.exited;
     if (exitCode !== 0) {
