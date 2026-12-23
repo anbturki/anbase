@@ -25,8 +25,7 @@ for name in "${names[@]}"; do
   echo "@anbase/${name}"
   npx --yes npm@^11.15.0 trust github "@anbase/${name}" \
     --repo anbturki/anbase --file publish.yml --env npm --allow-publish --yes \
-    --registry=https://registry.npmjs.org/ \
-    --@anbase:registry=https://registry.npmjs.org/ || failed+=("${name}")
+    --registry=https://registry.npmjs.org/ || failed+=("${name}")
 done
 
 if [ "${#failed[@]}" -gt 0 ]; then
