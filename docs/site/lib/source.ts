@@ -44,7 +44,8 @@ export function getPageMarkdownUrl(page: (typeof source)["$inferPage"]) {
 
   return {
     segments,
-    url: withBasePath(`${docsContentRoute}/${segments.join("/")}`),
+    // fumadocs-ui adds the base path itself.
+    url: `${docsContentRoute}/${segments.join("/")}`,
   };
 }
 

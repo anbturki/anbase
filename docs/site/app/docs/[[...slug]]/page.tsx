@@ -1,17 +1,19 @@
+import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import {
   DocsBody,
   DocsDescription,
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
-  ViewOptionsPopover,
 } from "fumadocs-ui/layouts/docs/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
-import { gitConfig, githubUrl } from "@/lib/shared";
+import { gitConfig, githubUrl, withBasePath } from "@/lib/shared";
 import { getPageImageUrl, getPageMarkdownUrl, source } from "@/lib/source";
+
+const linkClass = buttonVariants({ color: "secondary", size: "sm" });
 
 export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const params = await props.params;
@@ -29,10 +31,15 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
       </DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover
-          markdownUrl={markdownUrl}
-          githubUrl={`${githubUrl}/blob/${gitConfig.branch}/docs/site/content/docs/${page.path}`}
-        />
+        <a href={withBasePath(markdownUrl)} className={linkClass}>
+          View Markdown
+        </a>
+        <a
+          href={`${githubUrl}/blob/${gitConfig.branch}/docs/site/content/docs/${page.path}`}
+          className={linkClass}
+        >
+          View on GitHub
+        </a>
       </div>
       <DocsBody>
         <MDX
