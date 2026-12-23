@@ -3,7 +3,8 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+      "env": ["DOCS_BASE_PATH", "DOCS_ORIGIN"],
+      "outputs": ["out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     }
   }
 }

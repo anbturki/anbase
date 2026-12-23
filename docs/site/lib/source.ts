@@ -2,7 +2,13 @@ import { loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
-import { docsContentRoute, docsImageRoute, docsRoute } from "./shared";
+import {
+  docsContentRoute,
+  docsImageRoute,
+  docsRoute,
+  siteOrigin,
+  withBasePath,
+} from "./shared";
 
 const docs = defineDocs({
   dir: "content/docs",
@@ -29,11 +35,7 @@ export function getPageImageUrl(page: (typeof source)["$inferPage"]) {
 
   return {
     segments,
-    url:
-      "/" +
-      [page.locale, ...docsImageRoute.split("/"), ...segments]
-        .filter(Boolean)
-        .join("/"),
+    url: withBasePath(`${docsImageRoute}/${segments.join("/")}`),
   };
 }
 
@@ -42,18 +44,15 @@ export function getPageMarkdownUrl(page: (typeof source)["$inferPage"]) {
 
   return {
     segments,
-    url:
-      "/" +
-      [page.locale, ...docsContentRoute.split("/"), ...segments]
-        .filter(Boolean)
-        .join("/"),
+    // fumadocs-ui adds the base path itself.
+    url: `${docsContentRoute}/${segments.join("/")}`,
   };
 }
 
 export async function getLLMText(page: (typeof source)["$inferPage"]) {
   const processed = await page.data.getText("processed");
 
-  return `# ${page.data.title} (${page.url})
+  return `# ${page.data.title} (${siteOrigin}${withBasePath(page.url)})
 
 ${processed}`;
 }
