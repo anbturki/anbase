@@ -56,7 +56,7 @@ describe("turbo task graph", () => {
         (t) => t.taskId === "site#build",
       );
 
-      expect(site?.outputs).toEqual([".next/**"]);
+      expect(site?.outputs).toEqual([".next/**", "out/**"]);
       expect(site?.excludedOutputs).toEqual([".next/cache/**", ".next/dev/**"]);
     },
     DRY_RUN_TIMEOUT_MS,
