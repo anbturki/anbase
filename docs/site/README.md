@@ -9,7 +9,7 @@ bun --filter=site run dev
 ```
 
 `next build` writes a static site to `out/`, which `.github/workflows/docs.yml`
-publishes to GitHub Pages. Any static host works:
+publishes to Cloudflare Workers. Any static host works:
 
 | Variable | Default | Meaning |
 |---|---|---|
