@@ -1,6 +1,10 @@
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { exec } from "./exec";
 import { ensureDir, exists, write } from "./files";
+
+const REPOSITORY_URL = "git+https://github.com/anbturki/anbase.git";
+const LICENSE_FILE = "LICENSE";
 
 const NAME_PATTERN = /^[a-z][a-z0-9-]*$/;
 
@@ -49,9 +53,8 @@ function packageJsonContent(name: string, description: string): string {
     name: `@anbase/${name}`,
     version: "0.1.0",
     description,
-    private: true,
     type: "module",
-    license: "UNLICENSED",
+    license: "Apache-2.0",
     main: "./dist/index.js",
     types: "./dist/index.d.ts",
     exports: {
@@ -69,6 +72,12 @@ function packageJsonContent(name: string, description: string): string {
     devDependencies: {
       "@anbase/config": "workspace:*",
     },
+    repository: {
+      type: "git",
+      url: REPOSITORY_URL,
+      directory: `packages/${name}`,
+    },
+    publishConfig: { access: "public" },
   };
   return `${JSON.stringify(pkg, null, 2)}\n`;
 }
@@ -129,12 +138,14 @@ function buildFiles(
   packageDir: string,
   name: string,
   description: string,
+  license: string,
 ): GeneratedFile[] {
   return [
     {
       path: join(packageDir, "package.json"),
       content: packageJsonContent(name, description),
     },
+    { path: join(packageDir, LICENSE_FILE), content: license },
     { path: join(packageDir, "tsconfig.json"), content: TSCONFIG_JSON },
     {
       path: join(packageDir, "tsconfig.build.json"),
@@ -157,7 +168,8 @@ export async function generatePackage(
     throw new PackageAlreadyExistsError(packageDir);
   }
 
-  const files = buildFiles(packageDir, opts.name, opts.description);
+  const license = await readFile(join(opts.repoRoot, LICENSE_FILE), "utf8");
+  const files = buildFiles(packageDir, opts.name, opts.description, license);
 
   if (opts.dryRun) {
     return { packageDir, files, written: false };

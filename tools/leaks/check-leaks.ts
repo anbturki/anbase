@@ -35,8 +35,13 @@ const PATTERNS: readonly { readonly kind: string; readonly pattern: RegExp }[] =
     { kind: "Slack token", pattern: /\bxox[abprs]-[A-Za-z0-9-]{20,}/g },
   ];
 
-function privateTerms(): string[] {
-  const path = join(repoRoot, PRIVATE_TERMS_FILE);
+/** The main checkout's list, so a linked worktree is held to the same words. */
+async function privateTerms(): Promise<string[]> {
+  const gitDir =
+    await Bun.$`git rev-parse --path-format=absolute --git-common-dir`
+      .cwd(repoRoot)
+      .text();
+  const path = join(gitDir.trim(), "..", PRIVATE_TERMS_FILE);
   if (!existsSync(path)) return [];
   return readFileSync(path, "utf8")
     .split("\n")
@@ -69,7 +74,7 @@ const files = listed
   .filter(
     (path) => path && !BINARY.test(path) && existsSync(join(repoRoot, path)),
   );
-const terms = privateTerms();
+const terms = await privateTerms();
 const hits = files.flatMap((path) => [
   ...findings(readFileSync(join(repoRoot, path), "utf8"), terms).map(
     (hit) => `${path}:${hit}`,
