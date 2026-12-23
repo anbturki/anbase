@@ -15,7 +15,7 @@ do all of it unattended.
 
 anbase is pre-1.0: a minor version can change an API.
 
-Docs: https://anbturki.github.io/anbase
+Docs: https://anbase.aliturki.com
 
 ## Start a project
 
