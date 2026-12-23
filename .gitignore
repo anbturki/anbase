@@ -37,6 +37,8 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # Claude Code local settings (per-machine, never shared)
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+.claude/agent-memory/
+.claude/agent-memory-local/
 
 # git worktrees (local scratch checkouts, never committed)
 .worktrees/

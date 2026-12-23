@@ -1,6 +1,4 @@
-// Both sides are manifests read out of a tarball, so the only asymmetry is the
-// `private: true` guard that scripts/publish.sh strips for the duration of a
-// publish and that never reaches the registry.
+// `private` only guards against an accidental publish; a consumer never reads it.
 const UNPUBLISHED_KEYS = ["private"] as const;
 
 // A published package's devDependencies are never installed downstream - npm

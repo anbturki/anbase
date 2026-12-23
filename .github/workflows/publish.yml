@@ -1,0 +1,92 @@
+name: publish
+
+# Publishes every package version npm lacks, once a maintainer approves the
+# `npm` environment. npm trusts this file name and environment for each package
+# (scripts/trust-publisher.sh), so renaming either stops publishing.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/*/package.json"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      pending: ${{ steps.pending.outputs.pending }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Find versions npm lacks
+        id: pending
+        run: |
+          pending="$(bun tools/publish-unpublished/publish-unpublished.ts --dry-run)"
+          if [ -n "${pending}" ]; then
+            printf '%s\n' "### To publish" "${pending}" >> "${GITHUB_STEP_SUMMARY}"
+            echo "pending=true" >> "${GITHUB_OUTPUT}"
+          fi
+      - if: steps.pending.outputs.pending == 'true'
+        run: env -u CI bun run ci:gate
+
+  publish:
+    needs: gate
+    if: needs.gate.outputs.pending == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      # npm signs in through OIDC, which needs npm 11.5.1 or later.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - name: Publish in dependency order and tag each release
+        env:
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: bun tools/publish-unpublished/publish-unpublished.ts
+      # A failed publish still leaves tags for the packages before it.
+      - name: Push release tags
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git push origin 'refs/tags/@anbase/*'
+      - name: Create a GitHub release for a new CLI version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="@anbase/cli@$(jq -r .version packages/cli/package.json)"
+          if ! gh release view "${tag}" >/dev/null 2>&1; then
+            gh release create "${tag}" --verify-tag --title "${tag}" --generate-notes
+          fi

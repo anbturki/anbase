@@ -17,6 +17,17 @@
 | `check:docs` | `docs/site/content` matches the skills it is generated from |
 | `check:leaks` | no credentials, personal emails or home paths; add your own words to a local `.leak-terms` file |
 
+Run the leak check before every push too: `git config core.hooksPath .githooks`.
+
+## Releasing (maintainers)
+
+1. `bun run version:packages` turns the changesets into versions and
+   changelogs. Merge that as a pull request.
+2. The `publish` workflow runs the gate, then waits for approval of the `npm`
+   environment and publishes every version npm lacks.
+3. npm accepts a new package's first version only from a signed-in person:
+   `bun run publish:package <name>`, then `scripts/trust-publisher.sh <name>`.
+
 ## Where things live
 
 | Path | Contents |

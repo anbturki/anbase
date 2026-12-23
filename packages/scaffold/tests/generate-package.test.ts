@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -13,6 +19,7 @@ let repoRoot: string;
 beforeEach(() => {
   repoRoot = mkdtempSync(join(tmpdir(), "anbase-scaffold-generate-"));
   mkdirSync(join(repoRoot, "packages"), { recursive: true });
+  writeFileSync(join(repoRoot, "LICENSE"), "licence text\n");
 });
 
 afterEach(() => {
@@ -32,6 +39,7 @@ describe("generatePackage", () => {
     expect(result.packageDir).toBe(join(repoRoot, "packages", "widgets"));
     expect(result.files.map((f) => f.path).sort()).toEqual(
       [
+        join(result.packageDir, "LICENSE"),
         join(result.packageDir, "package.json"),
         join(result.packageDir, "src", "index.ts"),
         join(result.packageDir, "tsconfig.build.json"),
@@ -75,9 +83,8 @@ describe("generatePackage", () => {
       name: "@anbase/widgets",
       version: "0.1.0",
       description: "Widget things.",
-      private: true,
       type: "module",
-      license: "UNLICENSED",
+      license: "Apache-2.0",
       main: "./dist/index.js",
       types: "./dist/index.d.ts",
       exports: {
@@ -90,6 +97,12 @@ describe("generatePackage", () => {
         build: "bash ../../scripts/build-package.sh .",
       },
       devDependencies: { "@anbase/config": "workspace:*" },
+      repository: {
+        type: "git",
+        url: "git+https://github.com/anbturki/anbase.git",
+        directory: "packages/widgets",
+      },
+      publishConfig: { access: "public" },
     });
   });
 
@@ -139,6 +152,7 @@ describe("generatePackage runs its install and checks through the given exec", (
   beforeEach(() => {
     root = mkdtempSync(join(tmpdir(), "anbase-scaffold-generate-exec-"));
     mkdirSync(join(root, "packages"), { recursive: true });
+    writeFileSync(join(root, "LICENSE"), "licence text\n");
   });
   afterEach(() => {
     rmSync(root, { recursive: true, force: true });

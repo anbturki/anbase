@@ -58,8 +58,7 @@ export interface ModuleThirdParty {
 
 /**
  * Everything built-in modules install, pin or require that a manifest does
- * not show. The repo's dependency trust check reads this list, so a module
- * that adds one adds an entry here.
+ * not show. A module that adds one adds an entry here.
  */
 export const MODULE_THIRD_PARTY: readonly ModuleThirdParty[] = [
   { module: "base", packages: BASE_EXTERNAL_PACKAGES },
