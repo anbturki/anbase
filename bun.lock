@@ -193,7 +193,7 @@
     },
     "packages/cli": {
       "name": "@anbase/cli",
-      "version": "0.45.0",
+      "version": "0.46.0",
       "bin": {
         "anbase": "./dist/index.js",
       },
@@ -312,7 +312,7 @@
     },
     "packages/elysia": {
       "name": "@anbase/elysia",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "dependencies": {
         "@anbase/analytics": "workspace:*",
         "@anbase/logger": "workspace:*",
@@ -489,7 +489,7 @@
     },
     "packages/resource": {
       "name": "@anbase/resource",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@anbase/db": "workspace:*",
         "@standard-schema/spec": "^1.1.0",
@@ -537,7 +537,7 @@
     },
     "packages/scaffold": {
       "name": "@anbase/scaffold",
-      "version": "0.19.0",
+      "version": "0.20.0",
       "dependencies": {
         "@babel/parser": "^7.29.9",
         "@clack/prompts": "1.8.0",
