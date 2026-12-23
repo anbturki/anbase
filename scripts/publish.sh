@@ -6,7 +6,7 @@
 #   scripts/publish.sh packages/auth
 #   scripts/publish.sh auth --registry=http://127.0.0.1:4873
 #
-# `bun publish` signs in with the token in ~/.npmrc or NPM_CONFIG_TOKEN.
+# npm signs in with the login in ~/.npmrc (`npm login`).
 set -euo pipefail
 
 root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -46,7 +46,8 @@ if ! curl -fsS -m 15 -o /dev/null "${registry_url%/}/-/ping"; then
 fi
 
 pin_check_dir=""
-trap 'rm -rf "${pin_check_dir}"' EXIT
+pack_dir=""
+trap 'rm -rf "${pin_check_dir}" "${pack_dir}"' EXIT
 
 # A stale or missing build ships cleanly and only fails in the consumer.
 "${root_dir}/scripts/build-package.sh" "${package_dir}"
@@ -129,4 +130,10 @@ if ! bun "${root_dir}/tools/publish-drift/check-publish-drift.ts" \
   exit 1
 fi
 
-(cd "${package_dir}" && bun publish --ignore-scripts --access public --registry "${registry_url}")
+# bun packs because it resolves workspace:*; npm uploads because it lets the
+# command line override an @anbase registry set in user-level config. It
+# runs outside the repo, whose devEngines admits only bun.
+pack_dir="$(mktemp -d)"
+(cd "${package_dir}" && bun pm pack --quiet --ignore-scripts --filename "${pack_dir}/package.tgz" >/dev/null)
+(cd "${pack_dir}" && npm publish ./package.tgz --ignore-scripts --access public \
+  "--registry=${registry_url}" "--@anbase:registry=${registry_url}")
