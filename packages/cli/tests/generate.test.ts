@@ -20,6 +20,7 @@ async function makeAnbaseRepoRoot(): Promise<void> {
     JSON.stringify({ name: "anbase" }),
   );
   await mkdir(join(cwd, "packages"), { recursive: true });
+  await writeFile(join(cwd, "LICENSE"), "licence text\n");
 }
 
 describe("generateCommand", () => {
