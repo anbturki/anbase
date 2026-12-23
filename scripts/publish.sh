@@ -5,6 +5,7 @@
 #
 #   scripts/publish.sh packages/auth
 #   scripts/publish.sh auth --registry=http://127.0.0.1:4873
+#   scripts/publish.sh auth --pack-to=release/01-auth.tgz   checks and packs, uploads nothing
 #
 # npm signs in with the login in ~/.npmrc (`npm login`).
 set -euo pipefail
@@ -13,16 +14,18 @@ root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 registry_url="${ANBASE_REGISTRY_URL:-https://registry.npmjs.org}"
 
 if [ "$#" -eq 0 ]; then
-  echo "usage: $(basename "$0") <package-dir-or-name> [--registry=<url>]" >&2
+  echo "usage: $(basename "$0") <package-dir-or-name> [--registry=<url>] [--pack-to=<file>]" >&2
   exit 1
 fi
 
 package_arg="$1"
+pack_to=""
 shift
 
 for arg in "$@"; do
   case "${arg}" in
     --registry=*) registry_url="${arg#--registry=}" ;;
+    --pack-to=*) pack_to="${arg#--pack-to=}" ;;
     *)
       echo "unknown argument: ${arg}" >&2
       exit 1
@@ -128,6 +131,13 @@ if ! bun "${root_dir}/tools/publish-drift/check-publish-drift.ts" \
   "--registry=${registry_url}" "--package=${package_name}"; then
   echo "${package_dir}: ${package_name} did not pass the pre-publish drift check - see the reason above. If it reports drift at this version, bump before publishing; if it could not reach the registry, nothing was compared" >&2
   exit 1
+fi
+
+if [ -n "${pack_to}" ]; then
+  mkdir -p "$(dirname "${pack_to}")"
+  pack_file="$(cd "$(dirname "${pack_to}")" && pwd)/$(basename "${pack_to}")"
+  (cd "${package_dir}" && bun pm pack --quiet --ignore-scripts --filename "${pack_file}" >/dev/null)
+  exit 0
 fi
 
 # bun packs because it resolves workspace:*; npm uploads because it lets the

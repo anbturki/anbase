@@ -193,7 +193,7 @@
     },
     "packages/cli": {
       "name": "@anbase/cli",
-      "version": "0.46.0",
+      "version": "0.46.1",
       "bin": {
         "anbase": "./dist/index.js",
       },

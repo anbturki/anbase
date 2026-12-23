@@ -5,8 +5,9 @@ import { ENVELOPE_VERSION } from "./envelope";
 import { toCliError } from "./error-map";
 import { OUTPUT_MODE, type OutputMode } from "./output-mode";
 import type { Reporter } from "./reporter";
-import { type TextSink, writeAll } from "./reporters/json";
+import type { TextSink } from "./reporters/json";
 import { ERROR_LABEL } from "./spelling";
+import { writeAll } from "./write-all";
 
 const STDOUT_FD = 1;
 

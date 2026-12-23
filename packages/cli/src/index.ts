@@ -16,6 +16,7 @@ import { isCiEnv, promptModeOf } from "./contract/prompt-mode";
 import { selectReporter } from "./contract/reporter";
 import { lastResortFor, runReported } from "./contract/run-reported";
 import { flagSpelling } from "./contract/spelling";
+import { writeStdoutConsoleInFull } from "./contract/stdout-guard";
 import { isEntryPoint } from "./entry-point";
 import { withReservedStdout } from "./results/json-io";
 import { envelopeCommandOf, runLine } from "./run-line";
@@ -71,6 +72,7 @@ function crashed(err: unknown): number {
 
 // Importing the package (its exports point here) must not run the CLI.
 if (isEntryPoint(import.meta.url, process.argv[1])) {
+  writeStdoutConsoleInFull();
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (err: unknown) => process.exit(crashed(err)),

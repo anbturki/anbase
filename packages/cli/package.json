@@ -1,7 +1,7 @@
 {
   "name": "@anbase/cli",
   "type": "module",
-  "version": "0.46.0",
+  "version": "0.46.1",
   "description": "The anbase project CLI: scaffold and wire projects from composable modules.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -6,17 +6,33 @@
 set -euo pipefail
 
 terms="$(git rev-parse --path-format=absolute --git-common-dir)/../.leak-terms"
-[ -s "${terms}" ] || exit 0
-patterns="$(grep -v '^[[:space:]]*$' "${terms}")"
+work="$(mktemp -d)"
+trap 'rm -rf "${work}"' EXIT
 
-while read -r _ local_sha _ _; do
-  [[ "${local_sha}" =~ ^0+$ ]] && continue
-  hits="$(git log -p --no-color --format='commit %h%n+%an %ae%n+%B' "${local_sha}" --not --remotes=origin |
-    grep -E '^(commit |\+|diff )' | grep -iF -- "${patterns}" | cut -c1-160 || true)"
-  if [ -n "${hits}" ]; then
-    echo "push refused: private words in the commits" >&2
-    echo "${hits}" >&2
-    exit 1
-  fi
-done
-bun run check:leaks
+scan_commits() {
+  grep -v '^[[:space:]]*$' "${terms}" > "${work}/patterns"
+  local sha status
+  while read -r _ sha _ _; do
+    [[ "${sha}" =~ ^0+$ ]] && continue
+    git log --no-color --format='%h %an %ae%n%B' "${sha}" --not --remotes=origin > "${work}/text"
+    git log -p --text --diff-merges=first-parent --no-color --format='commit %h' "${sha}" --not --remotes=origin > "${work}/patches"
+    awk '/^(commit |\+|diff )/' "${work}/patches" >> "${work}/text"
+    status=0
+    grep -aniF -f "${work}/patterns" "${work}/text" > "${work}/hits" || status=$?
+    # grep answers 1 for no match; anything higher means it did not scan.
+    if [ "${status}" -gt 1 ]; then
+      echo "push refused: the commits could not be scanned" >&2
+      exit 1
+    fi
+    if [ "${status}" -eq 0 ]; then
+      echo "push refused: private words in the commits" >&2
+      cut -c1-160 "${work}/hits" >&2
+      exit 1
+    fi
+  done
+}
+
+if [ -s "${terms}" ]; then
+  scan_commits
+fi
+bun run check:leaks < /dev/null

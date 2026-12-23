@@ -7,8 +7,8 @@ import {
 } from "@anbase/mcp/server";
 import { configurePrompts, PROMPT_MODE } from "@anbase/scaffold";
 import { CLI_VERSION } from "../cli-version";
-import { writeAll } from "../contract/reporters/json";
 import { CLI_BIN } from "../contract/spelling";
+import { writeAll } from "../contract/write-all";
 import { listModules } from "../discovery";
 import { stderrLogger } from "../results/command-io";
 import {
