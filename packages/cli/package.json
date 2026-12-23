@@ -41,17 +41,17 @@
     "@anbase/reverse-proxy": "workspace:*",
     "@anbase/sent-links": "workspace:*",
     "@anbase/storage": "workspace:*",
-    "@base-ui/react": "^1.9.0",
-    "@better-auth/api-key": "^1.7.7",
-    "@better-auth/cimd": "1.7.7",
-    "@better-auth/mcp": "1.7.7",
-    "@better-auth/oauth-provider": "1.7.7",
-    "@better-auth/passkey": "1.7.7",
-    "@biomejs/biome": "2.5.14",
-    "@modelcontextprotocol/client": "^2.3.1",
+    "@base-ui/react": "^1.10.0",
+    "@better-auth/api-key": "^1.7.31",
+    "@better-auth/cimd": "1.7.31",
+    "@better-auth/mcp": "1.7.31",
+    "@better-auth/oauth-provider": "1.7.31",
+    "@better-auth/passkey": "1.7.31",
+    "@biomejs/biome": "2.6.11",
+    "@modelcontextprotocol/client": "^2.6.0",
     "@testing-library/react": "^16.3.3",
-    "better-auth": "^1.7.7",
-    "drizzle-orm": "^0.45.3",
+    "better-auth": "^1.7.31",
+    "drizzle-orm": "^0.45.4",
     "typescript": "^5.9.3"
   },
   "bin": {
@@ -62,7 +62,7 @@
     "@anbase/mcp": "workspace:*",
     "@anbase/scaffold": "workspace:*",
     "@anbase/slug": "workspace:*",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "repository": {
     "type": "git",

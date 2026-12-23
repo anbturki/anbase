@@ -19,6 +19,6 @@
     "@anbase/logger": "workspace:*",
     "@anbase/mcp": "workspace:*",
     "@anbase/scaffold": "workspace:*",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   }
 }

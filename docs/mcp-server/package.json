@@ -13,16 +13,16 @@
   },
   "devDependencies": {
     "@anbase/config": "workspace:*",
-    "@modelcontextprotocol/client": "^2.3.1"
+    "@modelcontextprotocol/client": "^2.6.0"
   },
   "dependencies": {
     "@anbase/errors": "workspace:*",
     "@anbase/logger": "workspace:*",
     "@anbase/mcp": "workspace:*",
-    "@modelcontextprotocol/server": "^2.3.1",
+    "@modelcontextprotocol/server": "^2.6.0",
     "minisearch": "7.2.0",
     "yaml": "2.9.1",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "exports": {
     ".": {

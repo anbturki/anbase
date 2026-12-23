@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@pinojs/redact": "^0.4.0",
-    "pino": "^10.3.1"
+    "pino": "^10.4.0"
   },
   "exports": {
     ".": {
