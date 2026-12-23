@@ -19,6 +19,8 @@ export const MCP_TOOL = {
   upstream: "upstream_package",
   planReattach: "plan_reattach",
   reattach: "reattach_package",
+  planGenerateResource: "plan_generate_resource",
+  generateResource: "generate_resource",
 } as const;
 export type McpToolName = (typeof MCP_TOOL)[keyof typeof MCP_TOOL];
 export const MCP_TOOL_NAMES: readonly McpToolName[] = Object.values(MCP_TOOL);

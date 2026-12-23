@@ -223,6 +223,7 @@ export {
   manifestFile,
   markAdopted,
   newManifest,
+  RESOURCES_MANIFEST_VERSION,
   readManifest,
   recordFile,
   recordModule,
@@ -417,6 +418,11 @@ export {
   ResolutionTargetError,
   unmatchedTargets,
 } from "./resolutions";
+export {
+  parseResourceEntry,
+  RESOURCE_RECORD_NAME,
+  type ResourceEntry,
+} from "./resources";
 export type {
   FormatterCommand,
   RevertOptions,

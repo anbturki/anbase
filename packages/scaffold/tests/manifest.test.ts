@@ -138,7 +138,9 @@ describe("manifest", () => {
       recordModule(m, "base", "0.1.0", { portBlock: 3900 });
       await writeManifest(dir, m);
       const written = JSON.parse(await fileText());
-      expect(written.version).toBe(MANIFEST_VERSION);
+      expect(written.version).toBe(
+        MANIFEST_SHAPES[OWNERSHIP_MODE.createOnce].version,
+      );
       expect(written.ownership).toBe("create-once");
       expect("files" in written).toBe(false);
       const read = await readManifest(dir);

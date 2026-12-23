@@ -129,6 +129,7 @@ export const COMMAND_FLAGS = {
   },
   [CLI_COMMAND.generate]: {
     [VALUE_FLAG.description]: VALUE,
+    [VALUE_FLAG.answer]: REPEATED,
     [BOOLEAN_FLAG.dryRun]: SWITCH,
     [VALUE_FLAG.detail]: VALUE,
     [BOOLEAN_FLAG.yes]: YES,

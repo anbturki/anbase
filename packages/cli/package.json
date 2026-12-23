@@ -37,6 +37,7 @@
     "@anbase/config": "workspace:*",
     "@anbase/db": "workspace:*",
     "@anbase/logger": "workspace:*",
+    "@anbase/resource": "workspace:*",
     "@anbase/reverse-proxy": "workspace:*",
     "@anbase/sent-links": "workspace:*",
     "@anbase/storage": "workspace:*",

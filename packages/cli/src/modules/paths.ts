@@ -6,6 +6,9 @@ export const CLIENT_NEXT_CONFIG = `${CLIENT_DIR}/next.config.ts`;
 /** The packages/db script that applies the migrations. */
 export const DB_MIGRATE_SCRIPT = "db:migrate";
 
+/** The packages/db script that writes a migration from the schema. */
+export const DB_GENERATE_SCRIPT = "db:generate";
+
 export const BACKEND_DIR = "apps/backend";
 
 /** The workspace root's .env, seen from an `apps/*` or `packages/*` member. */
@@ -73,6 +76,12 @@ export function sharedPackage(scope: string): string {
 
 /** The published database library generated code imports (createPostgresDb, ...); not the project's own db package. */
 export const ANBASE_DB_PACKAGE = "@anbase/db";
+
+/** The package generated resources are built on. */
+export const RESOURCE_PACKAGE = "@anbase/resource";
+
+/** The package generated backend code logs through. */
+export const LOGGER_PACKAGE = "@anbase/logger";
 
 const DB_PACKAGE_NAME = "db";
 

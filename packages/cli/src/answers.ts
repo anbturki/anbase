@@ -302,6 +302,16 @@ export function isUnset(value: unknown): value is null | undefined {
   return value === undefined || value === null;
 }
 
+/** One `--answer` value, checked against its spec; for a command whose answers belong to no module. */
+export function parseFlagAnswer(
+  spec: AnswerSpec,
+  raw: string,
+  name: string,
+  manifest?: Manifest,
+): unknown {
+  return parseValue(spec, raw, name, { manifest });
+}
+
 /** A value read back from a manifest, checked by the rules `--answer` uses. */
 export function parseRecordedAnswer(
   spec: AnswerSpec,

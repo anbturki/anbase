@@ -1,4 +1,4 @@
 {
   "title": "Data",
-  "pages": ["db", "audit", "cache", "storage"]
+  "pages": ["db", "audit", "resource", "cache", "storage"]
 }

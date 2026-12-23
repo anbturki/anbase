@@ -6,6 +6,7 @@ export const generateHandler: CommandHandler = async (line, io) => {
   const { values, positional } = readFlags(line, CLI_COMMAND.generate);
   const {
     description,
+    answer,
     "dry-run": dryRun,
     detail,
     yes,
@@ -19,6 +20,7 @@ export const generateHandler: CommandHandler = async (line, io) => {
       target,
       name,
       description,
+      answers: answer ?? [],
       dryRun: dryRun === true,
       detail,
       yes: yes === true,

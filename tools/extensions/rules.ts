@@ -12,6 +12,7 @@ export const ENFORCED_PACKAGES = [
   "durable",
   "email",
   "rate-limit",
+  "resource",
   "reverse-proxy",
   "storage",
   "tool-provider",

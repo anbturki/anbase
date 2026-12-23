@@ -51,6 +51,10 @@ import {
 import { EJECT_FLAG } from "../eject/flags";
 import { pickOne } from "../eject/names";
 import { type CommandRunner, defaultRunner } from "../eject/run";
+import {
+  type RecordedResource,
+  recordedResources,
+} from "../generators/resource/recorded";
 import { ctxStreams, HUMAN_IO, outcomeExit } from "../results/command-io";
 import {
   appliedModulesOf,
@@ -134,7 +138,8 @@ export async function runDoctor(
     ranges.modules,
     io,
   );
-  const data = doctorData(manifest, ejected, ranges, refreshes);
+  const resources = await recordedResources(opts.cwd, manifest);
+  const data = doctorData(manifest, ejected, ranges, refreshes, resources);
   if (!io.json) await printDoctor(opts.cwd, manifest, data, ranges, failBehind);
 
   const shaped = fields ? project(data, fields) : data;
@@ -235,6 +240,7 @@ function doctorData(
   ejected: readonly EjectedReport[],
   ranges: RangeCheck,
   refreshes: RefreshCheck,
+  resources: readonly RecordedResource[],
 ): DoctorData {
   const below = ranges.below.map(belowMinimumOf);
   const report = {
@@ -251,6 +257,7 @@ function doctorData(
     bumps: ranges.below.filter((bump) => !bump.pinned).map(bumpOf),
     unloaded: ranges.modules && unloadedIds(manifest, ranges.modules),
     refreshes: refreshes.stale.map(({ path, module }) => ({ path, module })),
+    resources,
     moduleWarnings: refreshes.warnings,
     floorWarnings: ranges.floorWarnings,
   };
@@ -288,6 +295,19 @@ async function printDoctor(
   printPinned(ranges.below.filter((bump) => bump.pinned));
   printUnpinned(ranges.below.filter((bump) => !bump.pinned));
   printRefreshes(data.refreshes ?? []);
+  printResources(data.resources ?? []);
+}
+
+function printResources(resources: readonly RecordedResource[]): void {
+  if (!resources.length) return;
+  console.log(`    resources: ${resources.map((r) => r.name).join(", ")}`);
+  for (const resource of resources) {
+    if (resource.missing === undefined) continue;
+    console.log(
+      colors.yellow(WARN_LABEL),
+      `${resource.name}: ${resource.missing.join(", ")} no longer exist`,
+    );
+  }
 }
 
 function printRefreshes(

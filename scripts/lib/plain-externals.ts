@@ -29,6 +29,7 @@ export const BUNDLED_ANBASE_SPECIFIERS: Readonly<
     "@anbase/logger/levels",
     "@anbase/storage/cors",
     "@anbase/sent-links/forwarded-methods",
+    "@anbase/resource/constants",
   ],
 };
 
