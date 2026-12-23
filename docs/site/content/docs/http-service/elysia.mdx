@@ -736,15 +736,26 @@ import { errorPlugin, requestIdPlugin, sessionGuard } from "@anbase/elysia";
 import { Elysia } from "elysia";
 import { auth } from "./lib/auth";
 
-type Session = NonNullable<Awaited<ReturnType<typeof auth.api.getSession>>>;
+async function resolvePrincipal(request: Request) {
+  const current = await auth.api.getSession({ headers: request.headers });
+  if (current === null) return null;
+  const organizationId = current.session.activeOrganizationId;
+  if (!organizationId) return { ...current, scopeId: null };
+  const { adapter } = await auth.$context;
+  const member = await adapter.findOne({
+    model: "member",
+    where: [
+      { field: "userId", value: current.user.id },
+      { field: "organizationId", value: organizationId },
+    ],
+  });
+  return { ...current, scopeId: member === null ? null : organizationId };
+}
 
-const session = sessionGuard(
-  (request): Promise<Session | null> => auth.api.getSession({ headers: request.headers }),
-  {
-    scopeOf: (current) => current.session.activeOrganizationId,
-    authorize: ({ principal, permission, scopeId }) => can(principal.user.id, scopeId, permission),
-  },
-);
+const session = sessionGuard(resolvePrincipal, {
+  scopeOf: (current) => current.scopeId,
+  authorize: ({ principal, permission, scopeId }) => can(principal.user.id, scopeId, permission),
+});
 
 new Elysia()
   .use(requestIdPlugin)
@@ -756,6 +767,11 @@ new Elysia()
     session: { scope: true, permissions: ["note:delete"] },
   });
 ```
+
+Read the membership on every request, as above. better-auth clears
+`activeOrganizationId` only in the session that made the change, so a removed
+member's other sessions still carry the organization; returning that field
+from `scopeOf` unchecked keeps their access.
 
 `can` is your own permission check (better-auth's
 `auth.api.hasPermission`, a role table, a policy library). Any other

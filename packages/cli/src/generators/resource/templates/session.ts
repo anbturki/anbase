@@ -29,16 +29,39 @@ export const ${SESSION_EXPORT} = sessionGuard(resolveResourcePrincipal, {
 `;
 }
 
-function scopeOfSession(auth: AuthWiring): string {
-  if (auth.organizations) {
-    return "scopeOf: (session) => session.session.activeOrganizationId,";
-  }
-  return `// No organization plugin, so no session has a scope: scoped routes answer 403
-  // until this returns the scope your sessions carry.
-  scopeOf: () => null,`;
+function organizationSession(auth: AuthWiring): string {
+  return `${SEEDED_HEADER}
+import { sessionGuard } from "${ELYSIA_PACKAGE}";
+import { ${auth.exported} } from "${auth.specifier}";
+
+/**
+ * The better-auth session of a request, with the organization it acts in.
+ * Membership is read on every request: removing a member leaves the
+ * organization active in their other sessions.
+ */
+async function resolvePrincipal(request: Request) {
+  const current = await ${auth.exported}.api.getSession({ headers: request.headers });
+  if (current === null) return null;
+  const organizationId = current.session.activeOrganizationId;
+  if (!organizationId) return { ...current, scopeId: null };
+  const { adapter } = await ${auth.exported}.$context;
+  const member = await adapter.findOne({
+    model: "member",
+    where: [
+      { field: "userId", value: current.user.id },
+      { field: "organizationId", value: organizationId },
+    ],
+  });
+  return { ...current, scopeId: member === null ? null : organizationId };
 }
 
-function authSession(auth: AuthWiring): string {
+export const ${SESSION_EXPORT} = sessionGuard(resolvePrincipal, {
+  scopeOf: (principal) => principal.scopeId,
+});
+`;
+}
+
+function accountSession(auth: AuthWiring): string {
   return `${SEEDED_HEADER}
 import { sessionGuard } from "${ELYSIA_PACKAGE}";
 import { ${auth.exported} } from "${auth.specifier}";
@@ -47,7 +70,9 @@ import { ${auth.exported} } from "${auth.specifier}";
 export const ${SESSION_EXPORT} = sessionGuard(
   (request) => ${auth.exported}.api.getSession({ headers: request.headers }),
   {
-    ${scopeOfSession(auth)}
+    // No organization plugin, so no session has a scope: scoped routes answer 403
+    // until this returns the scope your sessions carry.
+    scopeOf: () => null,
   },
 );
 `;
@@ -56,5 +81,5 @@ export const ${SESSION_EXPORT} = sessionGuard(
 /** The session guard every resource's routes share, written once with the first resource. */
 export function sessionSource(auth: AuthWiring | null): string {
   if (auth === null) return customSession();
-  return authSession(auth);
+  return auth.organizations ? organizationSession(auth) : accountSession(auth);
 }

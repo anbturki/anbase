@@ -272,7 +272,8 @@ describe("generate resource", () => {
     expect(session).toContain(
       "auth.api.getSession({ headers: request.headers })",
     );
-    expect(session).toContain("session.session.activeOrganizationId");
+    expect(session).toContain('model: "member"');
+    expect(session).toContain("scopeId: member === null ? null");
   });
 });
 

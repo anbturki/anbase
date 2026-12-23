@@ -4876,7 +4876,8 @@ from `@anbase/elysia`, written once and then the project's:
 
 - With the `auth` module applied, it reads better-auth's session
   (`auth.api.getSession`) and, with `auth.organizations`, takes
-  `activeOrganizationId` as the scope. Without organizations every session
+  `activeOrganizationId` as the scope, after checking on every request that the
+  caller is still a member of it. Without organizations every session
   has no scope, so scoped routes answer 403 until `scopeOf` returns one.
 - Without `auth`, `resolveResourcePrincipal` returns `null`, so every
   guarded route answers 401 `unauthenticated` until you make it read your
