@@ -9,7 +9,7 @@ export const ANBASE_DEP_VERSIONS = {
   "@anbase/banner": "^0.1.5",
   "@anbase/block-editor": "^0.1.6",
   "@anbase/cache": "^0.4.0",
-  "@anbase/cli": "^0.46.0",
+  "@anbase/cli": "^0.46.1",
   "@anbase/components": "^0.23.1",
   "@anbase/config": "^0.1.6",
   "@anbase/crypto": "^0.2.7",

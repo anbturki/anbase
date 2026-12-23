@@ -30,4 +30,10 @@ describe("human output stays byte for byte", () => {
       expectedOutput(name),
     );
   });
+
+  test("a reader slower than the CLI still gets the whole output", async () => {
+    const whole = await captureHumanOutput("list", places);
+    const slow = await captureHumanOutput("list", places, { readAfterMs: 500 });
+    expect(slow).toEqual(whole);
+  });
 });

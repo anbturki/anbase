@@ -104,6 +104,7 @@ function normalise(text: string, dirs: readonly string[]): string {
 async function runCli(
   args: readonly string[],
   cwd: string,
+  readAfterMs = 0,
 ): Promise<HumanOutput> {
   const proc = Bun.spawn(["bun", CLI, ...args], {
     cwd,
@@ -112,6 +113,7 @@ async function runCli(
     stdout: "pipe",
     stderr: "pipe",
   });
+  await Bun.sleep(readAfterMs);
   const [stdout, stderr, exit] = await Promise.all([
     new Response(proc.stdout).text(),
     new Response(proc.stderr).text(),
@@ -150,11 +152,12 @@ export async function prepareHumanOutputPlaces(): Promise<HumanOutputPlaces> {
 export async function captureHumanOutput(
   name: HumanCaseName,
   places: HumanOutputPlaces,
+  options: { readAfterMs?: number } = {},
 ): Promise<HumanOutput> {
   const spec = HUMAN_CASES[name];
   const cwd = places[spec.place];
   const dirs = [places.project, places.anywhere];
-  const raw = await runCli(spec.args, cwd);
+  const raw = await runCli(spec.args, cwd, options.readAfterMs);
   return {
     stdout: normalise(raw.stdout, dirs),
     stderr: normalise(raw.stderr, dirs),

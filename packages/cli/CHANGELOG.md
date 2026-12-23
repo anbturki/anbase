@@ -1,5 +1,11 @@
 # @anbase/cli
 
+## 0.46.1
+
+### Patch Changes
+
+- Long plain-text output is written in full when the reader is slow; it was cut at 64 KiB
+
 ## 0.46.0
 
 ### Minor Changes

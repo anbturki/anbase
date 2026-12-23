@@ -1,4 +1,8 @@
 import { Console } from "node:console";
+import { Writable } from "node:stream";
+import { hasErrorCode, STDOUT_FD, writeAll } from "./write-all";
+
+const READER_GONE_CODE = "EPIPE";
 
 /** Every console method that writes to stdout under Bun (console.trace, .table and .dir included). */
 export const STDOUT_CONSOLE_METHODS = [
@@ -26,19 +30,37 @@ function pointConsoleAt(target: SavedConsole): void {
   console.trace = target.trace;
 }
 
-function stderrConsole(): SavedConsole {
-  const onStderr = new Console({
-    stdout: process.stderr,
-    stderr: process.stderr,
-  });
+function consoleOn(stream: NodeJS.WritableStream): SavedConsole {
+  const target = new Console({ stdout: stream, stderr: stream });
   return {
-    log: onStderr.log.bind(onStderr),
-    info: onStderr.info.bind(onStderr),
-    debug: onStderr.debug.bind(onStderr),
-    table: onStderr.table.bind(onStderr),
-    dir: onStderr.dir.bind(onStderr),
-    trace: traceTo(onStderr),
+    log: target.log.bind(target),
+    info: target.info.bind(target),
+    debug: target.debug.bind(target),
+    table: target.table.bind(target),
+    dir: target.dir.bind(target),
+    trace: traceTo(target),
   };
+}
+
+const fullStdout = new Writable({
+  decodeStrings: false,
+  write(chunk, _encoding, done) {
+    try {
+      writeAll(STDOUT_FD, String(chunk));
+    } catch (err) {
+      // A reader that has gone away (`| head`) takes nothing more.
+      if (!hasErrorCode(err, READER_GONE_CODE)) throw err;
+    }
+    done();
+  },
+});
+
+/**
+ * Makes console.log write every byte. Bun's own drops what a full pipe cannot
+ * take once `process.stdout.isTTY` was read.
+ */
+export function writeStdoutConsoleInFull(): void {
+  pointConsoleAt(consoleOn(fullStdout));
 }
 
 const TRACE_LABEL = "Trace:";
@@ -62,7 +84,7 @@ export async function withStdoutOnStderr<T>(
 ): Promise<T> {
   const saved = saveConsole();
   const { write } = process.stdout;
-  pointConsoleAt(stderrConsole());
+  pointConsoleAt(consoleOn(process.stderr));
   process.stdout.write = process.stderr.write.bind(process.stderr);
   try {
     return await work();
