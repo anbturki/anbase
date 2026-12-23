@@ -1,0 +1,75 @@
+{
+  "name": "@anbase/cli",
+  "type": "module",
+  "version": "0.45.0",
+  "description": "The anbase project CLI: scaffold and wire projects from composable modules.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh .",
+    "versions:generate": "bun scripts/generate-versions.ts",
+    "versions:check": "bun scripts/generate-versions.ts --check",
+    "action-pins:generate": "bun scripts/generate-action-pins.ts",
+    "action-pins:check": "bun scripts/generate-action-pins.ts --check",
+    "shadcn-registry:generate": "bun scripts/generate-shadcn-registry.ts",
+    "shadcn-registry:check": "bun scripts/generate-shadcn-registry.ts --check"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.ts",
+      "default": "./dist/mcp.js"
+    }
+  },
+  "files": [
+    "dist",
+    "registry",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "devDependencies": {
+    "@anbase/audit": "workspace:*",
+    "@anbase/auth": "workspace:*",
+    "@anbase/config": "workspace:*",
+    "@anbase/db": "workspace:*",
+    "@anbase/logger": "workspace:*",
+    "@anbase/reverse-proxy": "workspace:*",
+    "@anbase/sent-links": "workspace:*",
+    "@anbase/storage": "workspace:*",
+    "@base-ui/react": "^1.9.0",
+    "@better-auth/api-key": "^1.7.7",
+    "@better-auth/cimd": "1.7.7",
+    "@better-auth/mcp": "1.7.7",
+    "@better-auth/oauth-provider": "1.7.7",
+    "@better-auth/passkey": "1.7.7",
+    "@biomejs/biome": "2.5.14",
+    "@modelcontextprotocol/client": "^2.3.1",
+    "@testing-library/react": "^16.3.3",
+    "better-auth": "^1.7.7",
+    "drizzle-orm": "^0.45.3",
+    "typescript": "^5.9.3"
+  },
+  "bin": {
+    "anbase": "./dist/index.js"
+  },
+  "dependencies": {
+    "@anbase/errors": "workspace:*",
+    "@anbase/mcp": "workspace:*",
+    "@anbase/scaffold": "workspace:*",
+    "@anbase/slug": "workspace:*",
+    "zod": "^4.6.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/cli"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

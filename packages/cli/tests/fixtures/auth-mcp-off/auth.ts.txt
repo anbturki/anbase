@@ -1,0 +1,79 @@
+import { database } from "@demo/db";
+import { config } from "@demo/shared/config";
+import { pageUrl, publishedUrl } from "@demo/shared/sent-links";
+import { loadEnv } from "@anbase/env";
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { emailOTP, magicLink } from "better-auth/plugins";
+import { z } from "zod";
+import { sendAuthEmail } from "./auth-email";
+import { authEmailLimitPlugins } from "./auth-email-limit";
+import { appAuth } from "./auth-extension";
+import { authSecurity, MAGIC_LINK_STORAGE, OTP_STORAGE } from "./auth-security";
+import { signInSecretsPlugins } from "./auth-sign-in-secrets";
+
+const env = loadEnv(
+  z.object({
+    GOOGLE_CLIENT_ID: z.string().default(""),
+    GOOGLE_CLIENT_SECRET: z.string().default(""),
+    WEB_APP_URL: z.string().default("http://localhost:3000"),
+  }),
+);
+
+// Only wired once real credentials are set - an empty clientId/clientSecret
+// is not a valid provider config.
+function socialProviders() {
+  return env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+    ? {
+        google: {
+          clientId: env.GOOGLE_CLIENT_ID,
+          clientSecret: env.GOOGLE_CLIENT_SECRET,
+          redirectURI: publishedUrl(
+            "oauthCallback",
+            "/api/auth/callback/google",
+            env.WEB_APP_URL,
+          ),
+        },
+      }
+    : {};
+}
+
+export const auth = betterAuth({
+  // Real transactions: every multi-row write commits or rolls back whole.
+  database: drizzleAdapter(database.db, {
+    provider: "pg",
+    transaction: true,
+  }),
+  emailAndPassword: { enabled: true },
+  trustedOrigins: config.cors.origins,
+  ...authSecurity,
+  onAPIError: {
+    errorURL: pageUrl("errorPage", env.WEB_APP_URL),
+  },
+  socialProviders: socialProviders(),
+  plugins: [
+    emailOTP({
+      storeOTP: OTP_STORAGE,
+      sendVerificationOTP: async ({ email, otp }) =>
+        sendAuthEmail(
+          email,
+          "Your verification code",
+          `<p>Your code is <strong>${otp}</strong>.</p>`,
+        ),
+    }),
+    magicLink({
+      storeToken: MAGIC_LINK_STORAGE,
+      sendMagicLink: async ({ email, url }) =>
+        sendAuthEmail(
+          email,
+          "Your sign-in link",
+          `<p><a href="${publishedUrl("magicLinkVerify", url, env.WEB_APP_URL)}">Sign in</a></p>`,
+        ),
+    }),
+    ...signInSecretsPlugins,
+    ...authEmailLimitPlugins,
+    ...appAuth.plugins,
+  ],
+});
+
+export type Auth = typeof auth;

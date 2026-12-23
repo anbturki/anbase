@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "duration-display",
+  "type": "registry:item",
+  "title": "duration-display (@anbase/components)",
+  "description": "DurationDisplay, DurationDisplayProps from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DurationDisplay } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "DurationDisplay",
+      "DurationDisplayProps"
+    ]
+  }
+}

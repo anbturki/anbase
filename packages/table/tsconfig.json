@@ -1,0 +1,7 @@
+{
+  "extends": "@anbase/config/tsconfig/react.json",
+  "compilerOptions": {
+    "types": ["bun", "react", "react-dom"]
+  },
+  "include": ["src/**/*", "tests/**/*"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@anbase/tool-provider",
+  "type": "module",
+  "version": "0.2.0",
+  "description": "A tool-provider port for third-party integration catalogs (Composio, Nango, Paragon, Arcade, Klavis): a self-describing tool catalog plus a two-mode executor.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "dependencies": {
+    "@composio/core": "^0.18.1"
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/extend": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/tool-provider"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@anbase/extend": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "anbase": {
+      "command": "bun",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/anbase-mcp.ts"],
+      "env": {
+        "ANBASE_MCP_PROJECT_DIR": "${CLAUDE_PROJECT_DIR}"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@anbase/rate-limit",
+  "type": "module",
+  "version": "0.5.0",
+  "description": "A rate-limiter port: fixed-window admission control, with in-memory, Durable Object and drizzle-postgres adapters.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/extend": "workspace:*",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "^0.45.3",
+    "postgres": "3.4.9"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./drizzle-postgres": {
+      "types": "./dist/drizzle-postgres.d.ts",
+      "default": "./dist/drizzle-postgres.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/rate-limit"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "drizzle-orm": "^0.45.2",
+    "@anbase/extend": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "drizzle-orm": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

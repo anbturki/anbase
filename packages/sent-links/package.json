@@ -1,0 +1,41 @@
+{
+  "name": "@anbase/sent-links",
+  "version": "0.4.1",
+  "description": "Published paths for links sent out of the product: a typed table of published-to-internal paths, URL mapping with open-redirect guards, and a forwarder over a reverse-proxy port.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./forwarded-methods": {
+      "types": "./dist/forwarded-methods.d.ts",
+      "default": "./dist/forwarded-methods.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*"
+  },
+  "dependencies": {
+    "@anbase/reverse-proxy": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/sent-links"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

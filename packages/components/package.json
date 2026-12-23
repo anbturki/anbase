@@ -1,0 +1,96 @@
+{
+  "name": "@anbase/components",
+  "type": "module",
+  "version": "0.23.1",
+  "description": "Styled component layer on @anbase/primitives and @anbase/ui: shadcn-shaped, cva-driven Button/Input/Select/Sidebar and friends.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "peerDependencies": {
+    "input-otp": "^1.5.0",
+    "lucide-react": "^1",
+    "next-themes": "^0.4.6",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-resizable-panels": "^4.13.2",
+    "recharts": "^3.10.1",
+    "sonner": "^2.0.8",
+    "streamdown": "^2.7.0"
+  },
+  "dependencies": {
+    "@anbase/hooks": "workspace:*",
+    "@anbase/primitives": "workspace:*",
+    "@anbase/ui": "workspace:*",
+    "class-variance-authority": "0.7.1"
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "input-otp": "^1.5.0",
+    "next-themes": "0.4.6",
+    "react-resizable-panels": "4.13.3",
+    "recharts": "^3.10.1",
+    "sonner": "2.0.8",
+    "streamdown": "^2.7.0"
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "peerDependenciesMeta": {
+    "sonner": {
+      "optional": true
+    },
+    "recharts": {
+      "optional": true
+    },
+    "input-otp": {
+      "optional": true
+    },
+    "react-resizable-panels": {
+      "optional": true
+    },
+    "streamdown": {
+      "optional": true
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./chart": {
+      "types": "./dist/chart.d.ts",
+      "default": "./dist/chart.js"
+    },
+    "./input-otp": {
+      "types": "./dist/input-otp.d.ts",
+      "default": "./dist/input-otp.js"
+    },
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "default": "./dist/markdown.js"
+    },
+    "./resizable": {
+      "types": "./dist/resizable.d.ts",
+      "default": "./dist/resizable.js"
+    },
+    "./toast": {
+      "types": "./dist/toast.d.ts",
+      "default": "./dist/toast.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/components"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-request-form",
+  "type": "registry:component",
+  "title": "OtpRequestForm",
+  "description": "Requests an email code via the AuthPort's emailCode group, handing the address to onSent; renders nothing when email codes are disabled. Copy comes from useAuthConfig().",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/auth/otp-request-form.tsx",
+      "type": "registry:component",
+      "target": "@components/auth/otp-request-form.tsx",
+      "content": "\"use client\";\n\nimport {\n  type AuthPort,\n  useAuthConfig,\n  useAuthMethod,\n  usePasskeyAutocomplete,\n} from \"@anbase/auth-ui\";\nimport { Button, Input } from \"@anbase/components\";\nimport {\n  FormControl,\n  FormField,\n  FormItem,\n  FormLabel,\n  FormMessage,\n  FormProvider,\n  useZodForm,\n} from \"@anbase/forms\";\nimport { useMemo } from \"react\";\nimport { z } from \"zod\";\n\ntype EmailCodeMethod = NonNullable<AuthPort[\"emailCode\"]>;\n\nexport interface OtpRequestFormProps {\n  /** Called with the email address once a code has been sent to it. */\n  onSent: (identifier: string) => void;\n}\n\n/** Renders nothing unless the AuthPort implements email codes and the AuthConfig allows them. */\nexport function OtpRequestForm({ onSent }: OtpRequestFormProps) {\n  const emailCode = useAuthMethod(\"emailCode\");\n  if (!emailCode) return null;\n  return <OtpRequestFields emailCode={emailCode} onSent={onSent} />;\n}\n\nfunction OtpRequestFields({\n  emailCode,\n  onSent,\n}: OtpRequestFormProps & { emailCode: EmailCodeMethod }) {\n  const { messages, errorMessage } = useAuthConfig();\n  const identifierAutoComplete = usePasskeyAutocomplete(\"email\");\n  const schema = useMemo(\n    () => z.object({ identifier: z.email(messages.invalidEmail) }),\n    [messages],\n  );\n  const form = useZodForm(schema, { defaultValues: { identifier: \"\" } });\n\n  const onSubmit = form.handleSubmit(async ({ identifier }) => {\n    const { error } = await emailCode.send({ identifier });\n    if (error) {\n      form.setError(\"root\", { message: errorMessage(error) });\n      return;\n    }\n    onSent(identifier);\n  });\n\n  return (\n    <FormProvider {...form}>\n      <form className=\"grid gap-4\" onSubmit={onSubmit}>\n        <FormField\n          control={form.control}\n          name=\"identifier\"\n          render={({ field }) => (\n            <FormItem>\n              <FormLabel>{messages.emailLabel}</FormLabel>\n              <FormControl>\n                <Input\n                  autoComplete={identifierAutoComplete}\n                  type=\"email\"\n                  {...field}\n                />\n              </FormControl>\n              <FormMessage />\n            </FormItem>\n          )}\n        />\n        {form.formState.errors.root && (\n          <p className=\"text-sm text-destructive\">\n            {form.formState.errors.root.message}\n          </p>\n        )}\n        <Button disabled={form.formState.isSubmitting} type=\"submit\">\n          {messages.sendCode}\n        </Button>\n      </form>\n    </FormProvider>\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add otp-request-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui",
+      "auth",
+      "forms"
+    ],
+    "anbaseCommand": "anbase component add otp-request-form",
+    "anbaseRequires": []
+  }
+}

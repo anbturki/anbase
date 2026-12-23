@@ -1,0 +1,38 @@
+{
+  "name": "@anbase/hooks",
+  "type": "module",
+  "version": "0.4.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "description": "SSR-safe browser utility hooks: media queries, mobile breakpoint, debounce, local-storage state, URL search-param state, a cursor over a paged source, a media (camera/microphone) permission port, and an external value store with selector hooks for values that change every frame.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@testing-library/react": "^16.3.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/hooks"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

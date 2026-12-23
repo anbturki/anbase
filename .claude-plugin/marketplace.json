@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "anbase",
+  "description": "The plugin marketplace of the anbase framework: anbase-kit, the skills, agents and MCP server for the @anbase/* packages.",
+  "owner": {
+    "name": "anbturki",
+    "url": "https://github.com/anbturki"
+  },
+  "plugins": [
+    {
+      "name": "anbase-kit",
+      "source": "./plugins/anbase-kit",
+      "description": "Skills for the @anbase/* packages (auth, db, errors, env, logger, elysia, mcp, email, durable, egress, crypto, cache, storage, supervision, rate-limit, config, next, ui, primitives, hooks, query, components, table, forms, slug, scaffold, cli), project setup, migration, ejecting a package and requesting a feature, plus the anbase MCP server. Install it in any project that uses @anbase packages."
+    }
+  ]
+}

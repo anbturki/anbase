@@ -1,0 +1,4 @@
+{
+  "title": "CLI modules",
+  "pages": ["terraform", "github-actions", "openapi", "dev-mcp"]
+}

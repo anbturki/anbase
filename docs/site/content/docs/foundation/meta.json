@@ -1,0 +1,15 @@
+{
+  "title": "Foundation",
+  "pages": [
+    "config",
+    "logger",
+    "errors",
+    "env",
+    "slug",
+    "extend",
+    "banner",
+    "analytics",
+    "reverse-proxy",
+    "tool-provider"
+  ]
+}

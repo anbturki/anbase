@@ -1,0 +1,4 @@
+{
+  "title": "Security",
+  "pages": ["auth", "sent-links", "crypto", "egress"]
+}

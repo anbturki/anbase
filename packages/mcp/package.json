@@ -1,0 +1,76 @@
+{
+  "name": "@anbase/mcp",
+  "type": "module",
+  "version": "0.5.0",
+  "description": "Scaffolding for MCP tool servers: tool registration with explicit annotations and output schemas, an authorize-then-run-then-mask-errors guard, coded errors, a stdio server, and a Streamable HTTP endpoint with per-principal tool lists.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/errors": "workspace:*",
+    "@modelcontextprotocol/client": "^2.3.1",
+    "elysia": "^1.4.30",
+    "postgres": "3.4.9"
+  },
+  "peerDependencies": {
+    "@anbase/errors": "^0.3.0",
+    "zod": "^4.4.3",
+    "elysia": "^1"
+  },
+  "dependencies": {
+    "@anbase/logger": "workspace:*",
+    "@modelcontextprotocol/server": "^2.3.1"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./http": {
+      "types": "./dist/http.d.ts",
+      "default": "./dist/http.js"
+    },
+    "./elysia": {
+      "types": "./dist/elysia.d.ts",
+      "default": "./dist/elysia.js"
+    },
+    "./defaults": {
+      "types": "./dist/defaults.d.ts",
+      "default": "./dist/defaults.js"
+    },
+    "./dev": {
+      "types": "./dist/dev.d.ts",
+      "default": "./dist/dev.js"
+    },
+    "./dev-elysia": {
+      "types": "./dist/dev-elysia.d.ts",
+      "default": "./dist/dev-elysia.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/mcp"
+  },
+  "sideEffects": false,
+  "peerDependenciesMeta": {
+    "elysia": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

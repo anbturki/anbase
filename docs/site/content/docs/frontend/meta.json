@@ -1,0 +1,15 @@
+{
+  "title": "Frontend",
+  "pages": [
+    "ui",
+    "next",
+    "primitives",
+    "hooks",
+    "query",
+    "components",
+    "table",
+    "block-editor",
+    "forms",
+    "auth-ui"
+  ]
+}

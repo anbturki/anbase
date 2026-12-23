@@ -1,0 +1,38 @@
+{
+  "name": "@anbase/durable",
+  "type": "module",
+  "version": "0.7.0",
+  "description": "A durable job-execution port: run a named job's handler with replay-safe steps, with in-process and Cloudflare Workflows adapters.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/extend": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/durable"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@anbase/extend": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

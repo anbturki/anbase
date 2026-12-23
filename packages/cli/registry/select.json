@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:item",
+  "title": "select (@anbase/components)",
+  "description": "Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue, SelectContentProps, SelectItemProps, SelectLabelProps, SelectSeparatorProps, SelectTriggerStyledProps from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "Select",
+      "SelectContent",
+      "SelectGroup",
+      "SelectItem",
+      "SelectLabel",
+      "SelectSeparator",
+      "SelectTrigger",
+      "SelectValue",
+      "SelectContentProps",
+      "SelectItemProps",
+      "SelectLabelProps",
+      "SelectSeparatorProps",
+      "SelectTriggerStyledProps"
+    ]
+  }
+}

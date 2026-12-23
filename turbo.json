@@ -1,0 +1,30 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": [
+    "scripts/build-package.sh",
+    "scripts/build-react-file.ts"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/build-package-docs.ts",
+        "$TURBO_ROOT$/scripts/lib/package-docs-build.ts",
+        "$TURBO_ROOT$/docs/mcp-server/src/package-docs.ts",
+        "$TURBO_ROOT$/docs/mcp-server/src/sections.ts",
+        "$TURBO_ROOT$/docs/mcp-server/src/front-matter.ts",
+        "$TURBO_ROOT$/docs/mcp-server/src/doc-page-kind.ts"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build", "build"]
+    },
+    "start": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

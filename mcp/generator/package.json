@@ -1,0 +1,24 @@
+{
+  "name": "@anbase/generator-mcp",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local stdio MCP server that scaffolds new @anbase/* packages via the generatePackage engine in @anbase/scaffold.",
+  "main": "./src/server.ts",
+  "types": "./src/server.ts",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "bun src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*"
+  },
+  "dependencies": {
+    "@anbase/errors": "workspace:*",
+    "@anbase/logger": "workspace:*",
+    "@anbase/mcp": "workspace:*",
+    "@anbase/scaffold": "workspace:*",
+    "zod": "^4.6.5"
+  }
+}

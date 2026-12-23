@@ -1,0 +1,2628 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "anbase",
+  "homepage": "https://github.com/anbturki/anbase",
+  "items": [
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Toaster (sonner)",
+      "description": "Toast notifications on the sonner library, themed off @anbase/ui's popover/border tokens and next-themes' resolved theme.",
+      "dependencies": [
+        "sonner@2.0.8",
+        "next-themes@0.4.6"
+      ],
+      "docs": "Copies the same files as `anbase component add sonner`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add sonner",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/sonner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sonner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer (Base UI)",
+      "description": "Bottom/side sheet on Base UI's Drawer with swipe-to-dismiss and snap points, direction-aware via data-swipe-direction.",
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "docs": "Copies the same files as `anbase component add drawer`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add drawer",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "InputOTP",
+      "description": "One-time-passcode input on the input-otp library, slots styled off @anbase/ui's ring-width token.",
+      "dependencies": [
+        "input-otp@^1.5.0"
+      ],
+      "docs": "Copies the same files as `anbase component add input-otp`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add input-otp",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-otp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command (cmdk)",
+      "description": "Command palette / fuzzy-filtered list on the cmdk library, built on @anbase/components' Dialog for the CommandDialog variant.",
+      "dependencies": [
+        "cmdk@^1.1.1"
+      ],
+      "docs": "Copies the same files as `anbase component add command`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add command",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar (react-day-picker)",
+      "description": "Date picker on react-day-picker, day buttons built on @anbase/components' Button/buttonVariants.",
+      "dependencies": [
+        "react-day-picker@^10.0.2"
+      ],
+      "docs": "Copies the same files as `anbase component add calendar`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add calendar",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable panels",
+      "description": "Drag-resizable split panes on react-resizable-panels, with an optional visible grip handle.",
+      "dependencies": [
+        "react-resizable-panels@4.13.3"
+      ],
+      "docs": "Copies the same files as `anbase component add resizable`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add resizable",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/resizable.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel (embla-carousel-react)",
+      "description": "Slide carousel on embla-carousel-react, with orientation-aware Previous/Next buttons built on @anbase/components' Button.",
+      "dependencies": [
+        "embla-carousel-react@8.6.0"
+      ],
+      "docs": "Copies the same files as `anbase component add carousel`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add carousel",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart (recharts)",
+      "description": "Themeable chart container on recharts - ChartConfig maps a series key to a color/label, ChartTooltipContent and ChartLegendContent read it back.",
+      "dependencies": [
+        "recharts@^3.10.1"
+      ],
+      "docs": "Copies the same files as `anbase component add chart`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add chart",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "PhoneInput (react-phone-number-input)",
+      "description": "International phone number input on react-phone-number-input, with the text field swapped for @anbase/components' Input and the flag/focus colors themed off @anbase/ui's tokens.",
+      "dependencies": [
+        "react-phone-number-input@3.4.18"
+      ],
+      "docs": "Copies the same files as `anbase component add phone-input`. Apply the anbase modules it needs first: `anbase add ui`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add phone-input",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/ui/phone-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/phone-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox / MultiSelect",
+      "description": "Searchable single-select (Combobox) and multi-select-with-chips (MultiSelect) entity pickers on cmdk + Popover, with a flat/grouped/async options source.",
+      "dependencies": [
+        "cmdk@^1.1.1"
+      ],
+      "docs": "Copies the same files as `anbase component add combobox`. Apply the anbase modules it needs first: `anbase add ui`. Add `command.json` in the same shadcn add call: this item imports from it.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "anbaseCommand": "anbase component add combobox",
+        "anbaseRequires": [
+          "command"
+        ]
+      },
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-form",
+      "type": "registry:component",
+      "title": "SignInForm",
+      "description": "Email/password sign-in on the AuthPort (@anbase/auth-ui); renders nothing when password is disabled. Labels, errors and the ?next= redirect (validated by the AuthConfig's isSafe) come from useAuthConfig().",
+      "dependencies": [],
+      "docs": "Copies the same files as `anbase component add sign-in-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui",
+          "auth",
+          "forms"
+        ],
+        "anbaseCommand": "anbase component add sign-in-form",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/auth/sign-in-form.tsx",
+          "type": "registry:component",
+          "target": "@components/auth/sign-in-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-up-form",
+      "type": "registry:component",
+      "title": "SignUpForm",
+      "description": "Name/email/password sign-up on the AuthPort (@anbase/auth-ui); renders nothing when password is disabled. Labels, errors and the redirect come from useAuthConfig().",
+      "dependencies": [],
+      "docs": "Copies the same files as `anbase component add sign-up-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui",
+          "auth",
+          "forms"
+        ],
+        "anbaseCommand": "anbase component add sign-up-form",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/auth/sign-up-form.tsx",
+          "type": "registry:component",
+          "target": "@components/auth/sign-up-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magic-link-form",
+      "type": "registry:component",
+      "title": "MagicLinkForm",
+      "description": "Sends a sign-in link via the AuthPort's emailLink group and flips to a check-your-email state; renders nothing when email links are disabled. Copy comes from useAuthConfig().",
+      "dependencies": [],
+      "docs": "Copies the same files as `anbase component add magic-link-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui",
+          "auth",
+          "forms"
+        ],
+        "anbaseCommand": "anbase component add magic-link-form",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/auth/magic-link-form.tsx",
+          "type": "registry:component",
+          "target": "@components/auth/magic-link-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-request-form",
+      "type": "registry:component",
+      "title": "OtpRequestForm",
+      "description": "Requests an email code via the AuthPort's emailCode group, handing the address to onSent; renders nothing when email codes are disabled. Copy comes from useAuthConfig().",
+      "dependencies": [],
+      "docs": "Copies the same files as `anbase component add otp-request-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui",
+          "auth",
+          "forms"
+        ],
+        "anbaseCommand": "anbase component add otp-request-form",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/auth/otp-request-form.tsx",
+          "type": "registry:component",
+          "target": "@components/auth/otp-request-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-verify-form",
+      "type": "registry:component",
+      "title": "OtpVerifyForm",
+      "description": "A code step on the AuthPort's emailCode group, sized by the AuthConfig's emailCode.length and auto-submitting once complete; renders nothing when email codes are disabled. Pair with otp-request-form, which supplies the identifier prop via its onSent callback.",
+      "dependencies": [],
+      "docs": "Copies the same files as `anbase component add otp-verify-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`. Add `input-otp.json` in the same shadcn add call: this item imports from it.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui",
+          "auth",
+          "forms"
+        ],
+        "anbaseCommand": "anbase component add otp-verify-form",
+        "anbaseRequires": [
+          "input-otp"
+        ]
+      },
+      "files": [
+        {
+          "path": "src/components/auth/otp-verify-form.tsx",
+          "type": "registry:component",
+          "target": "@components/auth/otp-verify-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "oauth-provider-row",
+      "type": "registry:component",
+      "title": "OAuthProviderRow",
+      "description": "One outline button per social provider on the AuthPort's social.start (@anbase/auth-ui) - providers is a plain prop, never a closed set on the component's own type. Defaults to @anbase/components' GoogleIcon for id \"google\" when no icon override is given; Apple is already covered by lucide-react's own Apple icon.",
+      "dependencies": [],
+      "docs": "Copies the same files as `anbase component add oauth-provider-row`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui",
+          "auth"
+        ],
+        "anbaseCommand": "anbase component add oauth-provider-row",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/auth/oauth-provider-row.tsx",
+          "type": "registry:component",
+          "target": "@components/auth/oauth-provider-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "passkey-sign-in-button",
+      "type": "registry:component",
+      "title": "PasskeySignInButton",
+      "description": "Signs in with a passkey through the AuthPort's passkey group (@anbase/auth-ui's usePasskeySignIn) and arms the browser's passkey autofill for the page's identifier field; renders nothing when passkeys are off or the browser has no WebAuthn. Copy comes from useAuthConfig().",
+      "dependencies": [],
+      "docs": "Copies the same files as `anbase component add passkey-sign-in-button`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui",
+          "auth"
+        ],
+        "anbaseCommand": "anbase component add passkey-sign-in-button",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/auth/passkey-sign-in-button.tsx",
+          "type": "registry:component",
+          "target": "@components/auth/passkey-sign-in-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "passkey-manager",
+      "type": "registry:component",
+      "title": "PasskeyManager",
+      "description": "An account-settings section listing the signed-in user's passkeys (name, day added, synced), adding one with an optional name and deleting one after an inline confirm (focus on Cancel, Escape cancels, focus returns to the trigger or the heading), on @anbase/auth-ui's usePasskeys; renders nothing when passkeys are off. Copy comes from useAuthConfig().",
+      "dependencies": [],
+      "docs": "Copies the same files as `anbase component add passkey-manager`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`.",
+      "categories": [
+        "copy-source"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui",
+          "auth"
+        ],
+        "anbaseCommand": "anbase component add passkey-manager",
+        "anbaseRequires": []
+      },
+      "files": [
+        {
+          "path": "src/components/auth/passkey-manager.tsx",
+          "type": "registry:component",
+          "target": "@components/auth/passkey-manager.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:item",
+      "title": "accordion (@anbase/components)",
+      "description": "Accordion, AccordionContent, AccordionItem, AccordionTrigger from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Accordion",
+          "AccordionContent",
+          "AccordionItem",
+          "AccordionTrigger"
+        ]
+      }
+    },
+    {
+      "name": "alert",
+      "type": "registry:item",
+      "title": "alert (@anbase/components)",
+      "description": "ALERT_VARIANTS, Alert, AlertDescription, AlertTitle, AlertProps, AlertVariant from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ALERT_VARIANTS, Alert, AlertDescription, AlertTitle } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ALERT_VARIANTS",
+          "Alert",
+          "AlertDescription",
+          "AlertTitle",
+          "AlertProps",
+          "AlertVariant"
+        ]
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:item",
+      "title": "alert-dialog (@anbase/components)",
+      "description": "AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger, AlertDialogContentStyledProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "AlertDialog",
+          "AlertDialogAction",
+          "AlertDialogCancel",
+          "AlertDialogContent",
+          "AlertDialogDescription",
+          "AlertDialogFooter",
+          "AlertDialogHeader",
+          "AlertDialogOverlay",
+          "AlertDialogPortal",
+          "AlertDialogTitle",
+          "AlertDialogTrigger",
+          "AlertDialogContentStyledProps"
+        ]
+      }
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:item",
+      "title": "app-shell (@anbase/components)",
+      "description": "APP_SHELL_DEFAULTS, AppShell, AppShellMainProps, AppShellProps, AppShellSidebarProviderProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { APP_SHELL_DEFAULTS, AppShell } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "APP_SHELL_DEFAULTS",
+          "AppShell",
+          "AppShellMainProps",
+          "AppShellProps",
+          "AppShellSidebarProviderProps"
+        ]
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:item",
+      "title": "avatar (@anbase/components)",
+      "description": "Avatar, AvatarFallback, AvatarImage, AvatarProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Avatar, AvatarFallback, AvatarImage } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Avatar",
+          "AvatarFallback",
+          "AvatarImage",
+          "AvatarProps"
+        ]
+      }
+    },
+    {
+      "name": "badge",
+      "type": "registry:item",
+      "title": "badge (@anbase/components)",
+      "description": "BADGE_SIZES, BADGE_TONES, BADGE_VARIANTS, Badge, BadgeProps, BadgeSize, BadgeTone, BadgeVariant from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { BADGE_SIZES, BADGE_TONES, BADGE_VARIANTS, Badge } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "BADGE_SIZES",
+          "BADGE_TONES",
+          "BADGE_VARIANTS",
+          "Badge",
+          "BadgeProps",
+          "BadgeSize",
+          "BadgeTone",
+          "BadgeVariant"
+        ]
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:item",
+      "title": "breadcrumb (@anbase/components)",
+      "description": "Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbLinkProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Breadcrumb",
+          "BreadcrumbEllipsis",
+          "BreadcrumbItem",
+          "BreadcrumbLink",
+          "BreadcrumbList",
+          "BreadcrumbPage",
+          "BreadcrumbSeparator",
+          "BreadcrumbLinkProps"
+        ]
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:item",
+      "title": "button (@anbase/components)",
+      "description": "BUTTON_SIZES, BUTTON_VARIANTS, Button, buttonVariants, ButtonProps, ButtonSize, ButtonVariant from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { BUTTON_SIZES, BUTTON_VARIANTS, Button, buttonVariants } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "BUTTON_SIZES",
+          "BUTTON_VARIANTS",
+          "Button",
+          "buttonVariants",
+          "ButtonProps",
+          "ButtonSize",
+          "ButtonVariant"
+        ]
+      }
+    },
+    {
+      "name": "card",
+      "type": "registry:item",
+      "title": "card (@anbase/components)",
+      "description": "CARD_SIZES, CARD_TITLE_SIZES, CARD_VARIANTS, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, CardActionProps, CardContentProps, CardDescriptionProps, CardFooterProps, CardHeaderProps, CardProps, CardSize, CardTitleProps, CardTitleSize, CardVariant from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { CARD_SIZES, CARD_TITLE_SIZES, CARD_VARIANTS, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "CARD_SIZES",
+          "CARD_TITLE_SIZES",
+          "CARD_VARIANTS",
+          "Card",
+          "CardAction",
+          "CardContent",
+          "CardDescription",
+          "CardFooter",
+          "CardHeader",
+          "CardTitle",
+          "CardActionProps",
+          "CardContentProps",
+          "CardDescriptionProps",
+          "CardFooterProps",
+          "CardHeaderProps",
+          "CardProps",
+          "CardSize",
+          "CardTitleProps",
+          "CardTitleSize",
+          "CardVariant"
+        ]
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:item",
+      "title": "checkbox (@anbase/components)",
+      "description": "Checkbox, CheckboxProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Checkbox } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Checkbox",
+          "CheckboxProps"
+        ]
+      }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:item",
+      "title": "code-block (@anbase/components)",
+      "description": "CodeBlock, DEFAULT_CODE_BLOCK_COPY_LABEL, CodeBlockProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { CodeBlock, DEFAULT_CODE_BLOCK_COPY_LABEL } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "CodeBlock",
+          "DEFAULT_CODE_BLOCK_COPY_LABEL",
+          "CodeBlockProps"
+        ]
+      }
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:item",
+      "title": "collapsible (@anbase/components)",
+      "description": "Collapsible, CollapsibleContent, CollapsibleTrigger from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Collapsible, CollapsibleContent, CollapsibleTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Collapsible",
+          "CollapsibleContent",
+          "CollapsibleTrigger"
+        ]
+      }
+    },
+    {
+      "name": "compact-page-header",
+      "type": "registry:item",
+      "title": "compact-page-header (@anbase/components)",
+      "description": "COMPACT_PAGE_HEADER_SIZES, CompactPageHeader, HEADER_TITLE_ELEMENTS, CompactPageHeaderBack, CompactPageHeaderProps, CompactPageHeaderSize, HeaderTitleElement from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { COMPACT_PAGE_HEADER_SIZES, CompactPageHeader, HEADER_TITLE_ELEMENTS } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "COMPACT_PAGE_HEADER_SIZES",
+          "CompactPageHeader",
+          "HEADER_TITLE_ELEMENTS",
+          "CompactPageHeaderBack",
+          "CompactPageHeaderProps",
+          "CompactPageHeaderSize",
+          "HeaderTitleElement"
+        ]
+      }
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:item",
+      "title": "confirm-dialog (@anbase/components)",
+      "description": "ConfirmDialog, ConfirmDialogProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ConfirmDialog } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ConfirmDialog",
+          "ConfirmDialogProps"
+        ]
+      }
+    },
+    {
+      "name": "content-surface",
+      "type": "registry:item",
+      "title": "content-surface (@anbase/components)",
+      "description": "CONTENT_SURFACE_TONES, ContentSurface, ContentSurfaceProps, ContentSurfaceTone from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { CONTENT_SURFACE_TONES, ContentSurface } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "CONTENT_SURFACE_TONES",
+          "ContentSurface",
+          "ContentSurfaceProps",
+          "ContentSurfaceTone"
+        ]
+      }
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:item",
+      "title": "context-menu (@anbase/components)",
+      "description": "ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuPortal, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuPortal, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ContextMenu",
+          "ContextMenuCheckboxItem",
+          "ContextMenuContent",
+          "ContextMenuGroup",
+          "ContextMenuItem",
+          "ContextMenuLabel",
+          "ContextMenuPortal",
+          "ContextMenuRadioGroup",
+          "ContextMenuRadioItem",
+          "ContextMenuSeparator",
+          "ContextMenuSub",
+          "ContextMenuSubContent",
+          "ContextMenuSubTrigger",
+          "ContextMenuTrigger"
+        ]
+      }
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:item",
+      "title": "copy-button (@anbase/components)",
+      "description": "CopyButton, CopyButtonProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { CopyButton } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "CopyButton",
+          "CopyButtonProps"
+        ]
+      }
+    },
+    {
+      "name": "date-display",
+      "type": "registry:item",
+      "title": "date-display (@anbase/components)",
+      "description": "DateDisplay, DateDisplayProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DateDisplay } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DateDisplay",
+          "DateDisplayProps"
+        ]
+      }
+    },
+    {
+      "name": "detail-grid",
+      "type": "registry:item",
+      "title": "detail-grid (@anbase/components)",
+      "description": "DETAIL_GRID_COLUMNS, DETAIL_GRID_DENSITIES, DetailGrid, DetailGridColumns, DetailGridDensity, DetailGridProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DETAIL_GRID_COLUMNS, DETAIL_GRID_DENSITIES, DetailGrid } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DETAIL_GRID_COLUMNS",
+          "DETAIL_GRID_DENSITIES",
+          "DetailGrid",
+          "DetailGridColumns",
+          "DetailGridDensity",
+          "DetailGridProps"
+        ]
+      }
+    },
+    {
+      "name": "detail-row",
+      "type": "registry:item",
+      "title": "detail-row (@anbase/components)",
+      "description": "DetailRow, DetailRowProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DetailRow } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DetailRow",
+          "DetailRowProps"
+        ]
+      }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:item",
+      "title": "dialog (@anbase/components)",
+      "description": "DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger, DialogBodyProps, DialogContentProps, DialogContentStyledProps, DialogOverlayProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DialogBody",
+          "DialogClose",
+          "DialogContent",
+          "DialogDescription",
+          "DialogFooter",
+          "DialogHeader",
+          "DialogOverlay",
+          "DialogPortal",
+          "DialogRoot",
+          "DialogTitle",
+          "DialogTrigger",
+          "DialogBodyProps",
+          "DialogContentProps",
+          "DialogContentStyledProps",
+          "DialogOverlayProps"
+        ]
+      }
+    },
+    {
+      "name": "diff-text",
+      "type": "registry:item",
+      "title": "diff-text (@anbase/components)",
+      "description": "DiffText, DiffTextProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DiffText } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DiffText",
+          "DiffTextProps"
+        ]
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:item",
+      "title": "dropdown-menu (@anbase/components)",
+      "description": "DROPDOWN_MENU_ITEM_VARIANTS, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger, DropdownMenuItemVariant, DropdownMenuItemWithVariantProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DROPDOWN_MENU_ITEM_VARIANTS, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DROPDOWN_MENU_ITEM_VARIANTS",
+          "DropdownMenu",
+          "DropdownMenuCheckboxItem",
+          "DropdownMenuContent",
+          "DropdownMenuGroup",
+          "DropdownMenuItem",
+          "DropdownMenuLabel",
+          "DropdownMenuPortal",
+          "DropdownMenuRadioGroup",
+          "DropdownMenuRadioItem",
+          "DropdownMenuSeparator",
+          "DropdownMenuShortcut",
+          "DropdownMenuSub",
+          "DropdownMenuSubContent",
+          "DropdownMenuSubTrigger",
+          "DropdownMenuTrigger",
+          "DropdownMenuItemVariant",
+          "DropdownMenuItemWithVariantProps"
+        ]
+      }
+    },
+    {
+      "name": "duration-display",
+      "type": "registry:item",
+      "title": "duration-display (@anbase/components)",
+      "description": "DurationDisplay, DurationDisplayProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DurationDisplay } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DurationDisplay",
+          "DurationDisplayProps"
+        ]
+      }
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:item",
+      "title": "empty-state (@anbase/components)",
+      "description": "EmptyState, EmptyStateProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { EmptyState } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "EmptyState",
+          "EmptyStateProps"
+        ]
+      }
+    },
+    {
+      "name": "error-state",
+      "type": "registry:item",
+      "title": "error-state (@anbase/components)",
+      "description": "ErrorState, ErrorStateProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ErrorState } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ErrorState",
+          "ErrorStateProps"
+        ]
+      }
+    },
+    {
+      "name": "expandable-row",
+      "type": "registry:item",
+      "title": "expandable-row (@anbase/components)",
+      "description": "ExpandableRow, ExpandableRowProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ExpandableRow } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ExpandableRow",
+          "ExpandableRowProps"
+        ]
+      }
+    },
+    {
+      "name": "external-link",
+      "type": "registry:item",
+      "title": "external-link (@anbase/components)",
+      "description": "DEFAULT_NEW_TAB_HINT, ExternalLink, ExternalLinkProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DEFAULT_NEW_TAB_HINT, ExternalLink } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DEFAULT_NEW_TAB_HINT",
+          "ExternalLink",
+          "ExternalLinkProps"
+        ]
+      }
+    },
+    {
+      "name": "field",
+      "type": "registry:item",
+      "title": "field (@anbase/components)",
+      "description": "FIELD_LEGEND_VARIANTS, FIELD_ORIENTATIONS, Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet, FieldTitle, FieldErrorMessage, FieldErrorProps, FieldGroupProps, FieldLegendProps, FieldLegendVariant, FieldOrientation, FieldProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { FIELD_LEGEND_VARIANTS, FIELD_ORIENTATIONS, Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet, FieldTitle } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "FIELD_LEGEND_VARIANTS",
+          "FIELD_ORIENTATIONS",
+          "Field",
+          "FieldContent",
+          "FieldDescription",
+          "FieldError",
+          "FieldGroup",
+          "FieldLabel",
+          "FieldLegend",
+          "FieldSeparator",
+          "FieldSet",
+          "FieldTitle",
+          "FieldErrorMessage",
+          "FieldErrorProps",
+          "FieldGroupProps",
+          "FieldLegendProps",
+          "FieldLegendVariant",
+          "FieldOrientation",
+          "FieldProps"
+        ]
+      }
+    },
+    {
+      "name": "filter-trigger",
+      "type": "registry:item",
+      "title": "filter-trigger (@anbase/components)",
+      "description": "FilterTrigger, FilterTriggerProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { FilterTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "FilterTrigger",
+          "FilterTriggerProps"
+        ]
+      }
+    },
+    {
+      "name": "form-dialog",
+      "type": "registry:item",
+      "title": "form-dialog (@anbase/components)",
+      "description": "FORM_DIALOG_MAX_WIDTHS, FormDialog, FormDialogMaxWidth, FormDialogProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { FORM_DIALOG_MAX_WIDTHS, FormDialog } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "FORM_DIALOG_MAX_WIDTHS",
+          "FormDialog",
+          "FormDialogMaxWidth",
+          "FormDialogProps"
+        ]
+      }
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:item",
+      "title": "hover-card (@anbase/components)",
+      "description": "HoverCard, HoverCardContent, HoverCardTrigger from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "HoverCard",
+          "HoverCardContent",
+          "HoverCardTrigger"
+        ]
+      }
+    },
+    {
+      "name": "icon-tile",
+      "type": "registry:item",
+      "title": "icon-tile (@anbase/components)",
+      "description": "ICON_TILE_SIZES, IconTile, IconTileProps, IconTileSize from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ICON_TILE_SIZES, IconTile } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ICON_TILE_SIZES",
+          "IconTile",
+          "IconTileProps",
+          "IconTileSize"
+        ]
+      }
+    },
+    {
+      "name": "icons-google",
+      "type": "registry:item",
+      "title": "icons-google (@anbase/components)",
+      "description": "GoogleIcon, GoogleIconProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { GoogleIcon } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "GoogleIcon",
+          "GoogleIconProps"
+        ]
+      }
+    },
+    {
+      "name": "info-field",
+      "type": "registry:item",
+      "title": "info-field (@anbase/components)",
+      "description": "InfoField, InfoFieldProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { InfoField } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "InfoField",
+          "InfoFieldProps"
+        ]
+      }
+    },
+    {
+      "name": "inline-code",
+      "type": "registry:item",
+      "title": "inline-code (@anbase/components)",
+      "description": "InlineCode, InlineCodeProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { InlineCode } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "InlineCode",
+          "InlineCodeProps"
+        ]
+      }
+    },
+    {
+      "name": "input",
+      "type": "registry:item",
+      "title": "input (@anbase/components)",
+      "description": "Input, InputProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Input } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Input",
+          "InputProps"
+        ]
+      }
+    },
+    {
+      "name": "input-group",
+      "type": "registry:item",
+      "title": "input-group (@anbase/components)",
+      "description": "INPUT_GROUP_ADDON_ALIGNMENTS, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea, InputGroupAddonAlignment, InputGroupAddonProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { INPUT_GROUP_ADDON_ALIGNMENTS, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText, InputGroupTextarea } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "INPUT_GROUP_ADDON_ALIGNMENTS",
+          "InputGroup",
+          "InputGroupAddon",
+          "InputGroupButton",
+          "InputGroupInput",
+          "InputGroupText",
+          "InputGroupTextarea",
+          "InputGroupAddonAlignment",
+          "InputGroupAddonProps"
+        ]
+      }
+    },
+    {
+      "name": "intro-header",
+      "type": "registry:item",
+      "title": "intro-header (@anbase/components)",
+      "description": "IntroHeader, IntroHeaderProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { IntroHeader } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "IntroHeader",
+          "IntroHeaderProps"
+        ]
+      }
+    },
+    {
+      "name": "json-code-block",
+      "type": "registry:item",
+      "title": "json-code-block (@anbase/components)",
+      "description": "JsonCodeBlock, JsonCodeBlockProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { JsonCodeBlock } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "JsonCodeBlock",
+          "JsonCodeBlockProps"
+        ]
+      }
+    },
+    {
+      "name": "json-code-block-options",
+      "type": "registry:item",
+      "title": "json-code-block-options (@anbase/components)",
+      "description": "DEFAULT_JSON_CODE_BLOCK_LABELS, DEFAULT_JSON_MAX_HEIGHT, DEFAULT_JSON_MAX_RENDERED_LINES, DEFAULT_JSON_OVERFLOW, DEFAULT_JSON_REVEAL, DEFAULT_JSON_ROUNDED, DEFAULT_JSON_TRUNCATE_INDICATOR, JSON_OVERFLOW_MODES, JSON_REVEAL_SURFACES, JSON_REVEAL_TRIGGERS, JSON_TRUNCATE_INDICATORS, JsonCodeBlockLabels, JsonOverflowMode, JsonRevealOptions, JsonRevealSurface, JsonRevealTrigger, JsonTruncateIndicator, JsonTruncateOptions from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DEFAULT_JSON_CODE_BLOCK_LABELS, DEFAULT_JSON_MAX_HEIGHT, DEFAULT_JSON_MAX_RENDERED_LINES, DEFAULT_JSON_OVERFLOW, DEFAULT_JSON_REVEAL, DEFAULT_JSON_ROUNDED, DEFAULT_JSON_TRUNCATE_INDICATOR, JSON_OVERFLOW_MODES, JSON_REVEAL_SURFACES, JSON_REVEAL_TRIGGERS, JSON_TRUNCATE_INDICATORS } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DEFAULT_JSON_CODE_BLOCK_LABELS",
+          "DEFAULT_JSON_MAX_HEIGHT",
+          "DEFAULT_JSON_MAX_RENDERED_LINES",
+          "DEFAULT_JSON_OVERFLOW",
+          "DEFAULT_JSON_REVEAL",
+          "DEFAULT_JSON_ROUNDED",
+          "DEFAULT_JSON_TRUNCATE_INDICATOR",
+          "JSON_OVERFLOW_MODES",
+          "JSON_REVEAL_SURFACES",
+          "JSON_REVEAL_TRIGGERS",
+          "JSON_TRUNCATE_INDICATORS",
+          "JsonCodeBlockLabels",
+          "JsonOverflowMode",
+          "JsonRevealOptions",
+          "JsonRevealSurface",
+          "JsonRevealTrigger",
+          "JsonTruncateIndicator",
+          "JsonTruncateOptions"
+        ]
+      }
+    },
+    {
+      "name": "json-editor",
+      "type": "registry:item",
+      "title": "json-editor (@anbase/components)",
+      "description": "JsonEditor, JsonEditorProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { JsonEditor } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "JsonEditor",
+          "JsonEditorProps"
+        ]
+      }
+    },
+    {
+      "name": "key-value-editor",
+      "type": "registry:item",
+      "title": "key-value-editor (@anbase/components)",
+      "description": "KeyValueEditor, KeyValueEditorProps, KeyValueEntry from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { KeyValueEditor } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "KeyValueEditor",
+          "KeyValueEditorProps",
+          "KeyValueEntry"
+        ]
+      }
+    },
+    {
+      "name": "label",
+      "type": "registry:item",
+      "title": "label (@anbase/components)",
+      "description": "Label, LabelProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Label } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Label",
+          "LabelProps"
+        ]
+      }
+    },
+    {
+      "name": "lib-menu-indicator",
+      "type": "registry:item",
+      "title": "lib-menu-indicator (@anbase/components)",
+      "description": "MENU_INDICATOR_SIDES, MenuIndicatorSide from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { MENU_INDICATOR_SIDES } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "MENU_INDICATOR_SIDES",
+          "MenuIndicatorSide"
+        ]
+      }
+    },
+    {
+      "name": "lib-selectable",
+      "type": "registry:item",
+      "title": "lib-selectable (@anbase/components)",
+      "description": "ACCENT_SIDES, AccentSide from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ACCENT_SIDES } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ACCENT_SIDES",
+          "AccentSide"
+        ]
+      }
+    },
+    {
+      "name": "lib-tabs-classes",
+      "type": "registry:item",
+      "title": "lib-tabs-classes (@anbase/components)",
+      "description": "TAB_LOOKS, TabLook from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { TAB_LOOKS } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "TAB_LOOKS",
+          "TabLook"
+        ]
+      }
+    },
+    {
+      "name": "lib-variants",
+      "type": "registry:item",
+      "title": "lib-variants (@anbase/components)",
+      "description": "COMPONENT_SIZES, FIELD_VARIANT_CLASSES, FIELD_VARIANTS, ROUNDED_STEPS, roundedClassName, roundedVariantMap, ComponentSize, FieldVariant, Rounded from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { COMPONENT_SIZES, FIELD_VARIANT_CLASSES, FIELD_VARIANTS, ROUNDED_STEPS, roundedClassName, roundedVariantMap } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "COMPONENT_SIZES",
+          "FIELD_VARIANT_CLASSES",
+          "FIELD_VARIANTS",
+          "ROUNDED_STEPS",
+          "roundedClassName",
+          "roundedVariantMap",
+          "ComponentSize",
+          "FieldVariant",
+          "Rounded"
+        ]
+      }
+    },
+    {
+      "name": "lib-word-diff",
+      "type": "registry:item",
+      "title": "lib-word-diff (@anbase/components)",
+      "description": "DIFF_PART_TYPES, wordDiff, DiffPart, DiffPartType from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DIFF_PART_TYPES, wordDiff } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DIFF_PART_TYPES",
+          "wordDiff",
+          "DiffPart",
+          "DiffPartType"
+        ]
+      }
+    },
+    {
+      "name": "link-policy",
+      "type": "registry:item",
+      "title": "link-policy (@anbase/components)",
+      "description": "DEFAULT_LINK_POLICY, isAllowedAbsoluteUrl, isAllowedHref, isSameOriginPath, normalizeProtocols, parseAbsoluteUrl, protocolSet, RELATIVE_BASE_ORIGIN, TEXT_DIRECTION, TEXT_DIRECTIONS, windowFeatures, LinkPolicy, TextDirection from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DEFAULT_LINK_POLICY, isAllowedAbsoluteUrl, isAllowedHref, isSameOriginPath, normalizeProtocols, parseAbsoluteUrl, protocolSet, RELATIVE_BASE_ORIGIN, TEXT_DIRECTION, TEXT_DIRECTIONS, windowFeatures } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DEFAULT_LINK_POLICY",
+          "isAllowedAbsoluteUrl",
+          "isAllowedHref",
+          "isSameOriginPath",
+          "normalizeProtocols",
+          "parseAbsoluteUrl",
+          "protocolSet",
+          "RELATIVE_BASE_ORIGIN",
+          "TEXT_DIRECTION",
+          "TEXT_DIRECTIONS",
+          "windowFeatures",
+          "LinkPolicy",
+          "TextDirection"
+        ]
+      }
+    },
+    {
+      "name": "markdown-limits",
+      "type": "registry:item",
+      "title": "markdown-limits (@anbase/components)",
+      "description": "createMarkdownLimitsScanner, DEFAULT_MARKDOWN_LIMITS, exceedsMarkdownLimits, resolveMarkdownLimits, MarkdownLimits, MarkdownLimitsScanner from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { createMarkdownLimitsScanner, DEFAULT_MARKDOWN_LIMITS, exceedsMarkdownLimits, resolveMarkdownLimits } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "createMarkdownLimitsScanner",
+          "DEFAULT_MARKDOWN_LIMITS",
+          "exceedsMarkdownLimits",
+          "resolveMarkdownLimits",
+          "MarkdownLimits",
+          "MarkdownLimitsScanner"
+        ]
+      }
+    },
+    {
+      "name": "meta-text",
+      "type": "registry:item",
+      "title": "meta-text (@anbase/components)",
+      "description": "MetaText, MetaTextProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { MetaText } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "MetaText",
+          "MetaTextProps"
+        ]
+      }
+    },
+    {
+      "name": "meter",
+      "type": "registry:item",
+      "title": "meter (@anbase/components)",
+      "description": "Meter, MeterProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Meter } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Meter",
+          "MeterProps"
+        ]
+      }
+    },
+    {
+      "name": "nav-group-label",
+      "type": "registry:item",
+      "title": "nav-group-label (@anbase/components)",
+      "description": "NavGroupLabel, NavGroupLabelProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { NavGroupLabel } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "NavGroupLabel",
+          "NavGroupLabelProps"
+        ]
+      }
+    },
+    {
+      "name": "nav-model",
+      "type": "registry:item",
+      "title": "nav-model (@anbase/components)",
+      "description": "NavGroup, NavItem, SectionNav from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport type { NavGroup, NavItem, SectionNav } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "NavGroup",
+          "NavItem",
+          "SectionNav"
+        ]
+      }
+    },
+    {
+      "name": "page",
+      "type": "registry:item",
+      "title": "page (@anbase/components)",
+      "description": "Page, PageProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Page } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Page",
+          "PageProps"
+        ]
+      }
+    },
+    {
+      "name": "page-header",
+      "type": "registry:item",
+      "title": "page-header (@anbase/components)",
+      "description": "PageHeader, PageHeaderProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { PageHeader } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "PageHeader",
+          "PageHeaderProps"
+        ]
+      }
+    },
+    {
+      "name": "password-input",
+      "type": "registry:item",
+      "title": "password-input (@anbase/components)",
+      "description": "PASSWORD_INPUT_PURPOSES, PasswordInput, PasswordInputProps, PasswordInputPurpose from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { PASSWORD_INPUT_PURPOSES, PasswordInput } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "PASSWORD_INPUT_PURPOSES",
+          "PasswordInput",
+          "PasswordInputProps",
+          "PasswordInputPurpose"
+        ]
+      }
+    },
+    {
+      "name": "popover",
+      "type": "registry:item",
+      "title": "popover (@anbase/components)",
+      "description": "POPOVER_SURFACE_CLASSES, Popover, PopoverAnchor, PopoverContent, PopoverTrigger from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { POPOVER_SURFACE_CLASSES, Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "POPOVER_SURFACE_CLASSES",
+          "Popover",
+          "PopoverAnchor",
+          "PopoverContent",
+          "PopoverTrigger"
+        ]
+      }
+    },
+    {
+      "name": "progress",
+      "type": "registry:item",
+      "title": "progress (@anbase/components)",
+      "description": "Progress, ProgressProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Progress } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Progress",
+          "ProgressProps"
+        ]
+      }
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:item",
+      "title": "radio-group (@anbase/components)",
+      "description": "RadioGroup, RadioGroupItem from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { RadioGroup, RadioGroupItem } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "RadioGroup",
+          "RadioGroupItem"
+        ]
+      }
+    },
+    {
+      "name": "read-only-field",
+      "type": "registry:item",
+      "title": "read-only-field (@anbase/components)",
+      "description": "ReadOnlyField, ReadOnlyFieldProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ReadOnlyField } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ReadOnlyField",
+          "ReadOnlyFieldProps"
+        ]
+      }
+    },
+    {
+      "name": "resolve-active-href",
+      "type": "registry:item",
+      "title": "resolve-active-href (@anbase/components)",
+      "description": "isActiveHref, resolveActiveHref from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { isActiveHref, resolveActiveHref } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "isActiveHref",
+          "resolveActiveHref"
+        ]
+      }
+    },
+    {
+      "name": "resource-sheet",
+      "type": "registry:item",
+      "title": "resource-sheet (@anbase/components)",
+      "description": "ResourceSheet, ResourceSheetProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ResourceSheet } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ResourceSheet",
+          "ResourceSheetProps"
+        ]
+      }
+    },
+    {
+      "name": "row-title",
+      "type": "registry:item",
+      "title": "row-title (@anbase/components)",
+      "description": "RowTitle, RowTitleProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { RowTitle } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "RowTitle",
+          "RowTitleProps"
+        ]
+      }
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:item",
+      "title": "scroll-area (@anbase/components)",
+      "description": "ScrollArea, ScrollBar from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ScrollArea, ScrollBar } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ScrollArea",
+          "ScrollBar"
+        ]
+      }
+    },
+    {
+      "name": "section-header",
+      "type": "registry:item",
+      "title": "section-header (@anbase/components)",
+      "description": "SectionHeader, SectionHeaderProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { SectionHeader } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "SectionHeader",
+          "SectionHeaderProps"
+        ]
+      }
+    },
+    {
+      "name": "section-tabs",
+      "type": "registry:item",
+      "title": "section-tabs (@anbase/components)",
+      "description": "SECTION_TABS_VARIANTS, SectionTabs, LinkComponent, SectionTabsProps, SectionTabsVariant from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { SECTION_TABS_VARIANTS, SectionTabs } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "SECTION_TABS_VARIANTS",
+          "SectionTabs",
+          "LinkComponent",
+          "SectionTabsProps",
+          "SectionTabsVariant"
+        ]
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:item",
+      "title": "select (@anbase/components)",
+      "description": "Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue, SelectContentProps, SelectItemProps, SelectLabelProps, SelectSeparatorProps, SelectTriggerStyledProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Select",
+          "SelectContent",
+          "SelectGroup",
+          "SelectItem",
+          "SelectLabel",
+          "SelectSeparator",
+          "SelectTrigger",
+          "SelectValue",
+          "SelectContentProps",
+          "SelectItemProps",
+          "SelectLabelProps",
+          "SelectSeparatorProps",
+          "SelectTriggerStyledProps"
+        ]
+      }
+    },
+    {
+      "name": "selectable-row",
+      "type": "registry:item",
+      "title": "selectable-row (@anbase/components)",
+      "description": "SelectableRow, SelectableRowProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { SelectableRow } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "SelectableRow",
+          "SelectableRowProps"
+        ]
+      }
+    },
+    {
+      "name": "selectable-tile",
+      "type": "registry:item",
+      "title": "selectable-tile (@anbase/components)",
+      "description": "SelectableTile, SelectableTileProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { SelectableTile } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "SelectableTile",
+          "SelectableTileProps"
+        ]
+      }
+    },
+    {
+      "name": "separator",
+      "type": "registry:item",
+      "title": "separator (@anbase/components)",
+      "description": "SEPARATOR_ORIENTATIONS, Separator, SeparatorOrientation, SeparatorProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { SEPARATOR_ORIENTATIONS, Separator } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "SEPARATOR_ORIENTATIONS",
+          "Separator",
+          "SeparatorOrientation",
+          "SeparatorProps"
+        ]
+      }
+    },
+    {
+      "name": "sheet",
+      "type": "registry:item",
+      "title": "sheet (@anbase/components)",
+      "description": "SHEET_SIDES, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetPortal, SheetRoot, SheetTitle, SheetTrigger, SheetBodyProps, SheetContentProps, SheetSide from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { SHEET_SIDES, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetOverlay, SheetPortal, SheetRoot, SheetTitle, SheetTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "SHEET_SIDES",
+          "SheetBody",
+          "SheetClose",
+          "SheetContent",
+          "SheetDescription",
+          "SheetFooter",
+          "SheetHeader",
+          "SheetOverlay",
+          "SheetPortal",
+          "SheetRoot",
+          "SheetTitle",
+          "SheetTrigger",
+          "SheetBodyProps",
+          "SheetContentProps",
+          "SheetSide"
+        ]
+      }
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:item",
+      "title": "sidebar (@anbase/components)",
+      "description": "Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar, SidebarContentProps, SidebarFooterProps, SidebarGroupContentProps, SidebarGroupLabelProps, SidebarGroupProps, SidebarHeaderProps, SidebarInsetProps, SidebarMenuButtonProps, SidebarMenuItemProps, SidebarMenuProps, SidebarProps, SidebarProviderProps, SidebarTriggerProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Sidebar",
+          "SidebarContent",
+          "SidebarFooter",
+          "SidebarGroup",
+          "SidebarGroupContent",
+          "SidebarGroupLabel",
+          "SidebarHeader",
+          "SidebarInset",
+          "SidebarMenu",
+          "SidebarMenuButton",
+          "SidebarMenuItem",
+          "SidebarProvider",
+          "SidebarTrigger",
+          "useSidebar",
+          "SidebarContentProps",
+          "SidebarFooterProps",
+          "SidebarGroupContentProps",
+          "SidebarGroupLabelProps",
+          "SidebarGroupProps",
+          "SidebarHeaderProps",
+          "SidebarInsetProps",
+          "SidebarMenuButtonProps",
+          "SidebarMenuItemProps",
+          "SidebarMenuProps",
+          "SidebarProps",
+          "SidebarProviderProps",
+          "SidebarTriggerProps"
+        ]
+      }
+    },
+    {
+      "name": "sidebar-constants",
+      "type": "registry:item",
+      "title": "sidebar-constants (@anbase/components)",
+      "description": "SIDEBAR_COLLAPSIBLE, SIDEBAR_COLLAPSIBLE_MODES, SIDEBAR_COOKIE_MAX_AGE_SECONDS, SIDEBAR_COOKIE_NAME, SIDEBAR_RAIL_LABEL, SIDEBAR_RAIL_LABELS, SIDEBAR_STATE, SIDEBAR_STATES, SIDEBAR_VARIANT, SIDEBAR_VARIANTS, SidebarCollapsible, SidebarRailLabel, SidebarState, SidebarVariant from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { SIDEBAR_COLLAPSIBLE, SIDEBAR_COLLAPSIBLE_MODES, SIDEBAR_COOKIE_MAX_AGE_SECONDS, SIDEBAR_COOKIE_NAME, SIDEBAR_RAIL_LABEL, SIDEBAR_RAIL_LABELS, SIDEBAR_STATE, SIDEBAR_STATES, SIDEBAR_VARIANT, SIDEBAR_VARIANTS } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "SIDEBAR_COLLAPSIBLE",
+          "SIDEBAR_COLLAPSIBLE_MODES",
+          "SIDEBAR_COOKIE_MAX_AGE_SECONDS",
+          "SIDEBAR_COOKIE_NAME",
+          "SIDEBAR_RAIL_LABEL",
+          "SIDEBAR_RAIL_LABELS",
+          "SIDEBAR_STATE",
+          "SIDEBAR_STATES",
+          "SIDEBAR_VARIANT",
+          "SIDEBAR_VARIANTS",
+          "SidebarCollapsible",
+          "SidebarRailLabel",
+          "SidebarState",
+          "SidebarVariant"
+        ]
+      }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:item",
+      "title": "skeleton (@anbase/components)",
+      "description": "Skeleton, SkeletonProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Skeleton } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Skeleton",
+          "SkeletonProps"
+        ]
+      }
+    },
+    {
+      "name": "slider",
+      "type": "registry:item",
+      "title": "slider (@anbase/components)",
+      "description": "Slider, SliderProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Slider } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Slider",
+          "SliderProps"
+        ]
+      }
+    },
+    {
+      "name": "split-layout",
+      "type": "registry:item",
+      "title": "split-layout (@anbase/components)",
+      "description": "DEFAULT_SPLIT_LIST_WIDTH, SPLIT_LIST_WIDTHS, SPLIT_STACK_BREAKPOINTS, SplitLayout, SplitLayoutProps, SplitListWidth, SplitStackBreakpoint from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { DEFAULT_SPLIT_LIST_WIDTH, SPLIT_LIST_WIDTHS, SPLIT_STACK_BREAKPOINTS, SplitLayout } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "DEFAULT_SPLIT_LIST_WIDTH",
+          "SPLIT_LIST_WIDTHS",
+          "SPLIT_STACK_BREAKPOINTS",
+          "SplitLayout",
+          "SplitLayoutProps",
+          "SplitListWidth",
+          "SplitStackBreakpoint"
+        ]
+      }
+    },
+    {
+      "name": "stat-tile-grid",
+      "type": "registry:item",
+      "title": "stat-tile-grid (@anbase/components)",
+      "description": "STAT_TRENDS, StatTileGrid, StatTile, StatTileGridProps, StatTrend from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { STAT_TRENDS, StatTileGrid } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "STAT_TRENDS",
+          "StatTileGrid",
+          "StatTile",
+          "StatTileGridProps",
+          "StatTrend"
+        ]
+      }
+    },
+    {
+      "name": "state-region",
+      "type": "registry:item",
+      "title": "state-region (@anbase/components)",
+      "description": "STATE_REGION_ALIGNMENTS, STATE_REGION_MAX_WIDTHS, STATE_REGION_PADDINGS, StateRegion, StateRegionAlign, StateRegionMaxWidth, StateRegionPadding, StateRegionProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { STATE_REGION_ALIGNMENTS, STATE_REGION_MAX_WIDTHS, STATE_REGION_PADDINGS, StateRegion } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "STATE_REGION_ALIGNMENTS",
+          "STATE_REGION_MAX_WIDTHS",
+          "STATE_REGION_PADDINGS",
+          "StateRegion",
+          "StateRegionAlign",
+          "StateRegionMaxWidth",
+          "StateRegionPadding",
+          "StateRegionProps"
+        ]
+      }
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:item",
+      "title": "status-dot (@anbase/components)",
+      "description": "STATUS_DOT_SIZES, StatusDot, StatusDotProps, StatusDotSize from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { STATUS_DOT_SIZES, StatusDot } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "STATUS_DOT_SIZES",
+          "StatusDot",
+          "StatusDotProps",
+          "StatusDotSize"
+        ]
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:item",
+      "title": "switch (@anbase/components)",
+      "description": "Switch, SwitchProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Switch } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Switch",
+          "SwitchProps"
+        ]
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:item",
+      "title": "tabs (@anbase/components)",
+      "description": "TABS_VARIANTS, Tabs, TabsContent, TabsList, TabsTrigger, TabsListProps, TabsTriggerProps, TabsVariant from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { TABS_VARIANTS, Tabs, TabsContent, TabsList, TabsTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "TABS_VARIANTS",
+          "Tabs",
+          "TabsContent",
+          "TabsList",
+          "TabsTrigger",
+          "TabsListProps",
+          "TabsTriggerProps",
+          "TabsVariant"
+        ]
+      }
+    },
+    {
+      "name": "text-display",
+      "type": "registry:item",
+      "title": "text-display (@anbase/components)",
+      "description": "TextDisplay, TextDisplayProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { TextDisplay } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "TextDisplay",
+          "TextDisplayProps"
+        ]
+      }
+    },
+    {
+      "name": "textarea",
+      "type": "registry:item",
+      "title": "textarea (@anbase/components)",
+      "description": "Textarea, TextareaProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Textarea } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Textarea",
+          "TextareaProps"
+        ]
+      }
+    },
+    {
+      "name": "theme",
+      "type": "registry:item",
+      "title": "theme (@anbase/components)",
+      "description": "RESOLVED_THEMES, THEME_MODES, ThemeProvider, useThemePort, ResolvedTheme, ThemeMode, ThemePort, ThemeProviderProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { RESOLVED_THEMES, THEME_MODES, ThemeProvider, useThemePort } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "RESOLVED_THEMES",
+          "THEME_MODES",
+          "ThemeProvider",
+          "useThemePort",
+          "ResolvedTheme",
+          "ThemeMode",
+          "ThemePort",
+          "ThemeProviderProps"
+        ]
+      }
+    },
+    {
+      "name": "theme-switcher",
+      "type": "registry:item",
+      "title": "theme-switcher (@anbase/components)",
+      "description": "ThemeSwitcher, ThemeSwitcherProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ThemeSwitcher } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ThemeSwitcher",
+          "ThemeSwitcherProps"
+        ]
+      }
+    },
+    {
+      "name": "timeline",
+      "type": "registry:item",
+      "title": "timeline (@anbase/components)",
+      "description": "Timeline, TimelineItem, TimelineItemProps, TimelineProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Timeline, TimelineItem } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Timeline",
+          "TimelineItem",
+          "TimelineItemProps",
+          "TimelineProps"
+        ]
+      }
+    },
+    {
+      "name": "toggle",
+      "type": "registry:item",
+      "title": "toggle (@anbase/components)",
+      "description": "TOGGLE_VARIANTS, Toggle, toggleVariants, ToggleProps, ToggleVariant from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { TOGGLE_VARIANTS, Toggle, toggleVariants } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "TOGGLE_VARIANTS",
+          "Toggle",
+          "toggleVariants",
+          "ToggleProps",
+          "ToggleVariant"
+        ]
+      }
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:item",
+      "title": "toggle-group (@anbase/components)",
+      "description": "ToggleGroup, ToggleGroupItem, ToggleGroupProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ToggleGroup, ToggleGroupItem } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "ToggleGroup",
+          "ToggleGroupItem",
+          "ToggleGroupProps"
+        ]
+      }
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:item",
+      "title": "toolbar (@anbase/components)",
+      "description": "Toolbar, ToolbarProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Toolbar } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Toolbar",
+          "ToolbarProps"
+        ]
+      }
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:item",
+      "title": "tooltip (@anbase/components)",
+      "description": "Tooltip, TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger, TooltipProps from @anbase/components.",
+      "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Tooltip, TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from \"@anbase/components\";",
+      "categories": [
+        "package"
+      ],
+      "meta": {
+        "anbaseModules": [
+          "ui"
+        ],
+        "package": "@anbase/components",
+        "exports": [
+          "Tooltip",
+          "TooltipArrow",
+          "TooltipContent",
+          "TooltipPortal",
+          "TooltipProvider",
+          "TooltipRoot",
+          "TooltipTrigger",
+          "TooltipProps"
+        ]
+      }
+    }
+  ]
+}

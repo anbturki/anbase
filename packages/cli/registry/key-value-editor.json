@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "key-value-editor",
+  "type": "registry:item",
+  "title": "key-value-editor (@anbase/components)",
+  "description": "KeyValueEditor, KeyValueEditorProps, KeyValueEntry from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { KeyValueEditor } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "KeyValueEditor",
+      "KeyValueEditorProps",
+      "KeyValueEntry"
+    ]
+  }
+}

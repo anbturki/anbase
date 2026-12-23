@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-group-label",
+  "type": "registry:item",
+  "title": "nav-group-label (@anbase/components)",
+  "description": "NavGroupLabel, NavGroupLabelProps from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { NavGroupLabel } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "NavGroupLabel",
+      "NavGroupLabelProps"
+    ]
+  }
+}

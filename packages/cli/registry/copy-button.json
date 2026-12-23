@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "type": "registry:item",
+  "title": "copy-button (@anbase/components)",
+  "description": "CopyButton, CopyButtonProps from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { CopyButton } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "CopyButton",
+      "CopyButtonProps"
+    ]
+  }
+}

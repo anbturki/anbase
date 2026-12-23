@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner",
+  "type": "registry:ui",
+  "title": "Toaster (sonner)",
+  "description": "Toast notifications on the sonner library, themed off @anbase/ui's popover/border tokens and next-themes' resolved theme.",
+  "dependencies": [
+    "sonner@2.0.8",
+    "next-themes@0.4.6"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/sonner.tsx",
+      "type": "registry:ui",
+      "target": "@ui/sonner.tsx",
+      "content": "\"use client\";\n\nimport {\n  CircleCheck,\n  Info,\n  Loader2,\n  OctagonX,\n  TriangleAlert,\n} from \"lucide-react\";\nimport { useTheme } from \"next-themes\";\nimport type { CSSProperties } from \"react\";\nimport { Toaster as SonnerToaster, type ToasterProps } from \"sonner\";\n\nexport function Toaster({ ...props }: ToasterProps) {\n  const { theme = \"system\" } = useTheme();\n\n  return (\n    <SonnerToaster\n      theme={theme as ToasterProps[\"theme\"]}\n      className=\"toaster group\"\n      icons={{\n        success: <CircleCheck className=\"size-4\" />,\n        info: <Info className=\"size-4\" />,\n        warning: <TriangleAlert className=\"size-4\" />,\n        error: <OctagonX className=\"size-4\" />,\n        loading: <Loader2 className=\"size-4 animate-spin\" />,\n      }}\n      style={\n        {\n          \"--normal-bg\": \"var(--popover)\",\n          \"--normal-text\": \"var(--popover-foreground)\",\n          \"--normal-border\": \"var(--border)\",\n          \"--border-radius\": \"var(--radius)\",\n        } as CSSProperties\n      }\n      {...props}\n    />\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add sonner`. Apply the anbase modules it needs first: `anbase add ui`.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "anbaseCommand": "anbase component add sonner",
+    "anbaseRequires": []
+  }
+}

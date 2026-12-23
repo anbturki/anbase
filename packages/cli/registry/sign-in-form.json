@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-in-form",
+  "type": "registry:component",
+  "title": "SignInForm",
+  "description": "Email/password sign-in on the AuthPort (@anbase/auth-ui); renders nothing when password is disabled. Labels, errors and the ?next= redirect (validated by the AuthConfig's isSafe) come from useAuthConfig().",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/auth/sign-in-form.tsx",
+      "type": "registry:component",
+      "target": "@components/auth/sign-in-form.tsx",
+      "content": "\"use client\";\n\nimport {\n  type AuthPort,\n  resolveRedirect,\n  useAuthConfig,\n  useAuthMethod,\n  usePasskeyAutocomplete,\n} from \"@anbase/auth-ui\";\nimport { Button, Input, PasswordInput } from \"@anbase/components\";\nimport {\n  FormControl,\n  FormField,\n  FormItem,\n  FormLabel,\n  FormMessage,\n  FormProvider,\n  useZodForm,\n} from \"@anbase/forms\";\nimport { useMemo } from \"react\";\nimport { z } from \"zod\";\n\ntype PasswordMethod = NonNullable<AuthPort[\"password\"]>;\n\n/** Renders nothing unless the AuthPort implements password sign-in and the AuthConfig allows it. */\nexport function SignInForm() {\n  const password = useAuthMethod(\"password\");\n  if (!password) return null;\n  return <SignInFields password={password} />;\n}\n\nfunction SignInFields({ password }: { password: PasswordMethod }) {\n  const { messages, errorMessage, redirect } = useAuthConfig();\n  const identifierAutoComplete = usePasskeyAutocomplete(\"email\");\n  const schema = useMemo(\n    () =>\n      z.object({\n        identifier: z.email(messages.invalidEmail),\n        password: z.string().min(1, messages.passwordRequired),\n      }),\n    [messages],\n  );\n  const form = useZodForm(schema, {\n    defaultValues: { identifier: \"\", password: \"\" },\n  });\n\n  const onSubmit = form.handleSubmit(async (values) => {\n    const { error } = await password.signIn(values);\n    if (error) {\n      form.setError(\"root\", { message: errorMessage(error) });\n      return;\n    }\n    window.location.assign(\n      resolveRedirect(redirect, new URL(window.location.href)),\n    );\n  });\n\n  return (\n    <FormProvider {...form}>\n      <form className=\"grid gap-4\" onSubmit={onSubmit}>\n        <FormField\n          control={form.control}\n          name=\"identifier\"\n          render={({ field }) => (\n            <FormItem>\n              <FormLabel>{messages.emailLabel}</FormLabel>\n              <FormControl>\n                <Input\n                  autoComplete={identifierAutoComplete}\n                  type=\"email\"\n                  {...field}\n                />\n              </FormControl>\n              <FormMessage />\n            </FormItem>\n          )}\n        />\n        <FormField\n          control={form.control}\n          name=\"password\"\n          render={({ field }) => (\n            <FormItem>\n              <FormLabel>{messages.passwordLabel}</FormLabel>\n              <FormControl>\n                <PasswordInput autoComplete=\"current-password\" {...field} />\n              </FormControl>\n              <FormMessage />\n            </FormItem>\n          )}\n        />\n        {form.formState.errors.root && (\n          <p className=\"text-sm text-destructive\">\n            {form.formState.errors.root.message}\n          </p>\n        )}\n        <Button disabled={form.formState.isSubmitting} type=\"submit\">\n          {messages.signIn}\n        </Button>\n      </form>\n    </FormProvider>\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add sign-in-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui",
+      "auth",
+      "forms"
+    ],
+    "anbaseCommand": "anbase component add sign-in-form",
+    "anbaseRequires": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:item",
+  "title": "alert (@anbase/components)",
+  "description": "ALERT_VARIANTS, Alert, AlertDescription, AlertTitle, AlertProps, AlertVariant from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ALERT_VARIANTS, Alert, AlertDescription, AlertTitle } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "ALERT_VARIANTS",
+      "Alert",
+      "AlertDescription",
+      "AlertTitle",
+      "AlertProps",
+      "AlertVariant"
+    ]
+  }
+}

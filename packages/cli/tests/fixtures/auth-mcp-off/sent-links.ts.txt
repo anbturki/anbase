@@ -1,0 +1,37 @@
+import { createSentLinks, SENT_LINK_FORWARD } from "@anbase/sent-links";
+
+// Paths sent out of the product: emailed links and OAuth redirect URIs.
+// A published path is permanent once sent. Never edit one: add a new entry
+// and keep serving the old path for as long as its links can still arrive.
+// Published paths stay under /auth, which the client's catch-all serves.
+// An internal of null is a page the web app renders itself: errorPage is
+// apps/client/src/app/auth/error/page.tsx, so moving its published path means moving that file.
+// magicLinkVerify's GET is served by apps/client/src/app/auth/sign-in-link/page.tsx,
+// which posts to magicLinkConfirm; only that post spends the link.
+export const SENT_LINKS = {
+  magicLinkVerify: {
+    published: "/auth/sign-in-link",
+    internal: "/api/auth/magic-link/verify",
+  },
+  oauthCallback: {
+    published: "/auth/callback/:provider",
+    internal: "/api/auth/callback/:provider",
+  },
+  errorPage: {
+    published: "/auth/error",
+    internal: null,
+  },
+  magicLinkConfirm: {
+    published: "/auth/sign-in-link/confirm",
+    internal: "/api/auth/magic-link/verify",
+    forward: SENT_LINK_FORWARD.formAsQuery,
+  },
+} as const;
+
+export type SentLinkKey = keyof typeof SENT_LINKS;
+
+// Checks the table when this module loads, so a bad entry fails at startup.
+const sentLinks = createSentLinks(SENT_LINKS);
+
+export const { publishedUrl, pageUrl, internalUrlFor, publishedLocation } =
+  sentLinks;

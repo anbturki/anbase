@@ -1,0 +1,42 @@
+{
+  "name": "@anbase/ui",
+  "type": "module",
+  "version": "0.13.1",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "description": "Framework-agnostic UI primitives: class-name merging, layout tokens, and a Tailwind v4 design-token CSS partial.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@anbase/config": "workspace:*"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "tailwind-merge": "^3.7.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./tokens.css"
+  },
+  "files": [
+    "dist",
+    "tokens.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/ui"
+  },
+  "sideEffects": [
+    "./tokens.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

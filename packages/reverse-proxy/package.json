@@ -1,0 +1,42 @@
+{
+  "name": "@anbase/reverse-proxy",
+  "type": "module",
+  "version": "0.4.0",
+  "description": "A generic, hexagonal reverse-proxy port: RFC 9110-correct hop-by-hop header stripping, manual redirect handling, and streaming forwards, with a fetch adapter and a Cloudflare service-binding adapter.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/extend": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/reverse-proxy"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@anbase/extend": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,29 @@
+---
+title: 'anbase'
+description: 'Reference index for the anbase framework''s 37 packages'
+kind: index
+---
+
+`anbase` is an open-source framework (https://github.com/anbturki/anbase,
+Apache-2.0) of small infrastructure packages for Bun/TypeScript projects,
+published on npm as `@anbase/*`, plus a CLI that wires them into a new or an
+existing project. The packages hold no knowledge of any product's domain.
+
+If a task in a project looks like "write a logger wrapper," "add
+pagination," "encrypt a secret at rest," "guard against SSRF," "add a rate
+limiter," "scaffold an MCP tool," "send a transactional email," "run a durable
+background job," or "supervise a worker" - **check the package index below
+first.** Building one of these again from scratch is what anbase exists to
+prevent.
+
+| Area | Contents |
+|---|---|
+| [Getting started](/docs/getting-started/setup) | [anbase-setup](/docs/getting-started/setup) |
+| [CLI modules](/docs/cli-modules/terraform) | [terraform (an `anbase` CLI module)](/docs/cli-modules/terraform), [github-actions (an `anbase` CLI module)](/docs/cli-modules/github-actions), [openapi (an `anbase` CLI module)](/docs/cli-modules/openapi), [dev-mcp (an `anbase` CLI module)](/docs/cli-modules/dev-mcp) |
+| [Foundation](/docs/foundation/config) | [@anbase/config](/docs/foundation/config), [@anbase/logger](/docs/foundation/logger), [@anbase/errors](/docs/foundation/errors), [@anbase/env](/docs/foundation/env), [@anbase/slug](/docs/foundation/slug), [@anbase/extend](/docs/foundation/extend), [@anbase/banner](/docs/foundation/banner), [@anbase/analytics](/docs/foundation/analytics), [@anbase/reverse-proxy](/docs/foundation/reverse-proxy), [@anbase/tool-provider](/docs/foundation/tool-provider) |
+| [HTTP service (Elysia/Bun)](/docs/http-service/elysia) | [@anbase/elysia](/docs/http-service/elysia), [@anbase/rate-limit](/docs/http-service/rate-limit), [@anbase/version-gate](/docs/http-service/version-gate), [@anbase/mcp](/docs/http-service/mcp) |
+| [Data](/docs/data/db) | [@anbase/db](/docs/data/db), [@anbase/audit](/docs/data/audit), [@anbase/cache](/docs/data/cache), [@anbase/storage](/docs/data/storage) |
+| [Security](/docs/security/auth) | [@anbase/auth](/docs/security/auth), [@anbase/sent-links](/docs/security/sent-links), [@anbase/crypto](/docs/security/crypto), [@anbase/egress](/docs/security/egress) |
+| [Background work](/docs/background-work/durable) | [@anbase/durable](/docs/background-work/durable), [@anbase/supervision](/docs/background-work/supervision), [@anbase/email](/docs/background-work/email) |
+| [Frontend](/docs/frontend/ui) | [@anbase/ui](/docs/frontend/ui), [@anbase/next](/docs/frontend/next), [@anbase/primitives](/docs/frontend/primitives), [@anbase/hooks](/docs/frontend/hooks), [@anbase/query](/docs/frontend/query), [@anbase/components](/docs/frontend/components), [@anbase/table](/docs/frontend/table), [@anbase/block-editor](/docs/frontend/block-editor), [@anbase/forms](/docs/frontend/forms), [@anbase/auth-ui](/docs/frontend/auth-ui) |
+| [Tooling](/docs/tooling/scaffold) | [@anbase/scaffold](/docs/tooling/scaffold), [@anbase/cli](/docs/tooling/cli) |

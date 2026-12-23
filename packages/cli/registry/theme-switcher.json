@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-switcher",
+  "type": "registry:item",
+  "title": "theme-switcher (@anbase/components)",
+  "description": "ThemeSwitcher, ThemeSwitcherProps from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { ThemeSwitcher } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "ThemeSwitcher",
+      "ThemeSwitcherProps"
+    ]
+  }
+}

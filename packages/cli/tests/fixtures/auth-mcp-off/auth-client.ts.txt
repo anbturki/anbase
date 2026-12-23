@@ -1,0 +1,13 @@
+import { emailOTPClient, magicLinkClient } from "better-auth/client/plugins";
+import { createAuthClient } from "better-auth/react";
+import { appAuthClient } from "./auth-client-extension";
+
+function webOrigin(): string {
+  if (typeof window !== "undefined") return window.location.origin;
+  return process.env.WEB_APP_URL ?? "http://localhost:3000";
+}
+
+export const authClient = createAuthClient({
+  baseURL: webOrigin(),
+  plugins: [emailOTPClient(), magicLinkClient(), ...appAuthClient.plugins],
+});

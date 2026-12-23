@@ -1,0 +1,34 @@
+{
+  "name": "@anbase/version-gate",
+  "type": "module",
+  "version": "0.1.4",
+  "description": "Semver-shaped version comparison and a caller-keyed minimum/recommended-version requirement type, for gating stale clients server-side.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@anbase/config": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/version-gate"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

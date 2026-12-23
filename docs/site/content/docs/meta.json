@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "getting-started",
+    "cli-modules",
+    "foundation",
+    "http-service",
+    "data",
+    "security",
+    "background-work",
+    "frontend",
+    "tooling"
+  ]
+}

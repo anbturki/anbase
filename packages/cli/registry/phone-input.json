@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-input",
+  "type": "registry:ui",
+  "title": "PhoneInput (react-phone-number-input)",
+  "description": "International phone number input on react-phone-number-input, with the text field swapped for @anbase/components' Input and the flag/focus colors themed off @anbase/ui's tokens.",
+  "dependencies": [
+    "react-phone-number-input@3.4.18"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/phone-input.tsx",
+      "type": "registry:ui",
+      "target": "@ui/phone-input.tsx",
+      "content": "\"use client\";\n\nimport { Input, type InputProps } from \"@anbase/components\";\nimport { cn } from \"@anbase/ui\";\nimport \"react-phone-number-input/style.css\";\nimport RPNInputClass, { type Value } from \"react-phone-number-input\";\nimport {\n  type ComponentProps,\n  type CSSProperties,\n  forwardRef,\n  type ForwardRefExoticComponent,\n  type RefAttributes,\n} from \"react\";\n\ntype RPNInputProps = ComponentProps<typeof RPNInputClass>;\n\n// Typed as a class component, but the default export is a forwardRef whose ref\n// lands on the <input/> (modules/PhoneInputWithCountry.js, react-phone-number-input 3.4).\nconst RPNInput = RPNInputClass as unknown as ForwardRefExoticComponent<\n  RPNInputProps & RefAttributes<HTMLInputElement>\n>;\n\nexport type PhoneInputProps = Omit<RPNInputProps, \"onChange\"> & {\n  onChange?: (value: Value | undefined) => void;\n};\n\n/**\n * Overrides the library's own CSS custom properties\n * (catamphetamine.gitlab.io/react-phone-number-input) to read off\n * @anbase/ui's tokens, so the flag border and focus outline follow the\n * app's theme instead of the library's hardcoded defaults.\n */\nconst THEME_STYLE = {\n  \"--PhoneInputCountryFlag-borderColor\": \"var(--border)\",\n  \"--PhoneInputCountrySelectArrow-color\": \"var(--muted-foreground)\",\n  \"--PhoneInput-color--focus\": \"var(--ring)\",\n} as CSSProperties;\n\nexport const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(\n  ({ className, onChange, ...props }, ref) => {\n    return (\n      <RPNInput\n        className={cn(\"flex items-center gap-2\", className)}\n        style={THEME_STYLE}\n        flagComponent={FlagComponent}\n        inputComponent={PhoneInputField}\n        ref={ref}\n        onChange={(value) => onChange?.(value)}\n        {...props}\n      />\n    );\n  },\n);\nPhoneInput.displayName = \"PhoneInput\";\n\nconst PhoneInputField = forwardRef<HTMLInputElement, InputProps>(({ className, ...props }, ref) => (\n  <Input ref={ref} type=\"tel\" className={cn(\"rounded-l-none\", className)} {...props} />\n));\nPhoneInputField.displayName = \"PhoneInputField\";\n\nfunction FlagComponent({ country, countryName }: { country: string; countryName: string }) {\n  return (\n    <span className=\"flex h-4 w-6 items-center justify-center overflow-hidden rounded-sm bg-muted text-[0.6rem] uppercase text-muted-foreground\" title={countryName}>\n      {country}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add phone-input`. Apply the anbase modules it needs first: `anbase add ui`.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "anbaseCommand": "anbase component add phone-input",
+    "anbaseRequires": []
+  }
+}

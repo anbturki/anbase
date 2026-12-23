@@ -1,0 +1,51 @@
+import { blankAsUnset, loadEnv } from "@anbase/env";
+import { config } from "@demo/shared/config";
+import type { BetterAuthOptions } from "better-auth";
+import { z } from "zod";
+
+// How emailed codes and sign-in links are kept in the verification table.
+export const OTP_STORAGE = "hashed";
+export const MAGIC_LINK_STORAGE = "hashed";
+
+// A bare host name such as example.com; anything else fails at startup.
+const COOKIE_DOMAIN = /^\.?[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+
+const env = loadEnv(
+  z.object({
+    AUTH_COOKIE_DOMAIN: blankAsUnset(z.string().regex(COOKIE_DOMAIN)),
+  }),
+);
+
+// Set, the auth cookies carry Domain=<value>, so every subdomain receives them.
+function crossSubDomainCookies() {
+  const domain = env.AUTH_COOKIE_DOMAIN;
+  if (domain === undefined) return undefined;
+  return { enabled: true, domain };
+}
+
+// better-auth's own rules stay on top: sign-in and sign-up 3 per 10 seconds,
+// reset and verification emails 3 per minute (api/rate-limiter).
+export const authSecurity = {
+  rateLimit: {
+    enabled: true,
+    storage: "database",
+    window: 10,
+    max: 100,
+    // Per path: { window, max } in seconds, or false to exempt it; "*" matches
+    // any text in a segment.
+    customRules: {},
+  },
+  advanced: {
+    // Only a header the backend's own proxy sets is trustworthy: a client can
+    // send any x-forwarded-for when it reaches the backend directly. With no
+    // trusted proxies a multi-hop x-forwarded-for resolves to no client, and
+    // every such request shares one bucket (@better-auth/core utils/ip.mjs).
+    ipAddress: {
+      ipAddressHeaders: ["x-forwarded-for"],
+      trustedProxies: [],
+    },
+    useSecureCookies: config.env.isProduction ? true : undefined,
+    defaultCookieAttributes: { sameSite: "lax" },
+    crossSubDomainCookies: crossSubDomainCookies(),
+  },
+} satisfies Pick<BetterAuthOptions, "rateLimit" | "advanced">;

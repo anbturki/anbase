@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:item",
+  "title": "button (@anbase/components)",
+  "description": "BUTTON_SIZES, BUTTON_VARIANTS, Button, buttonVariants, ButtonProps, ButtonSize, ButtonVariant from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { BUTTON_SIZES, BUTTON_VARIANTS, Button, buttonVariants } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "BUTTON_SIZES",
+      "BUTTON_VARIANTS",
+      "Button",
+      "buttonVariants",
+      "ButtonProps",
+      "ButtonSize",
+      "ButtonVariant"
+    ]
+  }
+}

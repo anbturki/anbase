@@ -1,0 +1,39 @@
+{
+  "name": "@anbase/auth",
+  "type": "module",
+  "version": "0.5.4",
+  "description": "Authentication conventions: trusted-origin parsing, session guards, an organization membership guard, an API key format, verifier port and bearer-token parser, an OAuth access-token guard with RFC 6750 / RFC 9728 challenges and protected resource metadata, an RFC 6749 OAuth2 token client and signed-state helper, and error classes.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/errors": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "@anbase/errors": "^0.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/auth"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

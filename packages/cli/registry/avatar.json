@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:item",
+  "title": "avatar (@anbase/components)",
+  "description": "Avatar, AvatarFallback, AvatarImage, AvatarProps from @anbase/components.",
+  "docs": "Nothing is copied: import it from the package, which `anbase add ui` installs.\nimport { Avatar, AvatarFallback, AvatarImage } from \"@anbase/components\";",
+  "categories": [
+    "package"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "package": "@anbase/components",
+    "exports": [
+      "Avatar",
+      "AvatarFallback",
+      "AvatarImage",
+      "AvatarProps"
+    ]
+  }
+}

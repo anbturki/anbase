@@ -1,0 +1,44 @@
+{
+  "name": "@anbase/scaffold",
+  "type": "module",
+  "version": "0.19.0",
+  "description": "Module port, capability-scoped Ctx, and idempotent runner for composable project scaffolding.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@anbase/config": "workspace:*"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.29.9",
+    "@clack/prompts": "1.8.0",
+    "jsonc-parser": "^3.3.1",
+    "magicast": "^0.5.5",
+    "yaml": "2.9.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5 || ^6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/scaffold"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

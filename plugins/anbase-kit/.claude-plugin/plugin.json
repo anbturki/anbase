@@ -1,0 +1,10 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "anbase-kit",
+  "version": "0.6.0",
+  "description": "Skills, agents and an MCP server for building with the @anbase/* packages: one skill per package (auth, db, errors, env, logger, elysia, mcp, email, durable, egress, crypto, cache, storage, supervision, rate-limit, config, next, ui, primitives, hooks, query, components, table, forms, slug, scaffold, cli and more), anbase-setup for wiring a project, anbase-eject for changing a package without waiting for a release, anbase-migrate for moving a project onto anbase, and request-anbase-feature for opening an issue on the anbase repository. The anbase MCP server lets an agent create a project, add, remove and upgrade modules, eject packages and run doctor. Install it in any project that uses @anbase packages.",
+  "author": {
+    "name": "anbturki",
+    "url": "https://github.com/anbturki"
+  }
+}

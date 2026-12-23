@@ -1,0 +1,43 @@
+{
+  "name": "@anbase/query",
+  "type": "module",
+  "version": "0.4.0",
+  "description": "A hexagonal @tanstack/react-query wrapper: useApiQuery/useApiMutation hook factories, an SSR-safe query-client singleton, a query-key factory helper, and a ResponseUnwrapPort for treaty-shaped { data, error } responses.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5",
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@testing-library/react": "^16.3.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/query"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

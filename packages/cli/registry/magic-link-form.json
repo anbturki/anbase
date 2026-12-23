@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magic-link-form",
+  "type": "registry:component",
+  "title": "MagicLinkForm",
+  "description": "Sends a sign-in link via the AuthPort's emailLink group and flips to a check-your-email state; renders nothing when email links are disabled. Copy comes from useAuthConfig().",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/auth/magic-link-form.tsx",
+      "type": "registry:component",
+      "target": "@components/auth/magic-link-form.tsx",
+      "content": "\"use client\";\n\nimport {\n  type AuthPort,\n  useAuthConfig,\n  useAuthMethod,\n  usePasskeyAutocomplete,\n} from \"@anbase/auth-ui\";\nimport { Button, Input } from \"@anbase/components\";\nimport {\n  FormControl,\n  FormField,\n  FormItem,\n  FormLabel,\n  FormMessage,\n  FormProvider,\n  useZodForm,\n} from \"@anbase/forms\";\nimport { useMemo, useState } from \"react\";\nimport { z } from \"zod\";\n\ntype EmailLinkMethod = NonNullable<AuthPort[\"emailLink\"]>;\n\nexport interface MagicLinkFormProps {\n  /** Where the emailed link signs the user back in. */\n  callbackUrl: string;\n}\n\n/** Renders nothing unless the AuthPort implements email links and the AuthConfig allows them. */\nexport function MagicLinkForm({ callbackUrl }: MagicLinkFormProps) {\n  const emailLink = useAuthMethod(\"emailLink\");\n  if (!emailLink) return null;\n  return <MagicLinkFields callbackUrl={callbackUrl} emailLink={emailLink} />;\n}\n\nfunction MagicLinkFields({\n  callbackUrl,\n  emailLink,\n}: MagicLinkFormProps & { emailLink: EmailLinkMethod }) {\n  const { messages, errorMessage } = useAuthConfig();\n  const identifierAutoComplete = usePasskeyAutocomplete(\"email\");\n  const [sentTo, setSentTo] = useState<string | null>(null);\n  const schema = useMemo(\n    () => z.object({ identifier: z.email(messages.invalidEmail) }),\n    [messages],\n  );\n  const form = useZodForm(schema, { defaultValues: { identifier: \"\" } });\n\n  const onSubmit = form.handleSubmit(async ({ identifier }) => {\n    const { error } = await emailLink.send({ identifier, callbackUrl });\n    if (error) {\n      form.setError(\"root\", { message: errorMessage(error) });\n      return;\n    }\n    setSentTo(identifier);\n  });\n\n  if (sentTo) {\n    const [before, after] = messages.linkSent.split(\"{email}\");\n    return (\n      <p className=\"text-sm text-muted-foreground\">\n        {before}\n        <strong>{sentTo}</strong>\n        {after}\n      </p>\n    );\n  }\n\n  return (\n    <FormProvider {...form}>\n      <form className=\"grid gap-4\" onSubmit={onSubmit}>\n        <FormField\n          control={form.control}\n          name=\"identifier\"\n          render={({ field }) => (\n            <FormItem>\n              <FormLabel>{messages.emailLabel}</FormLabel>\n              <FormControl>\n                <Input\n                  autoComplete={identifierAutoComplete}\n                  type=\"email\"\n                  {...field}\n                />\n              </FormControl>\n              <FormMessage />\n            </FormItem>\n          )}\n        />\n        {form.formState.errors.root && (\n          <p className=\"text-sm text-destructive\">\n            {form.formState.errors.root.message}\n          </p>\n        )}\n        <Button disabled={form.formState.isSubmitting} type=\"submit\">\n          {messages.sendLink}\n        </Button>\n      </form>\n    </FormProvider>\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add magic-link-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui",
+      "auth",
+      "forms"
+    ],
+    "anbaseCommand": "anbase component add magic-link-form",
+    "anbaseRequires": []
+  }
+}

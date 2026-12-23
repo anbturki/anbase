@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "oauth-provider-row",
+  "type": "registry:component",
+  "title": "OAuthProviderRow",
+  "description": "One outline button per social provider on the AuthPort's social.start (@anbase/auth-ui) - providers is a plain prop, never a closed set on the component's own type. Defaults to @anbase/components' GoogleIcon for id \"google\" when no icon override is given; Apple is already covered by lucide-react's own Apple icon.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/auth/oauth-provider-row.tsx",
+      "type": "registry:component",
+      "target": "@components/auth/oauth-provider-row.tsx",
+      "content": "\"use client\";\n\nimport { type AuthPort, useAuthConfig, useAuthMethod } from \"@anbase/auth-ui\";\nimport { Button, GoogleIcon } from \"@anbase/components\";\nimport type { ReactNode } from \"react\";\nimport { useState } from \"react\";\n\ntype SocialMethod = NonNullable<AuthPort[\"social\"]>;\n\nexport interface OAuthProvider {\n  id: string;\n  label: string;\n  icon?: ReactNode;\n}\n\nexport interface OAuthProviderRowProps {\n  providers: OAuthProvider[];\n  callbackUrl: string;\n}\n\n// Apple needs no entry here - lucide-react's own `Apple` icon already\n// renders Apple's mark, so callers pass it as `icon` directly.\nconst DEFAULT_PROVIDER_ICONS: Record<string, ReactNode> = {\n  google: <GoogleIcon className=\"size-4\" />,\n};\n\nfunction resolveIcon(provider: OAuthProvider): ReactNode {\n  return provider.icon ?? DEFAULT_PROVIDER_ICONS[provider.id];\n}\n\n/** Renders nothing without providers, or unless the AuthPort implements social sign-in and the AuthConfig allows it. */\nexport function OAuthProviderRow({\n  providers,\n  callbackUrl,\n}: OAuthProviderRowProps) {\n  const social = useAuthMethod(\"social\");\n  if (!social || !providers.length) return null;\n  return (\n    <OAuthButtons\n      callbackUrl={callbackUrl}\n      providers={providers}\n      social={social}\n    />\n  );\n}\n\nfunction OAuthButtons({\n  providers,\n  callbackUrl,\n  social,\n}: OAuthProviderRowProps & { social: SocialMethod }) {\n  const { messages, errorMessage } = useAuthConfig();\n  const [pendingProvider, setPendingProvider] = useState<string | null>(null);\n  const [error, setError] = useState<string | null>(null);\n\n  async function start(provider: string) {\n    setPendingProvider(provider);\n    setError(null);\n    // A successful call navigates the browser away - nothing more to do\n    // here on success. Only a failure ever returns control to this row.\n    const result = await social.start({ provider, callbackUrl });\n    setPendingProvider(null);\n    if (result.error) {\n      setError(errorMessage(result.error));\n    }\n  }\n\n  return (\n    <div className=\"grid gap-2\">\n      {providers.map((provider) => (\n        <Button\n          disabled={pendingProvider !== null}\n          key={provider.id}\n          onClick={() => start(provider.id)}\n          type=\"button\"\n          variant=\"outline\"\n        >\n          {resolveIcon(provider)}\n          {messages.continueWith.replace(\"{provider}\", provider.label)}\n        </Button>\n      ))}\n      {error && <p className=\"text-sm text-destructive\">{error}</p>}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add oauth-provider-row`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui",
+      "auth"
+    ],
+    "anbaseCommand": "anbase component add oauth-provider-row",
+    "anbaseRequires": []
+  }
+}

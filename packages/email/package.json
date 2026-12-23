@@ -1,0 +1,46 @@
+{
+  "name": "@anbase/email",
+  "type": "module",
+  "version": "0.9.1",
+  "description": "A transactional email port: send(to, subject, html), with Cloudflare Email Service (REST and Workers binding) and logging adapters, idempotency keys, and escaped html plus plain-text templates.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/cache": "workspace:*",
+    "@anbase/config": "workspace:*",
+    "@anbase/extend": "workspace:*"
+  },
+  "dependencies": {
+    "@anbase/logger": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./request-scope": {
+      "types": "./dist/request-scope.d.ts",
+      "default": "./dist/request-scope.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/email"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@anbase/extend": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

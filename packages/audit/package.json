@@ -1,0 +1,46 @@
+{
+  "name": "@anbase/audit",
+  "version": "0.5.1",
+  "description": "Append-only audit events: an AuditPort with a drizzle-postgres adapter, keyset listing per tenant, metadata redaction and a size cap, and a table factory.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/errors": "workspace:*",
+    "@anbase/extend": "workspace:*",
+    "drizzle-kit": "0.31.11",
+    "postgres": "3.4.9"
+  },
+  "dependencies": {
+    "@anbase/db": "workspace:*"
+  },
+  "peerDependencies": {
+    "@anbase/errors": "^0.3.0",
+    "drizzle-orm": "^0.45.2",
+    "@anbase/extend": "^0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/audit"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

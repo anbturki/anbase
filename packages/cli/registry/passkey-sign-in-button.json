@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "passkey-sign-in-button",
+  "type": "registry:component",
+  "title": "PasskeySignInButton",
+  "description": "Signs in with a passkey through the AuthPort's passkey group (@anbase/auth-ui's usePasskeySignIn) and arms the browser's passkey autofill for the page's identifier field; renders nothing when passkeys are off or the browser has no WebAuthn. Copy comes from useAuthConfig().",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/auth/passkey-sign-in-button.tsx",
+      "type": "registry:component",
+      "target": "@components/auth/passkey-sign-in-button.tsx",
+      "content": "\"use client\";\n\nimport {\n  type AuthRedirectConfig,\n  resolveRedirect,\n  useAuthConfig,\n  usePasskeySignIn,\n} from \"@anbase/auth-ui\";\nimport { Button, type ButtonProps } from \"@anbase/components\";\nimport { cn } from \"@anbase/ui\";\nimport { KeyRound } from \"lucide-react\";\nimport type { ReactNode } from \"react\";\n\nexport interface PasskeySignInButtonProps\n  extends Omit<ButtonProps, \"onClick\" | \"type\"> {\n  /** Runs once a passkey signed the user in; default: go to the AuthConfig's redirect. */\n  onSignedIn?: () => void;\n  /**\n   * Offers passkeys in the suggestions of the page's identifier field (its\n   * autoComplete from usePasskeyAutocomplete) where the browser supports it.\n   */\n  autoFill?: boolean;\n  /** Autofill failures in a row before it stops; default @anbase/auth-ui's AUTOFILL_REARM_LIMIT. */\n  autoFillRetryLimit?: number;\n  /** Classes of the wrapper around the button and its error. */\n  wrapperClassName?: string;\n  /** Shown before the label; default a key icon. */\n  icon?: ReactNode;\n}\n\nconst DEFAULT_ICON = <KeyRound aria-hidden=\"true\" className=\"size-4\" />;\n\nfunction goToRedirect(redirect: AuthRedirectConfig) {\n  window.location.assign(resolveRedirect(redirect, new URL(window.location.href)));\n}\n\n/** Renders nothing unless the AuthPort implements passkeys, the AuthConfig allows them and the browser has WebAuthn. */\nexport function PasskeySignInButton({\n  onSignedIn,\n  autoFill = true,\n  autoFillRetryLimit,\n  wrapperClassName,\n  icon = DEFAULT_ICON,\n  variant = \"outline\",\n  children,\n  ...props\n}: PasskeySignInButtonProps) {\n  const { messages, redirect } = useAuthConfig();\n  const passkey = usePasskeySignIn({\n    autoFill,\n    autoFillRetryLimit,\n    onSignedIn: onSignedIn ?? (() => goToRedirect(redirect)),\n  });\n  if (!passkey.available) return null;\n\n  return (\n    <div className={cn(\"grid gap-2\", wrapperClassName)}>\n      <Button\n        disabled={passkey.pending}\n        onClick={() => void passkey.signIn()}\n        type=\"button\"\n        variant={variant}\n        {...props}\n      >\n        {icon}\n        {children ?? messages.passkeySignIn}\n      </Button>\n      {passkey.error && (\n        <p className=\"text-sm text-destructive\" role=\"alert\">\n          {passkey.error}\n        </p>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add passkey-sign-in-button`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui",
+      "auth"
+    ],
+    "anbaseCommand": "anbase component add passkey-sign-in-button",
+    "anbaseRequires": []
+  }
+}

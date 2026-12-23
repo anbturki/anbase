@@ -1,0 +1,55 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["./packages/config/biome/base.json"],
+  "linter": {
+    "rules": {
+      "suspicious": {
+        "noUndeclaredEnvVars": {
+          "level": "on",
+          "options": {
+            "allowedEnvVars": ["ANBASE_.*"]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["docs/site/**"],
+      "linter": {
+        "domains": {
+          "next": "recommended",
+          "react": "recommended"
+        }
+      }
+    },
+    {
+      "includes": ["docs/site/app/global.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "packages/components/src/sidebar.tsx",
+        "packages/components/tests/sidebar.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noDocumentCookie": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/cli/registry/**"],
+      "formatter": { "enabled": false },
+      "linter": { "enabled": false }
+    }
+  ]
+}

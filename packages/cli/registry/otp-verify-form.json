@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-verify-form",
+  "type": "registry:component",
+  "title": "OtpVerifyForm",
+  "description": "A code step on the AuthPort's emailCode group, sized by the AuthConfig's emailCode.length and auto-submitting once complete; renders nothing when email codes are disabled. Pair with otp-request-form, which supplies the identifier prop via its onSent callback.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "src/components/auth/otp-verify-form.tsx",
+      "type": "registry:component",
+      "target": "@components/auth/otp-verify-form.tsx",
+      "content": "\"use client\";\n\nimport {\n  type AuthPort,\n  resolveRedirect,\n  useAuthConfig,\n  useAuthMethod,\n} from \"@anbase/auth-ui\";\nimport { Button } from \"@anbase/components\";\nimport { useState } from \"react\";\nimport { InputOTP, InputOTPGroup, InputOTPSlot } from \"@/components/ui/input-otp\";\n\ntype EmailCodeMethod = NonNullable<AuthPort[\"emailCode\"]>;\n\nexport interface OtpVerifyFormProps {\n  /** The email address a code was already requested for (from otp-request-form's onSent). */\n  identifier: string;\n}\n\n/** Renders nothing unless the AuthPort implements email codes and the AuthConfig allows them. */\nexport function OtpVerifyForm({ identifier }: OtpVerifyFormProps) {\n  const emailCode = useAuthMethod(\"emailCode\");\n  if (!emailCode) return null;\n  return <OtpVerifyFields emailCode={emailCode} identifier={identifier} />;\n}\n\nfunction OtpVerifyFields({\n  emailCode,\n  identifier,\n}: OtpVerifyFormProps & { emailCode: EmailCodeMethod }) {\n  const { messages, errorMessage, redirect, emailCode: codeConfig } =\n    useAuthConfig();\n  const [code, setCode] = useState(\"\");\n  const [error, setError] = useState<string | null>(null);\n  const [verifying, setVerifying] = useState(false);\n\n  async function verify(submittedCode: string) {\n    setVerifying(true);\n    setError(null);\n    const result = await emailCode.verify({ identifier, code: submittedCode });\n    setVerifying(false);\n    if (result.error) {\n      setError(errorMessage(result.error));\n      return;\n    }\n    window.location.assign(\n      resolveRedirect(redirect, new URL(window.location.href)),\n    );\n  }\n\n  return (\n    <div className=\"grid gap-4\">\n      <InputOTP\n        containerClassName=\"justify-center\"\n        disabled={verifying}\n        maxLength={codeConfig.length}\n        onChange={setCode}\n        onComplete={verify}\n        value={code}\n      >\n        <InputOTPGroup>\n          {Array.from({ length: codeConfig.length }, (_, index) => (\n            // biome-ignore lint/suspicious/noArrayIndexKey: slots are fixed positions, never reordered.\n            <InputOTPSlot index={index} key={index} />\n          ))}\n        </InputOTPGroup>\n      </InputOTP>\n      {error && <p className=\"text-sm text-destructive\">{error}</p>}\n      <Button\n        disabled={verifying || code.length < codeConfig.length}\n        onClick={() => verify(code)}\n        type=\"button\"\n      >\n        {messages.verifyCode}\n      </Button>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add otp-verify-form`. Apply the anbase modules it needs first: `anbase add ui`, `anbase add auth`, `anbase add forms`. Add `input-otp.json` in the same shadcn add call: this item imports from it.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui",
+      "auth",
+      "forms"
+    ],
+    "anbaseCommand": "anbase component add otp-verify-form",
+    "anbaseRequires": [
+      "input-otp"
+    ]
+  }
+}

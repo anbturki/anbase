@@ -1,0 +1,184 @@
+import { resolve } from "node:path";
+import { $ } from "bun";
+
+// Reads only (GET requests through `gh api` and release downloads), so it
+// needs a gh login but changes nothing on GitHub. `--check` compares the
+// latest releases with the file and exits 1 when it is behind.
+const OUTPUT = resolve(
+  import.meta.dir,
+  "../src/modules/github-actions/pins.ts",
+);
+
+/** The actions generated workflows use, pinned to their latest release. */
+const ACTION_SOURCES = {
+  checkout: "actions/checkout",
+  setupBun: "oven-sh/setup-bun",
+  setupTerraform: "hashicorp/setup-terraform",
+  setupOpentofu: "opentofu/setup-opentofu",
+  uploadArtifact: "actions/upload-artifact",
+  downloadArtifact: "actions/download-artifact",
+} as const;
+
+const ACTIONLINT_REPOSITORY = "rhysd/actionlint";
+// GitHub's RUNNER_ARCH values for Linux runners and the actionlint archive
+// built for each (docs.github.com/en/actions/reference/workflows-and-actions/variables).
+const ACTIONLINT_ARCHES = { X64: "amd64", ARM64: "arm64" } as const;
+const TERRAFORM_REPOSITORY = "hashicorp/terraform";
+const OPENTOFU_REPOSITORY = "opentofu/opentofu";
+const TAG_PREFIX = "v";
+
+const COMMIT_SHA = /^[0-9a-f]{40}$/;
+const SHA256 = /^[0-9a-f]{64}$/;
+const RELEASE_TAG = /^v\d+\.\d+\.\d+$/;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function field(value: unknown, key: string, path: string): string {
+  const found = isRecord(value) ? value[key] : undefined;
+  if (typeof found !== "string") {
+    throw new Error(`gh api ${path}: no string ${key} in the response`);
+  }
+  return found;
+}
+
+async function ghJson(path: string): Promise<unknown> {
+  const response = await $`gh api ${path}`.nothrow().quiet();
+  if (response.exitCode !== 0) {
+    throw new Error(`gh api ${path} failed: ${response.stderr.toString()}`);
+  }
+  return JSON.parse(response.stdout.toString());
+}
+
+async function latestTag(repository: string): Promise<string> {
+  const path = `repos/${repository}/releases/latest`;
+  const tag = field(await ghJson(path), "tag_name", path);
+  if (!RELEASE_TAG.test(tag)) {
+    throw new Error(`${repository}: latest release tag ${tag} is not vX.Y.Z`);
+  }
+  return tag;
+}
+
+function gitObject(value: unknown, path: string) {
+  const object = isRecord(value) ? value.object : undefined;
+  return { type: field(object, "type", path), sha: field(object, "sha", path) };
+}
+
+/** The commit a tag names; an annotated tag points at a tag object first. */
+async function tagCommit(repository: string, tag: string): Promise<string> {
+  const refPath = `repos/${repository}/git/ref/tags/${tag}`;
+  let object = gitObject(await ghJson(refPath), refPath);
+  if (object.type !== "commit") {
+    const tagPath = `repos/${repository}/git/tags/${object.sha}`;
+    object = gitObject(await ghJson(tagPath), tagPath);
+  }
+  if (object.type !== "commit" || !COMMIT_SHA.test(object.sha)) {
+    throw new Error(`${repository}@${tag} does not name a commit`);
+  }
+  return object.sha;
+}
+
+async function download(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`GET ${url}: HTTP ${response.status}`);
+  return response.text();
+}
+
+async function actionlintPin() {
+  const version = (await latestTag(ACTIONLINT_REPOSITORY)).slice(
+    TAG_PREFIX.length,
+  );
+  const checksums = await download(
+    `https://github.com/${ACTIONLINT_REPOSITORY}/releases/download/${TAG_PREFIX}${version}/actionlint_${version}_checksums.txt`,
+  );
+  const sha256: Record<string, string> = {};
+  for (const [runnerArch, arch] of Object.entries(ACTIONLINT_ARCHES)) {
+    const asset = `actionlint_${version}_linux_${arch}.tar.gz`;
+    const line = checksums.split("\n").find((entry) => entry.endsWith(asset));
+    const sum = line?.split(/\s+/)[0];
+    if (sum === undefined || !SHA256.test(sum)) {
+      throw new Error(`no sha256 for ${asset} in the release checksums`);
+    }
+    sha256[runnerArch] = sum;
+  }
+  return { version, sha256 };
+}
+
+async function render(): Promise<string> {
+  const actions: string[] = [];
+  for (const [key, repository] of Object.entries(ACTION_SOURCES)) {
+    const version = await latestTag(repository);
+    const sha = await tagCommit(repository, version);
+    actions.push(
+      [
+        `  ${key}: {`,
+        `    repository: "${repository}",`,
+        `    version: "${version}",`,
+        `    sha: "${sha}",`,
+        "  },",
+      ].join("\n"),
+    );
+  }
+  const actionlint = await actionlintPin();
+  const archives = Object.entries(ACTIONLINT_ARCHES).map(([runnerArch, arch]) =>
+    [
+      `    ${runnerArch}: {`,
+      `      arch: "${arch}",`,
+      "      sha256:",
+      `        "${actionlint.sha256[runnerArch]}",`,
+      "    },",
+    ].join("\n"),
+  );
+  const terraform = (await latestTag(TERRAFORM_REPOSITORY)).slice(
+    TAG_PREFIX.length,
+  );
+  const opentofu = (await latestTag(OPENTOFU_REPOSITORY)).slice(
+    TAG_PREFIX.length,
+  );
+  return `// Generated by scripts/generate-action-pins.ts. Run \`bun --filter=@anbase/cli run action-pins:generate\`.
+// Edits here are overwritten.
+
+export interface ActionPin {
+  readonly repository: string;
+  readonly version: string;
+  /** The full commit SHA the release tag names. */
+  readonly sha: string;
+}
+
+export const ACTION_PINS = {
+${actions.join("\n")}
+} as const satisfies Readonly<Record<string, ActionPin>>;
+
+export type PinnedAction = keyof typeof ACTION_PINS;
+
+/** actionlint's release, and per RUNNER_ARCH its linux archive and that archive's SHA-256. */
+export const ACTIONLINT_PIN = {
+  version: "${actionlint.version}",
+  archives: {
+${archives.join("\n")}
+  },
+} as const;
+
+export const TERRAFORM_RELEASE = "${terraform}";
+
+export const OPENTOFU_RELEASE = "${opentofu}";
+`;
+}
+
+const expected = await render();
+if (process.argv.includes("--check")) {
+  const current = await Bun.file(OUTPUT)
+    .text()
+    .catch(() => "");
+  if (current !== expected) {
+    console.error(
+      "action-pins:check: pins.ts is behind the latest releases. Run `bun --filter=@anbase/cli run action-pins:generate`.",
+    );
+    process.exit(1);
+  }
+  console.log("action-pins:check: pins.ts matches the latest releases.");
+} else {
+  await Bun.write(OUTPUT, expected);
+  console.log(`action-pins:generate: wrote ${OUTPUT}`);
+}

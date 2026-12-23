@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp",
+  "type": "registry:ui",
+  "title": "InputOTP",
+  "description": "One-time-passcode input on the input-otp library, slots styled off @anbase/ui's ring-width token.",
+  "dependencies": [
+    "input-otp@^1.5.0"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/input-otp.tsx",
+      "type": "registry:ui",
+      "target": "@ui/input-otp.tsx",
+      "content": "\"use client\";\n\nimport { cn, RING_WIDTH_CLASSES } from \"@anbase/ui\";\nimport { OTPInput, OTPInputContext } from \"input-otp\";\nimport { Minus } from \"lucide-react\";\nimport { type ComponentProps, useContext } from \"react\";\n\nexport function InputOTP({\n  className,\n  containerClassName,\n  ...props\n}: ComponentProps<typeof OTPInput> & { containerClassName?: string }) {\n  return (\n    <OTPInput\n      data-slot=\"input-otp\"\n      containerClassName={cn(\n        \"flex items-center gap-2 has-disabled:opacity-50\",\n        containerClassName,\n      )}\n      className={cn(\"disabled:cursor-not-allowed\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function InputOTPGroup({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"input-otp-group\"\n      className={cn(\"flex items-center\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function InputOTPSlot({\n  index,\n  className,\n  ...props\n}: ComponentProps<\"div\"> & { index: number }) {\n  const inputOTPContext = useContext(OTPInputContext);\n  const { char, hasFakeCaret, isActive } =\n    inputOTPContext?.slots[index] ?? {};\n\n  return (\n    <div\n      data-slot=\"input-otp-slot\"\n      data-active={isActive}\n      className={cn(\n        `relative flex h-9 w-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all outline-hidden first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:aria-invalid:border-destructive ${RING_WIDTH_CLASSES.focusVisible} data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20`,\n        className,\n      )}\n      {...props}\n    >\n      {char}\n      {hasFakeCaret && (\n        <div className=\"pointer-events-none absolute inset-0 flex items-center justify-center\">\n          <div className=\"h-4 w-px animate-caret-blink bg-foreground duration-1000\" />\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport function InputOTPSeparator({ ...props }: ComponentProps<\"div\">) {\n  return (\n    <div data-slot=\"input-otp-separator\" aria-hidden=\"true\" {...props}>\n      <Minus />\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "Copies the same files as `anbase component add input-otp`. Apply the anbase modules it needs first: `anbase add ui`.",
+  "categories": [
+    "copy-source"
+  ],
+  "meta": {
+    "anbaseModules": [
+      "ui"
+    ],
+    "anbaseCommand": "anbase component add input-otp",
+    "anbaseRequires": []
+  }
+}

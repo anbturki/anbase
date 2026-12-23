@@ -1,0 +1,42 @@
+{
+  "name": "@anbase/storage",
+  "type": "module",
+  "version": "0.6.0",
+  "description": "An object-storage port: byte-range fetch, put, remove and presigned GET URLs, plus direct browser uploads (presigned PUT and multipart, SigV4 on Web Crypto, so it runs on Workers), with S3-compatible, R2-binding and path-traversal-guarded local-directory adapters.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bash ../../scripts/build-package.sh ."
+  },
+  "devDependencies": {
+    "@anbase/config": "workspace:*",
+    "@anbase/extend": "workspace:*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cors": {
+      "types": "./dist/cors.d.ts",
+      "default": "./dist/cors.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/anbase.git",
+    "directory": "packages/storage"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@anbase/extend": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
