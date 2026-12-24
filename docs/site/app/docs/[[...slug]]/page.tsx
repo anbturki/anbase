@@ -9,8 +9,17 @@ import {
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { getMDXComponents } from "@/components/mdx";
-import { gitConfig, githubUrl, withBasePath } from "@/lib/shared";
+import { clipDescription, fitTitle, pageMetadata } from "@/lib/metadata";
+import {
+  appName,
+  docsRoute,
+  gitConfig,
+  githubUrl,
+  pageUrl,
+  withBasePath,
+} from "@/lib/shared";
 import { getPageImageUrl, getPageMarkdownUrl, source } from "@/lib/source";
 
 const linkClass = buttonVariants({ color: "secondary", size: "sm" });
@@ -25,6 +34,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>
+      <JsonLd data={structuredData(page)} />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">
         {page.data.description}
@@ -64,11 +74,47 @@ export async function generateMetadata(
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
-  return {
-    title: page.data.title,
-    description: page.data.description,
-    openGraph: {
-      images: getPageImageUrl(page).url,
+  const isIndex = page.slugs.length === 0;
+  const title = isIndex
+    ? `${appName} documentation and package reference`
+    : fitTitle(page.data.title);
+
+  return pageMetadata({
+    route: page.url,
+    title,
+    description: clipDescription(page.data.description ?? title),
+    image: { path: getPageImageUrl(page).url, alt: page.data.title },
+    type: "article",
+  });
+}
+
+function structuredData(page: (typeof source)["$inferPage"]) {
+  const trail = [
+    { name: appName, route: "/" },
+    { name: "Docs", route: docsRoute },
+  ];
+  if (page.slugs.length > 0) {
+    trail.push({ name: page.data.title, route: page.url });
+  }
+
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: trail.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: pageUrl(crumb.route),
+      })),
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: page.data.title,
+      description: page.data.description,
+      url: pageUrl(page.url),
+      isPartOf: { "@type": "WebSite", name: appName, url: pageUrl("/") },
+    },
+  ];
 }

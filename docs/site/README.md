@@ -13,5 +13,5 @@ publishes to Cloudflare Workers. Any static host works:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DOCS_ORIGIN` | `http://localhost:3000` | the origin links in `llms.txt` and share images use |
+| `DOCS_ORIGIN` | `http://localhost:3000` | the origin of canonical links, share images, the sitemap and `llms.txt` |
 | `DOCS_BASE_PATH` | empty | the path the site is served under, such as `/anbase` |

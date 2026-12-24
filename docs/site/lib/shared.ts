@@ -1,6 +1,14 @@
 export const appName = "anbase";
 export const appDescription =
   "A TypeScript framework for building full-stack apps with AI coding agents.";
+export const homeTitle =
+  "anbase: TypeScript full-stack framework for AI coding agents";
+export const homeDescription =
+  "TypeScript framework for full-stack apps built with AI coding agents: small @anbase/* packages, a scaffolding CLI, an MCP server and a Claude Code plugin.";
+export const startCommand = "bunx @anbase/cli init my-app";
+export const licenseName = "Apache-2.0";
+export const licenseUrl = "https://www.apache.org/licenses/LICENSE-2.0";
+export const homeImageRoute = "/og/home.png";
 export const docsRoute = "/docs";
 export const docsImageRoute = "/og/docs";
 export const docsContentRoute = "/llms.mdx/docs";
@@ -20,4 +28,14 @@ export const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}
 /** A path for places Next.js does not prefix itself: fetches, metadata, text files. */
 export function withBasePath(path: string): string {
   return `${basePath}${path}`;
+}
+
+/** The full address of a page or file, as published. */
+export function absoluteUrl(path: string): string {
+  return `${siteOrigin}${withBasePath(path)}`;
+}
+
+/** A page address in the form the host answers with 200. */
+export function pageUrl(route: string): string {
+  return absoluteUrl(route.endsWith("/") ? route : `${route}/`);
 }

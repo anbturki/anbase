@@ -3,8 +3,9 @@ import "./global.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import {
-  appDescription,
   appName,
+  homeDescription,
+  homeTitle,
   siteOrigin,
   withBasePath,
 } from "@/lib/shared";
@@ -15,8 +16,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: { default: `${appName} docs`, template: `%s | ${appName}` },
-  description: appDescription,
+  applicationName: appName,
+  title: homeTitle,
+  description: homeDescription,
 };
 
 export default function Layout({ children }: LayoutProps<"/">) {

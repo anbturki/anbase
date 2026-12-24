@@ -1,7 +1,52 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { appDescription, appName, docsRoute, githubUrl } from "@/lib/shared";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/metadata";
+import {
+  appDescription,
+  appName,
+  docsRoute,
+  githubUrl,
+  homeDescription,
+  homeImageRoute,
+  homeTitle,
+  licenseName,
+  licenseUrl,
+  pageUrl,
+  startCommand,
+  withBasePath,
+} from "@/lib/shared";
 
-const START_COMMAND = "bunx @anbase/cli init my-app";
+export const metadata: Metadata = pageMetadata({
+  route: "/",
+  title: homeTitle,
+  description: homeDescription,
+  image: {
+    path: withBasePath(homeImageRoute),
+    alt: `${appName}: ${appDescription}`,
+  },
+  type: "website",
+});
+
+const STRUCTURED_DATA = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: appName,
+    url: pageUrl("/"),
+    description: appDescription,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: appName,
+    description: appDescription,
+    url: pageUrl("/"),
+    codeRepository: githubUrl,
+    programmingLanguage: "TypeScript",
+    license: licenseUrl,
+  },
+];
 
 const POINTS = [
   {
@@ -21,13 +66,14 @@ const POINTS = [
 export default function HomePage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center gap-12 px-6 py-16">
+      <JsonLd data={STRUCTURED_DATA} />
       <div className="flex flex-col gap-6">
         <h1 className="text-4xl font-semibold tracking-tight">{appName}</h1>
         <p className="max-w-2xl text-lg text-fd-muted-foreground">
           {appDescription}
         </p>
         <pre className="overflow-x-auto rounded-lg bg-fd-muted px-4 py-3 text-sm">
-          <code>{START_COMMAND}</code>
+          <code>{startCommand}</code>
         </pre>
         <div className="flex flex-wrap gap-3 text-sm font-medium">
           <Link
@@ -52,6 +98,9 @@ export default function HomePage() {
           </li>
         ))}
       </ul>
+      <p className="text-sm text-fd-muted-foreground">
+        Open source under the {licenseName} licence.
+      </p>
     </div>
   );
 }
