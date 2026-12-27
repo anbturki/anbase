@@ -35,6 +35,7 @@
     "publish:unpublished": "bun tools/publish-unpublished/publish-unpublished.ts",
     "tags:backfill": "bun tools/publish-unpublished/backfill-release-tags.ts",
     "test:auth-pg": "bun packages/cli/scripts/test-auth-pg.ts",
+    "test:first-steps": "ANBASE_FIRST_STEPS=1 bun test --isolate packages/cli/tests/init-first-steps.test.ts",
     "check:shadcn-registry": "bun --filter=@anbase/cli run shadcn-registry:check",
     "check:side-effects": "bun tools/side-effects/check-side-effects.ts",
     "check:extensions": "bun tools/extensions/check-extensions.ts",

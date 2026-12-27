@@ -31,6 +31,7 @@ let commands: string[][];
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "anbase-agent-files-"));
+  put("package.json", '{ "name": "demo" }');
   outside = mkdtempSync(join(tmpdir(), "anbase-agent-outside-"));
   commands = [];
 });

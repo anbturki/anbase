@@ -307,7 +307,6 @@ describe("externalSpecs", () => {
 
 describe("what built-in modules install in a render", () => {
   const EXTRAS: readonly BuiltInModuleId[] = [
-    "turborepo",
     "cache",
     "storage",
     "email",

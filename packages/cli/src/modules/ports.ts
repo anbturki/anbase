@@ -198,7 +198,14 @@ export function projectPorts(ctx: ManifestHolder): Ports {
 
 /** The host a local URL reaches the published ports on, following the bindAddress answer. */
 export function localHost(ctx: ManifestHolder): string {
-  const address = resolveBindAddress(baseAnswers(ctx));
+  return answeredHost(baseAnswers(ctx));
+}
+
+/** `localHost` for base itself, whose answers are not recorded until it has applied. */
+export function answeredHost(
+  answers: Readonly<Record<string, unknown>>,
+): string {
+  const address = resolveBindAddress(answers);
   return LOCALHOST_BIND_ADDRESSES.includes(address) ? LOCALHOST : address;
 }
 

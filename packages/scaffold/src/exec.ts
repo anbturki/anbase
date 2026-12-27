@@ -27,6 +27,8 @@ const STDERR_FD = 2;
 export interface ExecOptions {
   cwd?: string;
   env?: Record<string, string>;
+  /** Variables of the caller's environment the command does not get. */
+  unset?: readonly string[];
   silent?: boolean;
   /** Ignored with `silent`; `inherit` by default. */
   output?: ExecOutput;
@@ -48,6 +50,16 @@ function stdoutTarget(opts: ExecOptions): "pipe" | "inherit" | number {
   return "inherit";
 }
 
+function commandEnv({
+  env,
+  unset = [],
+}: ExecOptions): Record<string, string | undefined> {
+  const inherited = Object.entries(process.env).filter(
+    ([name]) => !unset.includes(name),
+  );
+  return { ...Object.fromEntries(inherited), ...env };
+}
+
 export async function exec(
   cmd: string,
   args: readonly string[],
@@ -57,7 +69,7 @@ export async function exec(
   const proc = Bun.spawn([cmd, ...args], {
     ...abortableSpawn(signal),
     cwd: opts.cwd ?? process.cwd(),
-    env: opts.env ? { ...process.env, ...opts.env } : process.env,
+    env: commandEnv(opts),
     stdin:
       opts.stdin === undefined
         ? undefined

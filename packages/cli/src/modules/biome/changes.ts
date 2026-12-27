@@ -11,4 +11,11 @@ export const BIOME_CHANGES: readonly ModuleChange[] = [
       "Run bunx biome migrate --write, which moves $schema to the installed version and rules.recommended to rules.preset, then bun run lint",
     ],
   },
+  {
+    kind: MODULE_CHANGE_KIND.note,
+    version: "0.4.0",
+    summary:
+      "biome.json leaves .svg files out, so bun run check no longer fails on the images create-next-app ships",
+    steps: ['Add "!**/*.svg" to files.includes in biome.json'],
+  },
 ];

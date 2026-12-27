@@ -10,8 +10,9 @@ import {
   resolvePorts,
 } from "../ports";
 import { BUN_VERSION } from "../toolchain";
+import { readme } from "./readme";
 
-const MODULE_VERSION = "0.3.0";
+const MODULE_VERSION = "0.4.0";
 
 export const BASE_EXTERNAL_PACKAGES = modulePackages([
   "typescript",
@@ -67,20 +68,6 @@ const TSCONFIG_BASE = {
   },
 };
 
-function readme(appName: string): string {
-  return `# ${appName}
-
-## Getting started
-
-\`\`\`sh
-bun install
-bun run dev
-\`\`\`
-
-See \`.anbase/manifest.json\` for the list of installed modules.
-`;
-}
-
 const baseModule: BuiltInModule<BaseAnswers> = {
   id: "base",
   name: "Base workspace",
@@ -119,7 +106,7 @@ const baseModule: BuiltInModule<BaseAnswers> = {
       await ctx.write(".editorconfig", EDITORCONFIG);
     }
     if (!(await ctx.exists("README.md"))) {
-      await ctx.write("README.md", readme(ctx.appName));
+      await ctx.write("README.md", readme(ctx, answers));
     }
 
     // typescript + @types/{bun,node} at the workspace root power every

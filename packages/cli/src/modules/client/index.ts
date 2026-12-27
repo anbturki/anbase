@@ -12,6 +12,7 @@ import {
 import { localUrl, projectPorts, resolvePorts } from "../ports";
 import { recordedAnswersOnDisk } from "../recorded-on-disk";
 import { TYPECHECK_SCRIPT, TYPECHECK_SCRIPT_NAME } from "../toolchain";
+import { CLIENT_CHANGES } from "./changes";
 import {
   DEFAULT_START_SCRIPT,
   managedScripts,
@@ -21,8 +22,9 @@ import {
   START_SCRIPT_RECORDED_BEFORE,
   type StartScriptMode,
 } from "./scripts";
+import { TAILWIND_LOADER, usesTailwindLoader } from "./tailwind-loader";
 
-const MODULE_VERSION = "0.4.1";
+const MODULE_VERSION = "0.5.0";
 
 export interface ClientAnswers extends Record<string, unknown> {
   sameOriginApiProxy?: boolean;
@@ -69,7 +71,25 @@ const CREATE_NEXT_APP_ARGS = [
 // already works for plain API calls. A
 // project that does co-deploy both would want it - same-origin OAuth
 // redirects, no preflight on normal fetches.
-function buildNextConfig(answers: ClientAnswers, apiUrl: string): string {
+interface NextConfigInput {
+  readonly answers: ClientAnswers;
+  readonly apiUrl: string;
+  readonly tailwindLoader: boolean;
+}
+
+const TURBOPACK_RULES = `
+  turbopack: {
+    rules: {
+      "*.css": { loaders: ["${TAILWIND_LOADER}"] },
+    },
+  },`;
+
+function buildNextConfig({
+  answers,
+  apiUrl,
+  tailwindLoader,
+}: NextConfigInput): string {
+  const turbopack = tailwindLoader ? TURBOPACK_RULES : "";
   const rewrites = useSameOriginApiProxy(answers)
     ? `
   rewrites() {
@@ -82,7 +102,7 @@ function buildNextConfig(answers: ClientAnswers, apiUrl: string): string {
 import type { NextConfig } from "next";
 
 const nextConfig = {
-  reactCompiler: true,${rewrites}
+  reactCompiler: true,${turbopack}${rewrites}
 } satisfies NextConfig;
 
 export default withPreset(nextConfig);
@@ -114,6 +134,7 @@ const clientModule: BuiltInModule<ClientAnswers> = {
   // that brings Tailwind in.
   observes: [BIOME_MODULE_ID],
   defaultEnabled: true,
+  changes: CLIENT_CHANGES,
   answerSpecs: {
     sameOriginApiProxy: {
       kind: "boolean",
@@ -188,9 +209,12 @@ const clientModule: BuiltInModule<ClientAnswers> = {
       ? await ctx.read(nextConfigPath)
       : "";
     if (!currentConfig.includes("withPreset")) {
-      await ctx.write(nextConfigPath, buildNextConfig(answers, apiUrl), {
-        overwrite: true,
-      });
+      const tailwindLoader = await usesTailwindLoader(ctx);
+      await ctx.write(
+        nextConfigPath,
+        buildNextConfig({ answers, apiUrl, tailwindLoader }),
+        { overwrite: true },
+      );
     }
 
     await ctx.bunAdd(CLIENT_DIR, [anbaseSpec("@anbase/next")]);

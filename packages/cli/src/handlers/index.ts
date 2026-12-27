@@ -10,6 +10,7 @@ import { mcpHandler } from "./mcp";
 import { ownershipHandler } from "./ownership";
 import { reattachHandler } from "./reattach";
 import { removeHandler } from "./remove";
+import { setupHandler } from "./setup";
 import type { CommandHandler } from "./types";
 import { upgradeHandler } from "./upgrade";
 import { upstreamHandler } from "./upstream";
@@ -19,6 +20,7 @@ export type { CommandHandler } from "./types";
 /** Every command's handler; a command missing here fails tsc. */
 export const COMMAND_HANDLERS = {
   [CLI_COMMAND.init]: initHandler,
+  [CLI_COMMAND.setup]: setupHandler,
   [CLI_COMMAND.add]: addHandler,
   [CLI_COMMAND.remove]: removeHandler,
   [CLI_COMMAND.upgrade]: upgradeHandler,

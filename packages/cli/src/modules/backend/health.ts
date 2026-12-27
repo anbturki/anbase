@@ -3,6 +3,7 @@ import { type AnswerSpec, isUnset, parseRecordedAnswer } from "../../answers";
 import { AUTH_MODULE_ID } from "../auth/files";
 import { AUTH_MOUNT, DEFAULT_PUBLISHED_PREFIX } from "../auth/sent-links";
 import { API_MOUNT, WEBHOOKS_MOUNT } from "../paths";
+import { DEFAULT_HEALTH_PATH } from "./health-path";
 import { BACKEND_MODULE_ID } from "./module-id";
 
 export const HEALTH_ANSWER_KEYS = {
@@ -14,8 +15,6 @@ type HealthAnswerKey =
   (typeof HEALTH_ANSWER_KEYS)[keyof typeof HEALTH_ANSWER_KEYS];
 
 export type HealthAnswers = { [K in HealthAnswerKey]?: string };
-
-const DEFAULT_HEALTH_PATH = "/healthz";
 
 const NO_LOG_SKIP_PATHS = "";
 

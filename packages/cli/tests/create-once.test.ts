@@ -135,7 +135,7 @@ describe("anbase init", () => {
     const manifest = await manifestAt(dir);
     expect(manifest.ownership).toBe("create-once");
     expect(Object.keys(manifest.modules).sort()).toEqual(
-      [...API, "compose", "db"].sort(),
+      [...API, "compose", "db", "turborepo"].sort(),
     );
     expect(existsSync(join(dir, BASE_DIR))).toBe(false);
     const written = JSON.parse(readFileSync(join(dir, MANIFEST_PATH), "utf8"));

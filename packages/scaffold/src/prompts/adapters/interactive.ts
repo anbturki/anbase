@@ -31,6 +31,18 @@ export function interactivePrompts(io?: PromptIo): PromptsApi {
       });
       return unwrap(result);
     },
+    async password(opts) {
+      const userValidate = opts.validate;
+      const result = await clack.password({
+        ...io,
+        message: opts.message,
+        validate: userValidate
+          ? (value: string | undefined) => userValidate(value ?? "")
+          : undefined,
+      });
+      // clack gives undefined, not "", for an empty answer.
+      return unwrap(result) ?? "";
+    },
     async confirm(opts) {
       const result = await clack.confirm({
         ...io,

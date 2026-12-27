@@ -49,6 +49,7 @@ let warnings: ModuleWarning[];
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "anbase-agent-links-"));
+  writeFileSync(join(dir, "package.json"), '{ "name": "demo" }');
   warnings = [];
 });
 

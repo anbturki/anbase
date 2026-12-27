@@ -230,7 +230,7 @@ describe("port layout", () => {
     expect(compose).toContain("POSTGRES_USER: svc\n");
     expect(compose).toContain("POSTGRES_PASSWORD: s3cr.et-1\n");
     expect(compose).toContain("POSTGRES_DB: orders\n");
-    expect(compose).toContain("pg_isready -U svc");
+    expect(compose).toContain("pg_isready -h 127.0.0.1 -U svc");
   });
 
   test("base rejects an invalid block before anything is written", async () => {

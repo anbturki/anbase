@@ -62,6 +62,7 @@ function valuePlaceholders(): Record<ValueFlag, string> {
     [VALUE_FLAG.homepage]: "<url>",
     [VALUE_FLAG.url]: "<url-with-{name}>",
     [VALUE_FLAG.out]: "<path>",
+    [VALUE_FLAG.set]: "<NAME>=<value>",
     [EJECT_FLAG.source]: choices(EJECT_SOURCES),
     [EJECT_FLAG.repo]: "<url|path>",
     [EJECT_FLAG.dir]: "<path>",
@@ -116,6 +117,7 @@ function positionals(command: CliCommand): readonly string[] {
     case CLI_COMMAND.upstream:
     case CLI_COMMAND.reattach:
       return ["<package>"];
+    case CLI_COMMAND.setup:
     case CLI_COMMAND.doctor:
     case CLI_COMMAND.mcp:
       return [];

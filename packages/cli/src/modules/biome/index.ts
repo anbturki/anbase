@@ -2,15 +2,21 @@ import type { Ctx } from "@anbase/scaffold";
 import type { BuiltInModule, BuiltInModuleId } from "../../module-ids";
 import { BIOME_CONFIG_PATH } from "../biome-config";
 import {
+  CHECK_SCRIPT,
+  LINT_AND_TYPES_CHECK,
+  LINT_ONLY_CHECK,
+} from "../check-script";
+import {
   EXTERNAL_PACKAGE_RANGES,
   externalSpecs,
   modulePackages,
 } from "../external-packages";
+import { TURBOREPO_MODULE_ID } from "../turborepo/module-id";
 import { BIOME_CHANGES } from "./changes";
 
 export const BIOME_MODULE_ID = "biome" as const satisfies BuiltInModuleId;
 
-const MODULE_VERSION = "0.3.0";
+const MODULE_VERSION = "0.4.0";
 
 export const BIOME_VERSION = EXTERNAL_PACKAGE_RANGES["@biomejs/biome"];
 
@@ -36,6 +42,9 @@ export const BIOME_CONFIG = {
       "!**/node_modules",
       "!**/.turbo",
       "!**/.anbase",
+      // Biome lints an .svg file as markup (noSvgWithoutTitle), but the page
+      // that shows the image names it, and create-next-app ships untitled ones.
+      "!**/*.svg",
     ],
   },
   formatter: {
@@ -111,7 +120,12 @@ const biomeModule: BuiltInModule = {
     await ctx.addScript(".", LINT_SCRIPT, "biome check .");
     await ctx.addScript(".", LINT_FIX_SCRIPT, "biome check --write .");
     await ctx.addScript(".", "format", "biome format --write .");
-    await ctx.addScript(".", "check", `bun run ${LINT_SCRIPT}`);
+    const typechecks = ctx.manifest.modules[TURBOREPO_MODULE_ID] !== undefined;
+    await ctx.addScript(
+      ".",
+      CHECK_SCRIPT,
+      typechecks ? LINT_AND_TYPES_CHECK : LINT_ONLY_CHECK,
+    );
   },
 
   async revert(ctx: Ctx) {
@@ -123,7 +137,12 @@ const biomeModule: BuiltInModule = {
     await ctx.bunRemove(".", ["@biomejs/biome"]);
     await ctx.patchPkg(".", (pkg) => {
       if (!pkg.scripts) return;
-      for (const name of [LINT_SCRIPT, LINT_FIX_SCRIPT, "format", "check"]) {
+      for (const name of [
+        LINT_SCRIPT,
+        LINT_FIX_SCRIPT,
+        "format",
+        CHECK_SCRIPT,
+      ]) {
         delete pkg.scripts[name];
       }
     });

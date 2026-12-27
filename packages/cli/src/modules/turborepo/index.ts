@@ -11,8 +11,14 @@ import {
 } from "@anbase/scaffold";
 import type { AnswerSpecs, RenderCheck } from "../../answers";
 import type { BuiltInModuleId } from "../../module-ids";
+import {
+  LINT_AND_TYPES_CHECK,
+  LINT_ONLY_CHECK,
+  swapCheckScript,
+} from "../check-script";
 import { externalSpecs, modulePackages } from "../external-packages";
 import { MODULE_WARNING_CODE, warn } from "../warnings";
+import { TURBOREPO_CHANGES } from "./changes";
 import {
   freshConfig,
   type GeneratedConfig,
@@ -26,6 +32,7 @@ import {
   type TurboSettings,
 } from "./config";
 import type { TaskEnvSource, TaskEnvVar } from "./contributions";
+import { TURBOREPO_MODULE_ID } from "./module-id";
 import {
   resolveTurboSettings,
   type TurborepoAnswers,
@@ -39,13 +46,11 @@ export {
   TURBO_TASK,
   taskEnvSources,
 } from "./contributions";
+export { TURBOREPO_MODULE_ID } from "./module-id";
 
-const MODULE_VERSION = "0.3.0";
+const MODULE_VERSION = "0.4.0";
 
 export const TURBOREPO_EXTERNAL_PACKAGES = modulePackages(["turbo"]);
-
-export const TURBOREPO_MODULE_ID =
-  "turborepo" as const satisfies BuiltInModuleId;
 
 export const ROOT_SCRIPTS: Readonly<Record<string, string>> = {
   build: "turbo run build",
@@ -224,6 +229,7 @@ export function createTurborepoModule(
       "Adds turbo at the workspace root with build/dev/typecheck/test tasks and the matching root scripts. The variables other applied modules read (each module's taskEnv) are declared on the tasks that need them (taskEnv), next to the project's own (globalEnv, env, passThroughEnv), so turbo's strict env mode passes them through in CI, and the .env files are inputs of build and test (envInputs, envInputTasks). In a turbo.json the project already has, only those managed entries change: its tasks, $schema and every other key stay as they are. Biome's own root scripts are left alone - they already run over the whole repo in one pass and gain nothing from orchestration.",
     category: "devops",
     version: MODULE_VERSION,
+    changes: TURBOREPO_CHANGES,
     requires: ["base"],
     observes: sources.map((source) => source.id),
     defaultEnabled: false,
@@ -249,6 +255,7 @@ export function createTurborepoModule(
         for (const [name, command] of Object.entries(ROOT_SCRIPTS)) {
           pkg.scripts[name] ??= command;
         }
+        swapCheckScript(pkg, LINT_ONLY_CHECK, LINT_AND_TYPES_CHECK);
       });
 
       await ctx.bunAddDev(
@@ -294,6 +301,7 @@ export function createTurborepoModule(
         for (const [name, command] of Object.entries(ROOT_SCRIPTS)) {
           if (pkg.scripts[name] === command) delete pkg.scripts[name];
         }
+        swapCheckScript(pkg, LINT_AND_TYPES_CHECK, LINT_ONLY_CHECK);
       });
     },
   };

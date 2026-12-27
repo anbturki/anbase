@@ -143,6 +143,12 @@ describe("anbase add --json", () => {
   });
 
   test("an applied add reports applied, and command output stays off stdout", async () => {
+    // Declared already, so the add installs nothing from a registry.
+    const pkg = readJson("package.json");
+    writeJson("package.json", {
+      ...pkg,
+      devDependencies: { "@anbase/cli": "*" },
+    });
     const run = await cli(["add", "anbase", "--yes", "--json"], dir);
     expect(run.exit).toBe(0);
     expect(envelope(run).data).toMatchObject({
@@ -150,6 +156,7 @@ describe("anbase add --json", () => {
       applied: true,
       files: [
         { path: ".claude/settings.json", change: "create" },
+        { path: "package.json", change: "update" },
         { path: "AGENTS.md", change: "create" },
         { path: "CLAUDE.md", change: "create" },
       ],

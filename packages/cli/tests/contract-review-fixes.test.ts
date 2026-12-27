@@ -202,9 +202,9 @@ describe("init next steps", () => {
     });
   });
 
-  test("print for a person from the same list, as init always did", () => {
+  test("print for a person from the same list, then point at the README", () => {
     expect(formatInitNextSteps("app")).toBe(
-      "  cd app\n  bun install\n  bun run check",
+      "  cd app\n  bun install\n  bun run check\nREADME.md has the steps to start it.",
     );
   });
 });
@@ -247,14 +247,14 @@ describe("init app names", () => {
     },
   );
 
-  test("a name starting with a digit is accepted, and the human next steps are unchanged", async () => {
+  test("a name starting with a digit is accepted, and the human next steps name it", async () => {
     const outro = spyOn(prompts, "outro").mockImplementation(() => {});
     spyOn(prompts, "intro").mockImplementation(() => {});
     spyOn(prompts, "note").mockImplementation(() => {});
     const outcome = await initWith("1app", HUMAN_IO);
     expect(outcome.failure).toBeUndefined();
     const last = outro.mock.calls.at(-1)?.[0] ?? "";
-    expect(last).toEndWith("\n  cd 1app\n  bun install\n  bun run check");
+    expect(last).toContain("\n  cd 1app\n  bun install\n  bun run check\n");
   });
 });
 

@@ -69,6 +69,10 @@ describe("generatePackage", () => {
   });
 
   test("package.json content matches the repo's convention", async () => {
+    writeFileSync(
+      join(repoRoot, "package.json"),
+      JSON.stringify({ name: "anbase", repository: "github:acme/kit" }),
+    );
     const result = await generatePackage({
       name: "widgets",
       description: "Widget things.",
@@ -99,7 +103,7 @@ describe("generatePackage", () => {
       devDependencies: { "@anbase/config": "workspace:*" },
       repository: {
         type: "git",
-        url: "git+https://github.com/anbturki/anbase.git",
+        url: "git+https://github.com/acme/kit.git",
         directory: "packages/widgets",
       },
       publishConfig: { access: "public" },

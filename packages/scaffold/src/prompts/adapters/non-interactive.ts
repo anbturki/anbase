@@ -34,6 +34,9 @@ export function nonInteractivePrompts(io?: PromptIo): PromptsApi {
     async text(opts) {
       return answer(opts);
     },
+    async password(opts) {
+      return answer(opts);
+    },
     async confirm(opts) {
       return answer(opts);
     },
