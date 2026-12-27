@@ -10,6 +10,14 @@ const BINARY = /\.(?:png|jpe?g|gif|ico|webp|woff2?|ttf|otf|pdf|zip|tgz)$/i;
 /** AWS's documented example key: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html */
 const DOCUMENTED_EXAMPLES = ["AKIAIOSFODNN7EXAMPLE"] as const;
 
+/** Addresses anyone can already see on the docs site, though they hold a private term. The pre-push hook reads the same file. */
+const PUBLIC_ADDRESSES = readFileSync(
+  join(repoRoot, "tools/leaks/public-addresses.txt"),
+  "utf8",
+)
+  .split("\n")
+  .filter(Boolean);
+
 const PATTERNS: readonly { readonly kind: string; readonly pattern: RegExp }[] =
   [
     {
@@ -49,13 +57,24 @@ async function privateTerms(): Promise<string[]> {
     .filter(Boolean);
 }
 
+/** Blanks whole addresses only, so private.example.com is not excused by e.example.com. */
+function withoutPublicAddresses(text: string): string {
+  return PUBLIC_ADDRESSES.reduce((rest, address) => {
+    const whole = new RegExp(
+      `(?<![\\w.@-])${address.replaceAll(".", "\\.")}(?![\\w-])`,
+      "g",
+    );
+    return rest.replace(whole, " ".repeat(address.length));
+  }, text);
+}
+
 function findings(text: string, terms: readonly string[]): string[] {
   const secrets = PATTERNS.flatMap(({ kind, pattern }) =>
     [...text.matchAll(pattern)]
       .filter(([hit]) => !DOCUMENTED_EXAMPLES.some((known) => known === hit))
       .map(({ index }) => `${lineOf(text, index)}: ${kind}`),
   );
-  const lower = text.toLowerCase();
+  const lower = withoutPublicAddresses(text.toLowerCase());
   const words = terms
     .filter((term) => lower.includes(term))
     .map((term) => `${lineOf(text, lower.indexOf(term))}: private term`);
