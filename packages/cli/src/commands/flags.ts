@@ -25,6 +25,7 @@ export const VALUE_FLAG = {
   homepage: "homepage",
   url: "url",
   out: "out",
+  set: "set",
 } as const;
 
 /** Flags that take a value on any command; given bare or empty they are a usage error. */
@@ -50,6 +51,7 @@ export const VALUE_FLAGS = [
   VALUE_FLAG.homepage,
   VALUE_FLAG.url,
   VALUE_FLAG.out,
+  VALUE_FLAG.set,
   ...EJECT_VALUE_FLAGS,
 ] as const;
 export type ValueFlag = (typeof VALUE_FLAGS)[number];

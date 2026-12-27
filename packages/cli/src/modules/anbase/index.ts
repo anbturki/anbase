@@ -27,6 +27,14 @@ import {
   renderedAnswers,
   resolveAnbase,
 } from "./answers";
+import { ANBASE_CHANGES } from "./changes";
+import {
+  addSetupScript,
+  CLI_PACKAGE,
+  declaresOlderCli,
+  dropSetupScript,
+  warnNoSetup,
+} from "./setup-script";
 
 export {
   ANBASE_MODULE_ID,
@@ -36,12 +44,11 @@ export {
   LOCAL_REGISTRY,
 } from "./answers";
 
-const MODULE_VERSION = "0.2.0";
+const MODULE_VERSION = "0.3.0";
 
 /** The local Verdaccio's host, which bunfig.toml and every URL bun.lock records carry. */
 export const VERDACCIO_HOST = "127.0.0.1:4873";
 
-const CLI_PACKAGE = "@anbase/cli";
 const BUNFIG_FILE = "bunfig.toml";
 const ANBASE_SCOPE_KEY = '"@anbase"';
 const ROOT_WORKSPACE = ".";
@@ -91,7 +98,7 @@ function withoutBlock(text: string, block: string): string | null {
   return rest.trim() === "" ? null : rest;
 }
 
-/** `.mcp.json` runs the project's own CLI, so it is pinned as a root devDependency unless the project already declares it. */
+/** The setup script and `.mcp.json` run the project's own CLI, so it is pinned as a root devDependency unless the project already declares it. */
 async function pinCli(ctx: Ctx): Promise<void> {
   const declared = await declaredNames(ctx, ROOT_WORKSPACE);
   if (declared.has(CLI_PACKAGE)) return;
@@ -125,6 +132,7 @@ const anbaseModule: BuiltInModule<AnbaseAnswers> = {
     "Installs @anbase/* from npm (or a local Verdaccio via the registry answer, for testing unpublished builds), keeps a marked block in AGENTS.md current (the installed @anbase/* packages and their version-matched docs, the project's API, its own guidelines) with CLAUDE.md importing it, and enables the anbase-kit Claude Code plugin in .claude/settings.json (or writes the anbase MCP server into .mcp.json).",
   category: "devops",
   version: MODULE_VERSION,
+  changes: ANBASE_CHANGES,
   requires: ["base"],
   defaultEnabled: true,
   answerSpecs: anbaseAnswerSpecs,
@@ -143,7 +151,12 @@ const anbaseModule: BuiltInModule<AnbaseAnswers> = {
       await writeLegacySection(ctx);
     }
     await syncAgentConfig(ctx, plan, recordedPlan(ctx));
-    if (plan.mcpConfig) await pinCli(ctx);
+    if (await declaresOlderCli(ctx)) {
+      warnNoSetup(ctx);
+      return;
+    }
+    await pinCli(ctx);
+    await addSetupScript(ctx);
   },
 
   async refresh(project: ProjectView, answers: AnbaseAnswers) {
@@ -173,6 +186,7 @@ const anbaseModule: BuiltInModule<AnbaseAnswers> = {
     );
     await writeFiles(ctx, await withoutAgentsMd(ctx, paths, false));
     await syncAgentConfig(ctx, undefined, plan);
+    await dropSetupScript(ctx);
   },
 };
 

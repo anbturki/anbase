@@ -75,13 +75,16 @@ export function initNextSteps(target: string): CliNextStep[] {
 
 const HUMAN_STEP_INDENT = "  ";
 
+const README_POINTER = "README.md has the steps to start it.";
+
 /** The same steps as a person reads them after `Done.`: into the project, then each command. */
 export function formatInitNextSteps(app: string): string {
   const lines = [
     `cd ${app}`,
     ...INIT_NEXT_COMMANDS.map((step) => step.command),
   ];
-  return lines.map((line) => `${HUMAN_STEP_INDENT}${line}`).join("\n");
+  const commands = lines.map((line) => `${HUMAN_STEP_INDENT}${line}`);
+  return [...commands, README_POINTER].join("\n");
 }
 
 /** Resumes a failed init from where it ran; the app name is validated before any step is built. */

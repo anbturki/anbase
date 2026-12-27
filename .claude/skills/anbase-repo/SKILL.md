@@ -330,6 +330,7 @@ in:
 
 | Suite | Variable |
 |---|---|
+| `bun run test:first-steps` (scaffolds a project from npm, follows its README, checks and starts it) | network access to npm |
 | `bun run test:auth-pg` (auth adapter options, personal organizations) | `AUTH_TEST_DATABASE_URL` |
 | `packages/audit/tests/drizzle-postgres.test.ts` | `AUDIT_TEST_DATABASE_URL` |
 | `packages/rate-limit/tests/drizzle-postgres.test.ts` | `RATE_LIMIT_TEST_DATABASE_URL` |

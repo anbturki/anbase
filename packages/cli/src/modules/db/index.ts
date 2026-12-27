@@ -75,7 +75,7 @@ import {
   wireWorker,
 } from "./worker";
 
-const MODULE_VERSION = "0.10.1";
+const MODULE_VERSION = "0.10.2";
 
 export const DB_EXTERNAL_PACKAGES = modulePackages([
   "drizzle-orm",
@@ -278,10 +278,15 @@ function postgresService(
       // pg_isready short-circuits the "ready" wait so dependent services don't
       // race the cluster's first startup. interval/timeout/retries match the
       // postgres image's recommended dev defaults.
-      test: ["CMD-SHELL", `pg_isready -U ${credentials.user}`],
+      // Over TCP, because the image's first start runs a temporary server on the
+      // socket only, then restarts: ready there is too early for a migration.
+      test: ["CMD-SHELL", `pg_isready -h 127.0.0.1 -U ${credentials.user}`],
       interval: "5s",
       timeout: "5s",
       retries: 5,
+      // The first start also creates the cluster, which outlasts the retries
+      // on a busy machine and would fail `docker compose up --wait`.
+      start_period: "180s",
     },
   };
   if (initdb === null) return service;

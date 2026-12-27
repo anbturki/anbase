@@ -230,7 +230,7 @@ describe("agent files across init, doctor, upgrade and add", () => {
     });
     expect(await upgrade(dir, true).then(outcomeExit)).toBe(0);
     const recorded = (await readManifest(dir))?.modules.anbase;
-    expect(recorded?.version).toBe("0.2.0");
+    expect(recorded?.version).toBe("0.3.0");
     expect(recorded?.answers).toMatchObject({
       agentInstructions: "claude-md",
       claudePlugin: false,

@@ -25,6 +25,11 @@ Needs [Bun](https://bun.com) 1.4 or later.
 bunx @anbase/cli init my-app
 ```
 
+Pick a preset (`empty`, `api`, `web` or `full`), then follow the new project's
+own `README.md`: `bun install`, `bun run setup`, `bun run dev`. The web app uses
+port 3000, the API 8080 and Postgres 5432; add
+`--answer base.portBlock=4300` to use another block.
+
 `bunx @anbase/cli list` shows the modules, `--dry-run` shows what a command
 would write.
 

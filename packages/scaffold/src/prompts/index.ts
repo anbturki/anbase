@@ -13,6 +13,7 @@ export {
 export {
   type ConfirmPrompt,
   type MultiselectPrompt,
+  type PasswordPrompt,
   PROMPT_MODE,
   PROMPT_MODES,
   type Primitive,
@@ -72,6 +73,7 @@ export const prompts: PromptsApi = {
   outro: (message) => active().outro(message),
   note: (message, title) => active().note(message, title),
   text: (opts) => active().text(opts),
+  password: (opts) => active().password(opts),
   confirm: (opts) => active().confirm(opts),
   select: (opts) => active().select(opts),
   multiselect: (opts) => active().multiselect(opts),

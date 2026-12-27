@@ -35,6 +35,7 @@ const UNPIN = flagSpelling(PIN_FLAGS.unpin);
 /** Each command's usage line, in the order help lists them; each names exactly the command's flags. */
 export const COMMAND_USAGE = {
   [CLI_COMMAND.init]: commandUsage(CLI_COMMAND.init),
+  [CLI_COMMAND.setup]: commandUsage(CLI_COMMAND.setup),
   [CLI_COMMAND.add]: commandUsage(CLI_COMMAND.add),
   [CLI_COMMAND.remove]: commandUsage(CLI_COMMAND.remove),
   [CLI_COMMAND.upgrade]: commandUsage(CLI_COMMAND.upgrade),
@@ -136,6 +137,9 @@ Flags:
   --url          component registry: where it is served, with {name} for the item; set, items list
                  namespaced registry dependencies (default: unset, none)
   --out          component registry: the directory it writes (default ${SHADCN_REGISTRY_OUT_DIR})
+  --set          setup: a .env value to use without being asked, repeatable; a secret comes from an
+                 environment variable of its name instead, never from this flag
+  --skip-checks  setup: write the credentials without checking them with their provider
   --version      print version and exit
   --help         print this help and exit
 `;

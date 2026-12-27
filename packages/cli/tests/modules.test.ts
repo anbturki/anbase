@@ -250,6 +250,7 @@ describe("db", () => {
       "!**/node_modules",
       "!**/.turbo",
       "!**/.anbase",
+      "!**/*.svg",
       ignore,
     ]);
     expect(await ctx.read("packages/db/drizzle.config.ts")).toContain(

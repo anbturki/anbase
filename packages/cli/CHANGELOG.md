@@ -1,5 +1,16 @@
 # @anbase/cli
 
+## 0.47.0
+
+### Minor Changes
+
+- A new project follows its README to a running app. `bun run setup` (`anbase setup`) writes .env with generated secrets, asks for Google sign-in and mail credentials and checks them with their provider, starts Postgres and runs the migrations; it keeps every value .env already has. The api, web and full presets include turborepo, so the root has a dev script, and `bun run check` also runs the typecheck. Fixes: check no longer fails on create-next-app's SVG files, next.config.ts keeps the Tailwind loader rule, and compose reports Postgres healthy only once it takes connections
+
+### Patch Changes
+
+- Updated dependencies
+  - @anbase/scaffold@0.21.0
+
 ## 0.46.1
 
 ### Patch Changes

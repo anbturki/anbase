@@ -2,6 +2,7 @@ import { OWNERSHIP_MODE } from "@anbase/scaffold";
 
 export const CLI_COMMAND = {
   init: "init",
+  setup: "setup",
   add: "add",
   remove: "remove",
   upgrade: "upgrade",

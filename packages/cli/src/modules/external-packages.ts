@@ -84,28 +84,40 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** Every package the workspace's package.json declares, with its range; empty when the file is missing or not JSON. */
+async function declaredPackages(
+  ctx: Pick<Ctx, "exists" | "read">,
+  workspace: string,
+): Promise<ReadonlyMap<string, unknown>> {
+  const path = `${workspace}/package.json`;
+  if (!(await ctx.exists(path))) return new Map();
+  let pkg: unknown;
+  try {
+    pkg = JSON.parse(await ctx.read(path));
+  } catch {
+    return new Map();
+  }
+  if (!isRecord(pkg)) return new Map();
+  const declared = DEPENDENCY_FIELDS.map((field) => pkg[field]);
+  return new Map(declared.filter(isRecord).flatMap(Object.entries));
+}
+
 /** Every package `workspace`'s `package.json` declares, in any dependency field. */
 export async function declaredNames(
   ctx: Pick<Ctx, "exists" | "read">,
   workspace: string,
 ): Promise<ReadonlySet<string>> {
-  const path = `${workspace}/package.json`;
-  if (!(await ctx.exists(path))) return new Set();
-  let pkg: unknown;
-  try {
-    pkg = JSON.parse(await ctx.read(path));
-  } catch {
-    return new Set();
-  }
-  if (!isRecord(pkg)) return new Set();
-  const names = new Set<string>();
-  for (const field of DEPENDENCY_FIELDS) {
-    const declared = pkg[field];
-    if (isRecord(declared)) {
-      for (const name of Object.keys(declared)) names.add(name);
-    }
-  }
-  return names;
+  return new Set((await declaredPackages(ctx, workspace)).keys());
+}
+
+/** The range the workspace declares `name` at. */
+export async function declaredRange(
+  ctx: Pick<Ctx, "exists" | "read">,
+  workspace: string,
+  name: string,
+): Promise<string | undefined> {
+  const range = (await declaredPackages(ctx, workspace)).get(name);
+  return typeof range === "string" ? range : undefined;
 }
 
 /**

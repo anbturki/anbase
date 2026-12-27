@@ -9,6 +9,9 @@ export const DB_MIGRATE_SCRIPT = "db:migrate";
 /** The packages/db script that writes a migration from the schema. */
 export const DB_GENERATE_SCRIPT = "db:generate";
 
+/** The root script that readies the project for its first run (`anbase setup`). */
+export const SETUP_SCRIPT = "setup";
+
 export const BACKEND_DIR = "apps/backend";
 
 /** The workspace root's .env, seen from an `apps/*` or `packages/*` member. */

@@ -25,6 +25,12 @@ export interface TextPrompt extends Unattended<string> {
   validate?: (value: string) => string | undefined;
 }
 
+/** A text question whose answer is masked as it is typed. */
+export interface PasswordPrompt extends Unattended<string> {
+  message: string;
+  validate?: (value: string) => string | undefined;
+}
+
 export interface ConfirmPrompt extends Unattended<boolean> {
   message: string;
   initialValue?: boolean;
@@ -49,6 +55,7 @@ export interface PromptsApi {
   outro(message: string): void;
   note(message: string, title?: string): void;
   text(opts: TextPrompt): Promise<string>;
+  password(opts: PasswordPrompt): Promise<string>;
   confirm(opts: ConfirmPrompt): Promise<boolean>;
   select<T extends Primitive>(opts: SelectPrompt<T>): Promise<T>;
   multiselect<T extends Primitive>(opts: MultiselectPrompt<T>): Promise<T[]>;

@@ -75,6 +75,12 @@ export const COMMAND_FLAGS = {
     [BOOLEAN_FLAG.dryRun]: SWITCH,
     [VALUE_FLAG.cwd]: VALUE,
   },
+  [CLI_COMMAND.setup]: {
+    [VALUE_FLAG.set]: REPEATED,
+    [BOOLEAN_FLAG.skipChecks]: SWITCH,
+    [BOOLEAN_FLAG.yes]: YES,
+    [VALUE_FLAG.cwd]: VALUE,
+  },
   [CLI_COMMAND.add]: {
     [VALUE_FLAG.answer]: REPEATED,
     [BOOLEAN_FLAG.yes]: YES,

@@ -22,6 +22,7 @@ export const BOOLEAN_FLAGS = [
   COLOR_FLAGS.color,
   COLOR_FLAGS.noColor,
   "read-only",
+  "skip-checks",
 ] as const;
 export type BooleanFlag = (typeof BOOLEAN_FLAGS)[number];
 export const BOOLEAN_FLAG = {
@@ -43,6 +44,7 @@ export const BOOLEAN_FLAG = {
   color: COLOR_FLAGS.color,
   noColor: COLOR_FLAGS.noColor,
   readOnly: "read-only",
+  skipChecks: "skip-checks",
 } as const satisfies Record<string, BooleanFlag>;
 
 /** The one-letter spellings: `-h`, `-v`, `-y`. */

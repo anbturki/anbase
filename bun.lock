@@ -193,7 +193,7 @@
     },
     "packages/cli": {
       "name": "@anbase/cli",
-      "version": "0.46.1",
+      "version": "0.47.0",
       "bin": {
         "anbase": "./dist/index.js",
       },
@@ -537,7 +537,7 @@
     },
     "packages/scaffold": {
       "name": "@anbase/scaffold",
-      "version": "0.20.0",
+      "version": "0.21.0",
       "dependencies": {
         "@babel/parser": "^7.29.9",
         "@clack/prompts": "1.8.0",

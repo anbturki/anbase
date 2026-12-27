@@ -2,8 +2,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { exec } from "./exec";
 import { ensureDir, exists, write } from "./files";
+import { type PackageRepository, packageRepository } from "./repository";
 
-const REPOSITORY_URL = "git+https://github.com/anbturki/anbase.git";
 const LICENSE_FILE = "LICENSE";
 
 const NAME_PATTERN = /^[a-z][a-z0-9-]*$/;
@@ -48,7 +48,11 @@ export interface GeneratePackageResult {
   written: boolean;
 }
 
-function packageJsonContent(name: string, description: string): string {
+function packageJsonContent(
+  name: string,
+  description: string,
+  repository: PackageRepository | undefined,
+): string {
   const pkg = {
     name: `@anbase/${name}`,
     version: "0.1.0",
@@ -72,11 +76,7 @@ function packageJsonContent(name: string, description: string): string {
     devDependencies: {
       "@anbase/config": "workspace:*",
     },
-    repository: {
-      type: "git",
-      url: REPOSITORY_URL,
-      directory: `packages/${name}`,
-    },
+    repository,
     publishConfig: { access: "public" },
   };
   return `${JSON.stringify(pkg, null, 2)}\n`;
@@ -139,11 +139,12 @@ function buildFiles(
   name: string,
   description: string,
   license: string,
+  repository: PackageRepository | undefined,
 ): GeneratedFile[] {
   return [
     {
       path: join(packageDir, "package.json"),
-      content: packageJsonContent(name, description),
+      content: packageJsonContent(name, description, repository),
     },
     { path: join(packageDir, LICENSE_FILE), content: license },
     { path: join(packageDir, "tsconfig.json"), content: TSCONFIG_JSON },
@@ -169,7 +170,17 @@ export async function generatePackage(
   }
 
   const license = await readFile(join(opts.repoRoot, LICENSE_FILE), "utf8");
-  const files = buildFiles(packageDir, opts.name, opts.description, license);
+  const repository = await packageRepository(
+    opts.repoRoot,
+    `packages/${opts.name}`,
+  );
+  const files = buildFiles(
+    packageDir,
+    opts.name,
+    opts.description,
+    license,
+    repository,
+  );
 
   if (opts.dryRun) {
     return { packageDir, files, written: false };

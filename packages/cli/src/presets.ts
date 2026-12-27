@@ -31,6 +31,7 @@ const API_MODULES = [
   "db",
   "backend",
   "compose",
+  "turborepo",
 ] as const;
 
 const WEB_MODULES = [
@@ -43,6 +44,7 @@ const WEB_MODULES = [
   "forms",
   "theme",
   "i18n",
+  "turborepo",
 ] as const;
 
 // The modules that only make sense once both halves are present.

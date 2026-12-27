@@ -1,4 +1,5 @@
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import {
   type Answers,
   type applyChange,
@@ -47,6 +48,12 @@ import type { CommandIo, CommandOutcome } from "../contract/command-outcome";
 import { flagSpelling, WARN_LABEL } from "../contract/spelling";
 import { CONFIG_FILE, listModules, projectUpgradeConfig } from "../discovery";
 import { renderFormatter, writtenFormatter } from "../formatter";
+import { ANBASE_MODULE_ID } from "../modules/anbase";
+import {
+  CLI_PACKAGE,
+  declaresOlderCli,
+  withoutSetupScript,
+} from "../modules/anbase/setup-script";
 import { ctxStreams, HUMAN_IO } from "../results/command-io";
 import { detailLevelOf } from "../results/detail";
 import {
@@ -204,7 +211,9 @@ async function loadManaged(
   }
   await warnUnloaded(cwd, manifest, modules);
   warnOlderCli(CLI_VERSION, manifest.cliVersion);
-  const applied = modules.filter((m) => m.id in manifest.modules);
+  const appliedIn = (all: readonly AnswerableModule[]) =>
+    all.filter((m) => m.id in manifest.modules);
+  let applied = appliedIn(modules);
   let answers: Record<string, Answers>;
   let pinned: string[];
   try {
@@ -214,11 +223,26 @@ async function loadManaged(
     if (!(err instanceof AnswerError || err instanceof PinError)) throw err;
     return { failure: failureFrom(io, err) };
   }
+  const cliStays = opts.bump === false || pinned.includes(CLI_PACKAGE);
+  if (cliStays && (await declaresOlderCli(projectFiles(cwd)))) {
+    modules = modules.map((m) =>
+      m.id === ANBASE_MODULE_ID ? withoutSetupScript(m) : m,
+    );
+    applied = appliedIn(modules);
+  }
   const unanswered = unansweredModules(applied, manifest.modules, answers);
   const fills = recordedBeforeFills(applied, manifest, answers);
   const recorded = withAnswerlessRecorded(manifest, applied);
   const inputs = { cwd, manifest, modules, applied, recorded, upgradeConfig };
   return { inputs: { ...inputs, answers, pinned, unanswered, fills } };
+}
+
+/** The project's files, read as they are on disk. */
+function projectFiles(cwd: string) {
+  return {
+    exists: async (path: string) => existsSync(join(cwd, path)),
+    read: async (path: string) => readFileSync(join(cwd, path), "utf8"),
+  };
 }
 
 type Planned = { plan: UpgradePlan } | { failure: CliError };

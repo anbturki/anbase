@@ -6,19 +6,23 @@
 set -euo pipefail
 
 terms="$(git rev-parse --path-format=absolute --git-common-dir)/../.leak-terms"
+addresses="$(git rev-parse --show-toplevel)/tools/leaks/public-addresses.txt"
 work="$(mktemp -d)"
 trap 'rm -rf "${work}"' EXIT
 
 scan_commits() {
   grep -v '^[[:space:]]*$' "${terms}" > "${work}/patterns"
+  # Whole addresses only, so private.example.com is not excused by e.example.com.
+  sed -E '/^$/d; s/\./\\./g; s#.*#s/(^|[^[:alnum:]_.@-])&([^[:alnum:]_-]|$)/\\1\\2/g#' "${addresses}" > "${work}/public"
   local sha status
   while read -r _ sha _ _; do
     [[ "${sha}" =~ ^0+$ ]] && continue
     git log --no-color --format='%h %an %ae%n%B' "${sha}" --not --remotes=origin > "${work}/text"
     git log -p --text --diff-merges=first-parent --no-color --format='commit %h' "${sha}" --not --remotes=origin > "${work}/patches"
     awk '/^(commit |\+|diff )/' "${work}/patches" >> "${work}/text"
+    sed -E -f "${work}/public" "${work}/text" > "${work}/scanned"
     status=0
-    grep -aniF -f "${work}/patterns" "${work}/text" > "${work}/hits" || status=$?
+    grep -aniF -f "${work}/patterns" "${work}/scanned" > "${work}/hits" || status=$?
     # grep answers 1 for no match; anything higher means it did not scan.
     if [ "${status}" -gt 1 ]; then
       echo "push refused: the commits could not be scanned" >&2
