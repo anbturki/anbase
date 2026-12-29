@@ -24,7 +24,7 @@
     "dist"
   ],
   "dependencies": {
-    "@upstash/redis": "^1.39.0"
+    "@upstash/redis": "^1.41.1"
   },
   "repository": {
     "type": "git",

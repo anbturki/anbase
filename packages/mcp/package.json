@@ -13,8 +13,8 @@
   "devDependencies": {
     "@anbase/config": "workspace:*",
     "@anbase/errors": "workspace:*",
-    "@modelcontextprotocol/client": "^2.3.1",
-    "elysia": "^1.4.30",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "elysia": "^1.4.34",
     "postgres": "3.4.9"
   },
   "peerDependencies": {
@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@anbase/logger": "workspace:*",
-    "@modelcontextprotocol/server": "^2.3.1"
+    "@modelcontextprotocol/server": "^2.6.0"
   },
   "exports": {
     ".": {
