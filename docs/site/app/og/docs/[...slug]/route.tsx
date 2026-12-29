@@ -1,7 +1,9 @@
-import { generate as DefaultImage } from "fumadocs-ui/og";
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
-import { appName } from "@/lib/shared";
+import { ShareImage } from "@/components/share-image";
+import { SHARE_IMAGE_SIZE } from "@/lib/metadata";
+import { ENTRIES, findPackage, PACKAGES } from "@/lib/packages";
+import { startCommand } from "@/lib/shared";
 import { getPageImageUrl, source } from "@/lib/source";
 
 export const revalidate = false;
@@ -14,16 +16,17 @@ export async function GET(
   const page = source.getPage(slug.slice(0, -1));
   if (!page) notFound();
 
+  const id = page.slugs.at(-1);
+  const entry = ENTRIES.find((candidate) => candidate.id === id);
+  const pkg = findPackage(id ?? "");
+
   return new ImageResponse(
-    <DefaultImage
-      title={page.data.title}
-      description={page.data.description}
-      site={appName}
+    <ShareImage
+      title={entry?.name ?? "Docs"}
+      text={entry?.text ?? `Reference for ${PACKAGES.length} packages`}
+      command={pkg ? `bun add @anbase/${pkg.id}` : startCommand}
     />,
-    {
-      width: 1200,
-      height: 630,
-    },
+    SHARE_IMAGE_SIZE,
   );
 }
 

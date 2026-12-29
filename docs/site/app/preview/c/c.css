@@ -1,0 +1,154 @@
+.c {
+  --hue: #0b7a53;
+  --bg: color-mix(in oklab, var(--hue) 13%, #fff);
+  --ink: color-mix(in oklab, var(--hue) 35%, #0a0f12);
+  --soft: color-mix(in oklab, var(--hue) 35%, #4a5257);
+  --panel: #fff;
+  --tone: color-mix(in oklab, var(--hue) 20%, #fff);
+  --tone2: color-mix(in oklab, var(--hue) 12%, #fff);
+  --primary: var(--hue);
+  --primary-foreground: #fff;
+  --mod: var(--tone);
+  --mod-on: var(--ink);
+  --act: var(--hue);
+  --act-on: #fff;
+  --link: var(--hue);
+  --focus: var(--hue);
+  --ring: var(--hue);
+  --r: 10px;
+  --c-fg: #17212b;
+  --c-com: #67747e;
+  --c-str: #0b7a53;
+  --c-key: #b3261e;
+  --c-fn: #2547d0;
+  --c-num: #a84300;
+  --c-type: #8e2a7f;
+  --c-prop: #17212b;
+  --c-pun: #5a656e;
+  display: flex;
+}
+.c,
+.c-page {
+  --muted: var(--tone2);
+  --border: color-mix(in oklab, var(--hue) 20%, #fff);
+  --input: color-mix(in oklab, var(--hue) 40%, #fff);
+}
+.c-page {
+  --bg: color-mix(in oklab, var(--hue) 13%, #fff);
+  --ink: color-mix(in oklab, var(--hue) 35%, #0a0f12);
+  --soft: color-mix(in oklab, var(--hue) 35%, #4a5257);
+  --tone: color-mix(in oklab, var(--hue) 24%, #fff);
+  --tone2: color-mix(in oklab, var(--hue) 12%, #fff);
+  --mod: var(--tone);
+  --mod-on: var(--ink);
+  --act: var(--hue);
+  --foreground: var(--ink);
+  --muted-foreground: var(--soft);
+  --ring: var(--hue);
+  background: var(--bg);
+  color: var(--ink);
+  flex: 1;
+}
+.dark .c,
+.dark .c-page {
+  --bg: color-mix(in oklab, var(--hue) 22%, #0a0f12);
+  --ink: #f1f6f4;
+  --soft: color-mix(in oklab, var(--hue) 20%, #c5d0d3);
+  --panel: color-mix(in oklab, var(--hue) 12%, #0a0f12);
+  --tone: color-mix(in oklab, var(--hue) 42%, #0a0f12);
+  --tone2: color-mix(in oklab, var(--hue) 32%, #0a0f12);
+  --border: color-mix(in oklab, var(--hue) 45%, #0a0f12);
+  --input: color-mix(in oklab, var(--hue) 60%, #334);
+  --link: color-mix(in oklab, var(--hue) 45%, #fff);
+  --c-fg: #eef4f2;
+  --c-com: #93a3a6;
+  --c-str: #7fe0b0;
+  --c-key: #ff9c92;
+  --c-fn: #a5bbff;
+  --c-num: #ffb27a;
+  --c-type: #eaa6dd;
+  --c-prop: #eef4f2;
+  --c-pun: #aab8bb;
+}
+.c-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 370px) minmax(0, 1fr);
+  gap: 28px;
+  padding: 8px 32px 40px;
+}
+.c-left h1 {
+  font-size: 42px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.c-left p {
+  margin: 12px 0 18px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.c-knobs {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px 12px;
+  align-items: center;
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 12px;
+}
+.c-hues {
+  display: flex;
+  gap: 8px;
+}
+.c-hues button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.c-hues button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--panel),
+    0 0 0 4.5px currentColor;
+}
+.c-css {
+  position: relative;
+  margin-top: 12px;
+  background: var(--hue);
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.c-copy {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 8px;
+}
+.c-scene {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  grid-template-areas: "t t t t f f" "c c d d f f" "c c d d o o" "s s s b b b";
+}
+.c-scene > div {
+  background: var(--panel);
+  border-radius: calc(var(--radius) * 1.4);
+  box-shadow: 0 6px 18px rgb(0 0 0 / calc(0.07 * var(--shadow-strength)));
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .c-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 18px;
+  }
+  .c-scene {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "t" "f" "o" "c" "d" "s" "b";
+  }
+}

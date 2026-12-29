@@ -1,6 +1,107 @@
 @import "tailwindcss";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
+@import "@anbase/ui/tokens.css";
+
+@source "../node_modules/@anbase/components/dist";
+@source "../node_modules/@anbase/forms/dist";
+@source "../node_modules/@anbase/table/dist";
+
+@theme inline {
+  --font-sans: var(--font-bricolage), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, monospace;
+  --radius-block: calc(var(--radius) * 1.4);
+
+  --color-hue: var(--hue);
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-bar: var(--bar);
+  --color-tone: var(--tone);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-link: var(--link);
+
+  --color-fd-background: var(--page);
+  --color-fd-foreground: var(--ink);
+  --color-fd-muted: var(--bar);
+  --color-fd-muted-foreground: var(--soft);
+  --color-fd-popover: var(--panel);
+  --color-fd-popover-foreground: var(--ink);
+  --color-fd-card: var(--panel);
+  --color-fd-card-foreground: var(--ink);
+  --color-fd-border: var(--border);
+  --color-fd-primary: var(--link);
+  --color-fd-primary-foreground: var(--panel);
+  --color-fd-secondary: var(--tone);
+  --color-fd-secondary-foreground: var(--ink);
+  --color-fd-accent: var(--tone);
+  --color-fd-accent-foreground: var(--ink);
+  --color-fd-ring: var(--link);
+}
+
+/* One hue drives every colour below, in both themes. */
+:root {
+  --hue: #0b7a53;
+  --radius: 0.625rem;
+  --page: color-mix(in oklab, var(--hue) 13%, #fff);
+  --panel: #fff;
+  --bar: color-mix(in oklab, var(--hue) 9%, #fff);
+  --tone: color-mix(in oklab, var(--hue) 24%, #fff);
+  --ink: color-mix(in oklab, var(--hue) 35%, #0a0f12);
+  --soft: color-mix(in oklab, var(--hue) 35%, #434b50);
+  --link: color-mix(in oklab, var(--hue) 80%, #0a0f12);
+
+  --background: var(--panel);
+  --foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--hue) 12%, #fff);
+  --muted-foreground: var(--soft);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--ink);
+  --accent: var(--muted);
+  --accent-foreground: var(--ink);
+  --popover: var(--panel);
+  --popover-foreground: var(--ink);
+  --primary: var(--hue);
+  --primary-foreground: #fff;
+  --ring: var(--hue);
+  --border: color-mix(in oklab, var(--hue) 20%, #fff);
+  --input: color-mix(in oklab, var(--hue) 40%, #fff);
+
+  --code-text: #17212b;
+  --code-comment: #5f6c76;
+  --code-string: #0b7a53;
+  --code-keyword: #b3261e;
+  --code-function: #2547d0;
+  --code-number: #a84300;
+  --code-type: #8e2a7f;
+  --code-punctuation: #5a656e;
+}
+
+.dark {
+  --page: color-mix(in oklab, var(--hue) 22%, #0a0f12);
+  --panel: color-mix(in oklab, var(--hue) 11%, #0a0f12);
+  --bar: color-mix(in oklab, var(--hue) 27%, #0d1418);
+  --tone: color-mix(in oklab, var(--hue) 42%, #0a0f12);
+  --ink: #f1f6f4;
+  --soft: color-mix(in oklab, var(--hue) 18%, #cfd9dc);
+  --link: oklch(from var(--hue) 0.8 calc(c * 1.1) h);
+
+  --muted: color-mix(in oklab, var(--hue) 32%, #10181c);
+  --primary: var(--link);
+  --primary-foreground: #0a0f12;
+  --ring: var(--link);
+  --border: color-mix(in oklab, var(--hue) 40%, #1a2429);
+  --input: color-mix(in oklab, var(--hue) 50%, #56646b);
+
+  --code-text: #eef4f2;
+  --code-comment: #93a3a6;
+  --code-string: #7fe0b0;
+  --code-keyword: #ff9c92;
+  --code-function: #a5bbff;
+  --code-number: #ffb27a;
+  --code-type: #eaa6dd;
+  --code-punctuation: #aab8bb;
+}
 
 html {
   scrollbar-gutter: stable;
@@ -9,4 +110,251 @@ html {
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-bricolage), ui-sans-serif, sans-serif;
+}
+
+:is(a, button, summary):focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.bg-hue :is(a, button):focus-visible {
+  outline-color: #fff;
+}
+
+/* From `md` up the docs window stays still and each pane scrolls by itself. */
+@media (width >= 48rem) {
+  :is(html, body):has(.docs-shell) {
+    height: 100%;
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+}
+
+.docs-pane {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tone) transparent;
+}
+
+/* Each area has its own colour on the package map. */
+[data-area] {
+  --line: #0b7a53;
+}
+[data-area="frontend"] {
+  --line: #be2473;
+}
+[data-area="http-service"] {
+  --line: #c2410c;
+}
+[data-area="foundation"] {
+  --line: #1d5fd1;
+}
+[data-area="security"] {
+  --line: #7c3bbd;
+}
+[data-area="background-work"] {
+  --line: #0e7490;
+}
+[data-area="tooling"] {
+  --line: #8a6100;
+}
+
+/* The line runs behind the stops and ends at the first and last one. */
+.stop {
+  position: relative;
+}
+
+.stop::before {
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  left: 0;
+  height: 0.25rem;
+  background: var(--line);
+  content: "";
+}
+
+.stop:first-child::before {
+  left: 50%;
+}
+
+.stop:last-child::before {
+  right: 50%;
+}
+
+.stop:only-child::before {
+  content: none;
+}
+
+.stop-dot {
+  position: relative;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 3px var(--line);
+}
+
+.stop:hover .stop-dot {
+  background: var(--bar);
+}
+
+.stop[aria-pressed="true"] .stop-dot {
+  background: var(--line);
+  color: #fff;
+}
+
+.docs-body {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.docs-body :is(h2, h3) {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.docs-body h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.docs-body .aside {
+  margin-left: 0.4em;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+/* One row per section. */
+.docs-body .section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.625rem;
+  background: var(--bar);
+  cursor: pointer;
+  list-style: none;
+  scroll-margin-top: 0.5rem;
+}
+
+.docs-body summary::-webkit-details-marker {
+  display: none;
+}
+
+.docs-body .section > summary:hover {
+  background: var(--tone);
+}
+
+.docs-body .section > summary::after {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid var(--soft);
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(-45deg);
+}
+
+.docs-body .section[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+.docs-body .section-body {
+  padding: 0.9rem 0.9rem 1.4rem;
+}
+
+.docs-body .section {
+  margin-top: 0.375rem;
+}
+
+.docs-body .section-body > :first-child {
+  margin-top: 0;
+}
+
+.docs-body .section-body > :last-child {
+  margin-bottom: 0;
+}
+
+.docs-body :is(p, .para, ul, ol, figure) {
+  margin-block: 0.7rem;
+}
+
+/* The first sentence, then the rest on request. */
+.docs-body .more {
+  display: inline;
+}
+
+.docs-body .more > summary {
+  display: inline;
+  margin-left: 0.4em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--link);
+  cursor: pointer;
+  list-style: none;
+}
+
+.docs-body .more[open] > summary {
+  display: none;
+}
+
+.docs-body .more > div {
+  margin-top: 0.35rem;
+  color: var(--soft);
+}
+
+/* Exports and options: the name, then what it does. */
+.docs-body ul:has(> .named) {
+  padding: 0;
+  list-style: none;
+}
+
+.docs-body .named {
+  margin: 0;
+  padding: 0.55rem 0;
+}
+
+.docs-body .named > .name {
+  display: block;
+  font-weight: 600;
+}
+
+.docs-body .named > div {
+  color: var(--soft);
+}
+
+.docs-body :not(pre) > code {
+  padding: 0.08em 0.32em;
+  border: 0;
+  border-radius: 0.3em;
+  background: color-mix(in oklab, var(--link) 9%, transparent);
+  color: var(--link);
+  font-size: 0.86em;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.docs-body .named > .name > code {
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Cells keep whole words; a wide table scrolls inside its own box. */
+.docs-body table {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
 }

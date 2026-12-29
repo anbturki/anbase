@@ -1,19 +1,20 @@
 import { loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
+import { applyMdxPreset } from "fumadocs-mdx/config";
 import { defineDocs } from "fumadocs-mdx/macro";
-import {
-  docsContentRoute,
-  docsImageRoute,
-  docsRoute,
-  pageUrl,
-  withBasePath,
-} from "./shared";
+import { CODE_THEME } from "./code-theme";
+import { rehypeCompact } from "./rehype-compact";
+import { docsImageRoute, docsRoute, withBasePath } from "./shared";
 
 const docs = defineDocs({
   dir: "content/docs",
   docs: {
     schema: pageSchema,
+    mdxOptions: applyMdxPreset({
+      rehypeCodeOptions: { themes: { light: CODE_THEME, dark: CODE_THEME } },
+      rehypePlugins: (plugins) => [...plugins, rehypeCompact],
+    }),
     postprocess: {
       includeProcessedMarkdown: true,
     },
@@ -37,22 +38,4 @@ export function getPageImageUrl(page: (typeof source)["$inferPage"]) {
     segments,
     url: withBasePath(`${docsImageRoute}/${segments.join("/")}`),
   };
-}
-
-export function getPageMarkdownUrl(page: (typeof source)["$inferPage"]) {
-  const segments = [...page.slugs, "content.md"];
-
-  return {
-    segments,
-    // fumadocs-ui adds the base path itself.
-    url: `${docsContentRoute}/${segments.join("/")}`,
-  };
-}
-
-export async function getLLMText(page: (typeof source)["$inferPage"]) {
-  const processed = await page.data.getText("processed");
-
-  return `# ${page.data.title} (${pageUrl(page.url)})
-
-${processed}`;
 }

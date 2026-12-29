@@ -6,7 +6,7 @@ import {
   docsRoute,
   githubUrl,
   licenseName,
-  pageUrl,
+  markdownUrl,
   startCommand,
 } from "@/lib/shared";
 import { source } from "@/lib/source";
@@ -37,6 +37,14 @@ Start a project with \`${startCommand}\`.
 - Creating a project needs Bun 1.4 or later.
 `;
 
+const HOW_TO_READ = `## How to read these docs
+
+- The links below are Markdown. Any page of the site has one: add \`.md\` to its address, or ask for it with \`Accept: text/markdown\`.
+- A package page starts with a list of its sections. Each section is a small page of its own, such as ${markdownUrl("/docs/data/cache/usage")}.
+- Over MCP, with nothing to install: ${absoluteUrl("/mcp")} (Streamable HTTP, no sign-in) has \`search_docs\`, \`read_docs\` and \`list_packages\`.
+- In a project that has anbase, \`bunx anbase mcp\` serves the docs of the installed versions and adds modules.
+`;
+
 const OPTIONAL = `## Optional
 
 - [All pages in one file](${absoluteUrl("/llms-full.txt")})
@@ -46,9 +54,9 @@ export function GET() {
   const index = llms(source)
     .index()
     .replace(/^# .*\n+/, "")
-    .replace(PAGE_LINK, (_, route: string) => `](${pageUrl(route)})`);
+    .replace(PAGE_LINK, (_, route: string) => `](${markdownUrl(route)})`);
 
   return new Response(
-    `${INTRO}\n## Documentation\n\n${index.trimEnd()}\n\n${OPTIONAL}`,
+    `${INTRO}\n${HOW_TO_READ}\n## Documentation\n\n${index.trimEnd()}\n\n${OPTIONAL}`,
   );
 }

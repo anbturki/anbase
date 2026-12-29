@@ -1,26 +1,32 @@
 import { notFound } from "next/navigation";
-import { getLLMText, getPageMarkdownUrl, source } from "@/lib/source";
+import { pageMarkdown, topicMarkdown } from "@/lib/markdown";
+import { source } from "@/lib/source";
+import { findDoc, topicsOf } from "@/lib/topics";
 
 export const revalidate = false;
+
+const FILE = "content.md";
 
 export async function GET(
   _req: Request,
   { params }: RouteContext<"/llms.mdx/docs/[[...slug]]">,
 ) {
   const { slug } = await params;
-  const page = source.getPage(slug?.slice(0, -1));
-  if (!page) notFound();
+  const doc = findDoc(slug?.slice(0, -1));
+  if (!doc) notFound();
+  const { page, topic } = doc;
 
-  return new Response(await getLLMText(page), {
-    headers: {
-      "Content-Type": "text/markdown",
-    },
-  });
+  const text = topic
+    ? await topicMarkdown(page, topic)
+    : await pageMarkdown(page);
+  return new Response(text, { headers: { "Content-Type": "text/markdown" } });
 }
 
 export function generateStaticParams() {
-  return source.getPages().map((page) => ({
-    lang: page.locale,
-    slug: getPageMarkdownUrl(page).segments,
-  }));
+  return source.getPages().flatMap((page) => [
+    { slug: [...page.slugs, FILE] },
+    ...topicsOf(page).map(({ slug }) => ({
+      slug: [...page.slugs, slug, FILE],
+    })),
+  ]);
 }
