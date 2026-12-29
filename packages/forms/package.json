@@ -20,7 +20,7 @@
     "@anbase/components": "workspace:*",
     "@anbase/primitives": "workspace:*",
     "@anbase/ui": "workspace:*",
-    "@hookform/resolvers": "^5.9.1"
+    "@hookform/resolvers": "^7.0.24"
   },
   "devDependencies": {
     "@anbase/config": "workspace:*",
