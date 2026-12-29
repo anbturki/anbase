@@ -50,13 +50,13 @@ describe("turbo task graph", () => {
   );
 
   test(
-    "site#build declares the outputs next build writes",
+    "site#build declares what next build and the Worker bundle write",
     () => {
       const site = dryRun(["build", "--filter=site"]).find(
         (t) => t.taskId === "site#build",
       );
 
-      expect(site?.outputs).toEqual([".next/**", "out/**"]);
+      expect(site?.outputs).toEqual([".next/**", "dist/**", "out/**"]);
       expect(site?.excludedOutputs).toEqual([".next/cache/**", ".next/dev/**"]);
     },
     DRY_RUN_TIMEOUT_MS,
