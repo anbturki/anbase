@@ -13,6 +13,9 @@ export const docsRoute = "/docs";
 export const docsImageRoute = "/og/docs";
 export const docsContentRoute = "/llms.mdx/docs";
 
+/** The live site, for text that leaves the page, such as a prompt for an agent. */
+export const liveSite = "https://anbase.aliturki.com";
+
 /** Where the build is served: the origin, and a path when it is not the root. */
 export const siteOrigin = process.env.DOCS_ORIGIN ?? "http://localhost:3000";
 export const basePath = process.env.DOCS_BASE_PATH ?? "";
@@ -38,4 +41,13 @@ export function absoluteUrl(path: string): string {
 /** A page address in the form the host answers with 200. */
 export function pageUrl(route: string): string {
   return absoluteUrl(route.endsWith("/") ? route : `${route}/`);
+}
+
+/** The Markdown of a docs page, at the address of the page plus `.md`. */
+export function markdownFile(route: string): string {
+  return `${route.replace(/\/+$/, "")}.md`;
+}
+
+export function markdownUrl(route: string): string {
+  return absoluteUrl(markdownFile(route));
 }

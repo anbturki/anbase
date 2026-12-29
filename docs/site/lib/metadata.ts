@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { appName, pageUrl, siteOrigin } from "./shared";
+import { appName, markdownUrl, pageUrl, siteOrigin } from "./shared";
 
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 155;
@@ -26,7 +26,13 @@ export function pageMetadata(page: PageInput): Metadata {
   return {
     title: page.title,
     description: page.description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types:
+        page.type === "article"
+          ? { "text/markdown": markdownUrl(page.route) }
+          : undefined,
+    },
     openGraph: {
       type: page.type,
       siteName: appName,

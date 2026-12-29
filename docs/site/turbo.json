@@ -4,7 +4,13 @@
   "tasks": {
     "build": {
       "env": ["DOCS_BASE_PATH", "DOCS_ORIGIN"],
-      "outputs": ["out/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
+      "outputs": [
+        "out/**",
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**",
+        "!.next/dev/**"
+      ]
     }
   }
 }

@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
+import { CommandLine } from "@/components/code/install-line";
+import { hasExample, PackageBlock } from "@/components/code/package-block";
+import { Agents } from "@/components/home/agents";
+import { Areas } from "@/components/home/areas";
+import { OpenInAgent } from "@/components/home/open-in-agent";
+import { PackagePicker, PickerView } from "@/components/home/package-picker";
 import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { AREAS, findPackage, PACKAGES } from "@/lib/packages";
 import {
   appDescription,
   appName,
-  docsRoute,
   githubUrl,
   homeDescription,
   homeImageRoute,
   homeTitle,
-  licenseName,
   licenseUrl,
   pageUrl,
   startCommand,
@@ -48,59 +53,49 @@ const STRUCTURED_DATA = [
   },
 ];
 
-const POINTS = [
-  {
-    title: "Packages, not a platform",
-    text: "Take one or all of them. Each solves one concern, such as auth, storage or forms, with swappable adapters.",
-  },
-  {
-    title: "Agent-first",
-    text: "Every command has a dry run, JSON output and coded errors that name the next step. Every package ships its own docs.",
-  },
-  {
-    title: "Your code stays yours",
-    text: "The CLI creates the project and adds modules. Every generated file is yours to edit, and fixes arrive as package updates.",
-  },
-] as const;
+const PICKER_AREAS = AREAS.map(({ id, name, entries }) => ({
+  id,
+  name,
+  packages: entries.flatMap((entry) => {
+    const found = findPackage(entry.id);
+    if (!found) return [];
+    const { id: name, text, installs, uses, version, href } = found;
+    return [{ id: name, text, installs, uses, version, href }];
+  }),
+})).filter((area) => area.packages.length > 0);
+
+const PICKER_EXAMPLES = Object.fromEntries(
+  PACKAGES.filter(({ id }) => hasExample(id)).map(({ id }) => [
+    id,
+    <PackageBlock key={id} id={id} />,
+  ]),
+);
+
+const PICKER = { areas: PICKER_AREAS, examples: PICKER_EXAMPLES };
 
 export default function HomePage() {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center gap-12 px-6 py-16">
+    <main className="flex flex-1 flex-col gap-12 px-4 pt-2 pb-10 md:px-8">
       <JsonLd data={STRUCTURED_DATA} />
-      <div className="flex flex-col gap-6">
-        <h1 className="text-4xl font-semibold tracking-tight">{appName}</h1>
-        <p className="max-w-2xl text-lg text-fd-muted-foreground">
-          {appDescription}
+      <header className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 pt-8 text-center md:pt-14">
+        <h1 className="text-[2.75rem] leading-none font-extrabold tracking-tighter text-balance md:text-6xl">
+          Full-stack TypeScript, ready for your AI agent
+        </h1>
+        <p className="max-w-2xl text-lg leading-snug text-balance text-soft">
+          {appName} is {PACKAGES.length} open source packages, a CLI that wires
+          them into your app, and skills and MCP tools so your AI agent can do
+          it for you.
         </p>
-        <pre className="overflow-x-auto rounded-lg bg-fd-muted px-4 py-3 text-sm">
-          <code>{startCommand}</code>
-        </pre>
-        <div className="flex flex-wrap gap-3 text-sm font-medium">
-          <Link
-            href={docsRoute}
-            className="rounded-lg bg-fd-primary px-4 py-2 text-fd-primary-foreground"
-          >
-            Read the docs
-          </Link>
-          <a
-            href={githubUrl}
-            className="rounded-lg bg-fd-secondary px-4 py-2 text-fd-secondary-foreground"
-          >
-            View on GitHub
-          </a>
+        <div className="w-full max-w-md text-left">
+          <CommandLine command={startCommand} />
         </div>
-      </div>
-      <ul className="grid gap-8 sm:grid-cols-3">
-        {POINTS.map((point) => (
-          <li key={point.title} className="flex flex-col gap-2">
-            <h2 className="font-medium">{point.title}</h2>
-            <p className="text-sm text-fd-muted-foreground">{point.text}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="text-sm text-fd-muted-foreground">
-        Open source under the {licenseName} licence.
-      </p>
-    </div>
+        <OpenInAgent />
+      </header>
+      <Agents />
+      <Suspense fallback={<PickerView {...PICKER} />}>
+        <PackagePicker {...PICKER} />
+      </Suspense>
+      <Areas />
+    </main>
   );
 }

@@ -1,8 +1,9 @@
-import { RootProvider } from "fumadocs-ui/provider/next";
 import "./global.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Spline_Sans_Mono } from "next/font/google";
 import Script from "next/script";
+import { Providers } from "@/components/layout/providers";
+import { ENTRIES } from "@/lib/packages";
 import {
   appName,
   homeDescription,
@@ -11,8 +12,13 @@ import {
   withBasePath,
 } from "@/lib/shared";
 
-const inter = Inter({
+const sans = Bricolage_Grotesque({
   subsets: ["latin"],
+  variable: "--font-bricolage",
+});
+const mono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  variable: "--font-spline-mono",
 });
 
 export const metadata: Metadata = {
@@ -26,17 +32,20 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`h-full ${inter.className}`}
+      className={`h-full ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <RootProvider
-          search={{
-            options: { type: "static", api: withBasePath("/api/search") },
-          }}
+        <Providers
+          entries={ENTRIES.map(({ name, text, href }) => ({
+            name,
+            text,
+            href,
+          }))}
+          indexUrl={withBasePath("/api/search")}
         >
           {children}
-        </RootProvider>
+        </Providers>
         <Script src={withBasePath("/visits.js")} />
       </body>
     </html>

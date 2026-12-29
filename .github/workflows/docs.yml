@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "docs/site/**"
+      # The pages show the version of each package.
+      - "packages/*/package.json"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -31,13 +33,16 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
-      - run: bun --filter=site run build
+      # Through turbo, so the packages the site previews are built first.
+      - run: bunx turbo run build --filter=site
         env:
           DOCS_ORIGIN: https://anbase.aliturki.com
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
-          path: docs/site/out
+          path: |
+            docs/site/out
+            docs/site/dist
           if-no-files-found: error
           retention-days: 1
 
@@ -56,13 +61,12 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            docs/site/worker.js
             docs/site/wrangler.jsonc
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site
-          path: docs/site/out
+          path: docs/site
       - run: npx --yes wrangler@4.177.0 deploy
         working-directory: docs/site
         env:

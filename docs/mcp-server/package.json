@@ -36,6 +36,10 @@
     "./front-matter": {
       "types": "./src/front-matter.ts",
       "default": "./src/front-matter.ts"
+    },
+    "./sections": {
+      "types": "./src/sections.ts",
+      "default": "./src/sections.ts"
     }
   }
 }

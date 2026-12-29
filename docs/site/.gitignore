@@ -11,6 +11,8 @@
 /.next/
 /out/
 /build
+/dist/
+/.wrangler/
 *.tsbuildinfo
 
 # misc
